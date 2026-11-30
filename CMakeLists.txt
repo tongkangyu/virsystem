@@ -33,8 +33,6 @@ qt_add_executable(appvirsystem
     src/core/storage/FAT.h
     src/core/memory/MemoryManager.cpp
     src/core/memory/MemoryManager.h
-    src/core/memory/SwapManager.cpp
-    src/core/memory/SwapManager.h
     src/core/filesystem/FileSystem.cpp
     src/core/filesystem/FileSystem.h
     src/core/device/DeviceManager.cpp
@@ -43,6 +41,8 @@ qt_add_executable(appvirsystem
     src/core/process/ProcessManager.h
     src/core/process/Scheduler.cpp
     src/core/process/Scheduler.h
+    src/core/cpu/InstructionCodec.cpp
+    src/core/cpu/InstructionCodec.h
     src/core/cpu/CPU.cpp
     src/core/cpu/CPU.h
     src/qt/KernelBridge.cpp
@@ -83,3 +83,19 @@ install(TARGETS appvirsystem
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+
+include(CTest)
+if (BUILD_TESTING)
+    file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/lab6-test-data")
+    add_test(NAME lab6_smoke COMMAND appvirsystem --smoke-test)
+    set_tests_properties(lab6_smoke PROPERTIES
+        WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/lab6-test-data"
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    if (WIN32)
+        # CTest 3.22+ 支持向现有 PATH 注入 Qt 的运行时。
+        if (CMAKE_VERSION VERSION_GREATER_EQUAL 3.22)
+            set_property(TEST lab6_smoke PROPERTY ENVIRONMENT_MODIFICATION
+                "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
+        endif()
+    endif()
+endif()

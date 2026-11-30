@@ -233,7 +233,7 @@ Window {
         MenuSeparator { }
         MenuItem { text: qsTr("复制"); enabled: entryMenu.target !== null; onTriggered: operationDialog.openFor("copy", entryMenu.target.path) }
         MenuItem { text: qsTr("移动"); enabled: entryMenu.target !== null; onTriggered: operationDialog.openFor("move", entryMenu.target.path) }
-        MenuItem { text: qsTr("删除"); enabled: entryMenu.target !== null; onTriggered: fileManager.bridge.executeCommand("delete " + entryMenu.target.path) }
+        MenuItem { text: qsTr("删除"); enabled: entryMenu.target !== null; onTriggered: fileManager.bridge.executeCommand((entryMenu.target.kind === "DIR" ? "rmdir " : "delete ") + entryMenu.target.path) }
         MenuItem { text: qsTr("设为只读"); enabled: entryMenu.target !== null && !entryMenu.target.readOnly; onTriggered: fileManager.bridge.executeCommand("readonly " + entryMenu.target.path + " on") }
         MenuItem { text: qsTr("取消只读"); enabled: entryMenu.target !== null && entryMenu.target.readOnly; onTriggered: fileManager.bridge.executeCommand("readonly " + entryMenu.target.path + " off") }
     }
@@ -259,7 +259,7 @@ Window {
             Label { text: qsTr("名称"); color: fileManager.muted }
             TextField { id: nameField; Layout.fillWidth: true; placeholderText: createDialog.directory ? "lab" : "new.t" }
             Label { text: qsTr("内容"); color: fileManager.muted; visible: !createDialog.directory }
-            TextArea { id: contentField; Layout.fillWidth: true; Layout.preferredHeight: 80; visible: !createDialog.directory; placeholderText: qsTr("文件内容") }
+            TextArea { id: contentField; Layout.fillWidth: true; Layout.preferredHeight: 80; visible: !createDialog.directory; placeholderText: nameField.text.toLowerCase().endsWith(".e") ? "x=3; x++; !A2; end" : qsTr("文件内容") }
         }
         onAccepted: {
             var path = fileManager.currentPath + (fileManager.currentPath === "\\" ? "" : "\\") + nameField.text

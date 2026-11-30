@@ -7,18 +7,18 @@ import QtQuick.Window
 ApplicationWindow {
     id: window
     width: 1180
-    height: 680
+    height: Math.min(850, Screen.desktopAvailableHeight - 65)
     minimumWidth: 820
     minimumHeight: 540
     visible: true
-    title: qsTr("模拟操作系统")
+    title: qsTr("模拟操作系统 · 实验六")
     color: canvas
 
     property var bridge: kernel // 避免子窗口属性名与全局 context property 产生绑定循环。
     property real zoomFactor: 1.0
     property bool darkMode: false
     readonly property real baseWorkspaceWidth: 1160
-    readonly property real baseWorkspaceHeight: 820
+    readonly property real baseWorkspaceHeight: 750
 
     readonly property color ink: darkMode ? "#e6edf3" : "#18212b"
     readonly property color muted: darkMode ? "#9ba8b4" : "#66727d"
@@ -53,11 +53,8 @@ ApplicationWindow {
 
     function diskColor(status) {
         if (status === "system") return "#334e68"
-        if (status === "root") return teal
+        if (status === "root" || status === "directory") return teal
         if (status === "used") return amber
-        if (status === "swap-used") return "#c94c4c"
-        if (status === "swap-free") return darkMode ? "#4b3a43" : "#ead8df"
-        if (status === "reserved") return "#9aa5ad"
         return freeSurface
     }
 
@@ -129,7 +126,7 @@ ApplicationWindow {
                 font.bold: true
             }
             Label {
-                text: qsTr("内容六")
+                text: qsTr("实验六")
                 color: "#a9c2c7"
                 font.pixelSize: 13
             }
@@ -262,9 +259,10 @@ ApplicationWindow {
 
             Repeater {
                 model: [
-                    { label: qsTr("CPU 进程"), value: kernel.currentProcessId < 0 ? "Idle" : "P" + kernel.currentProcessId, accent: teal },
-                    { label: qsTr("正在执行"), value: kernel.currentInstruction, accent: amber },
-                    { label: qsTr("时间片"), value: kernel.quantumRemaining, accent: red },
+                    { label: qsTr("当前调度"), value: kernel.currentProcessId === 0 ? qsTr("P0 闲逛") : "P" + kernel.currentProcessId, accent: teal },
+                    { label: qsTr("本步执行"), value: kernel.lastExecution.pid === undefined ? "—"
+                        : "P" + kernel.lastExecution.pid + " · " + kernel.lastExecution.instruction, accent: amber },
+                    { label: qsTr("当前时间片"), value: kernel.quantumRemaining, accent: red },
                     { label: qsTr("内存占用"), value: kernel.memoryUsed + " / 512 B", accent: green },
                     { label: qsTr("磁盘空闲"), value: kernel.diskFree + " blocks", accent: "#536dfe" }
                 ]
@@ -383,12 +381,15 @@ ApplicationWindow {
                             color: "#15202a"
                             radius: 4
                             ScrollView {
+                                id: logScroll
                                 anchors.fill: parent
                                 anchors.margins: 8
                                 clip: true
+                                contentWidth: availableWidth
                                 Text {
-                                    width: parent.width
+                                    width: logScroll.availableWidth
                                     text: kernel.logRows.join("\n")
+                                    textFormat: Text.PlainText
                                     color: "#d8e3e8"
                                     font.family: "Consolas"
                                     font.pixelSize: 12
@@ -416,8 +417,8 @@ ApplicationWindow {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    Layout.minimumHeight: 250
-                    Layout.preferredHeight: 1.15
+                    Layout.minimumHeight: 325
+                    Layout.preferredHeight: 1.45
                     color: panel
                     border.color: line
                     radius: 6
@@ -429,9 +430,9 @@ ApplicationWindow {
                         Label { text: qsTr("进程管理 / CPU"); color: ink; font.bold: true; font.pixelSize: 16; Layout.preferredHeight: 28 }
                         Rectangle {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 112
-                            Layout.minimumHeight: 112
-                            Layout.maximumHeight: 112
+                            Layout.preferredHeight: 146
+                            Layout.minimumHeight: 146
+                            Layout.maximumHeight: 146
                             color: surface
                             border.color: line
                             radius: 4
@@ -440,17 +441,52 @@ ApplicationWindow {
                                 anchors.margins: 10
                                 columns: 2
                                 rowSpacing: 5
-                                Label { text: qsTr("当前进程"); color: muted }
-                                Label { text: kernel.currentProcessId < 0 ? qsTr("闲逛进程") : "P" + kernel.currentProcessId; color: teal; font.bold: true }
-                                Label { text: qsTr("状态"); color: muted }
-                                Label { text: kernel.currentProcessState; color: window.stateColor(kernel.currentProcessState); font.bold: true }
+                                Label { text: qsTr("当前调度进程"); color: muted }
+                                Label { text: kernel.currentProcessId === 0 ? qsTr("P0 闲逛进程") : "P" + kernel.currentProcessId; color: teal; font.bold: true }
+                                Label { text: qsTr("程序计数器 PC"); color: muted }
+                                Label { text: kernel.currentPc; color: ink; font.bold: true }
                                 Label { text: qsTr("寄存器 AX"); color: muted }
                                 Label { text: kernel.currentX; color: ink; font.bold: true }
                                 Label { text: qsTr("指令寄存器 IR"); color: muted }
                                 Label { text: kernel.currentInstruction; color: ink; font.family: "Consolas"; elide: Text.ElideRight; Layout.fillWidth: true }
+                                Label { text: qsTr("本步结果"); color: muted }
+                                Label {
+                                    text: kernel.lastExecution.pid > 0
+                                        ? "P" + kernel.lastExecution.pid + " · x=" + kernel.lastExecution.x : "—"
+                                    color: ink
+                                }
+                                Label { text: qsTr("本步 PSW 中断"); color: muted }
+                                Label {
+                                    text: [kernel.lastInterrupts & 1 ? qsTr("结束") : "",
+                                           kernel.lastInterrupts & 2 ? qsTr("时钟") : "",
+                                           kernel.lastInterrupts & 4 ? qsTr("I/O") : ""].filter(Boolean).join(" · ") || "—"
+                                    color: kernel.lastInterrupts ? amber : muted
+                                }
                             }
                         }
-                        Label { text: qsTr("PCB 区域"); color: ink; font.bold: true; Layout.preferredHeight: 22 }
+                        GridLayout {
+                            Layout.fillWidth: true
+                            columns: 2
+                            columnSpacing: 8
+                            rowSpacing: 3
+                            Label { text: qsTr("就绪队列"); color: muted; font.pixelSize: 12 }
+                            Label {
+                                Layout.fillWidth: true; color: teal; font.pixelSize: 12; elide: Text.ElideRight
+                                text: kernel.readyPids.length ? kernel.readyPids.join(" → ") : qsTr("空")
+                                ToolTip.visible: readyHover.hovered
+                                ToolTip.text: text
+                                HoverHandler { id: readyHover }
+                            }
+                            Label { text: qsTr("阻塞队列"); color: muted; font.pixelSize: 12 }
+                            Label {
+                                Layout.fillWidth: true; color: amber; font.pixelSize: 12; elide: Text.ElideRight
+                                text: kernel.blockedPids.length ? kernel.blockedPids.join(" · ") : qsTr("空")
+                                ToolTip.visible: blockedHover.hovered
+                                ToolTip.text: text
+                                HoverHandler { id: blockedHover }
+                            }
+                        }
+                        Label { text: qsTr("PCB %1 / 10 · 含近期退出结果").arg(kernel.activeProcessCount); color: ink; font.bold: true; Layout.preferredHeight: 22 }
                         Rectangle {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
@@ -530,10 +566,15 @@ ApplicationWindow {
                          }
                          RowLayout {
                              Layout.fillWidth: true
-                             Layout.preferredHeight: 24
-                             Label { text: qsTr("固定交换槽"); color: muted; font.pixelSize: 11; Layout.preferredWidth: 72 }
-                              ProgressBar { from: 0; to: 8; value: kernel.swapUsed; Layout.fillWidth: true }
-                              Label { text: qsTr("%1 / 8").arg(kernel.swapUsed); color: kernel.swapUsed > 0 ? amber : muted; font.pixelSize: 11; Layout.preferredWidth: 48; horizontalAlignment: Text.AlignRight }
+                             Label { text: qsTr("待装入"); color: muted; font.pixelSize: 11 }
+                             Label {
+                                 Layout.fillWidth: true; color: kernel.memoryWaiters.length ? amber : muted
+                                 font.pixelSize: 11; elide: Text.ElideRight
+                                 text: kernel.memoryWaiters.length ? kernel.memoryWaiters.join(" · ") : qsTr("空")
+                                 ToolTip.visible: memoryHover.hovered
+                                 ToolTip.text: text
+                                 HoverHandler { id: memoryHover }
+                             }
                          }
                          ListView {
                             Layout.fillWidth: true
@@ -562,7 +603,7 @@ ApplicationWindow {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    Layout.minimumHeight: 300
+                    Layout.minimumHeight: 371
                     Layout.preferredHeight: 1.35
                     color: panel
                     border.color: line
@@ -602,22 +643,22 @@ ApplicationWindow {
                             id: diskScroll
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            Layout.minimumHeight: 120
+                            Layout.minimumHeight: 96
                             clip: true
                             Grid {
                                 id: diskGrid
                                 width: diskScroll.width
-                                columns: 16
-                                rowSpacing: 3
-                                columnSpacing: 3
+                                columns: 32
+                                rowSpacing: 2
+                                columnSpacing: 2
                                 Repeater {
                                     model: kernel.diskRows
                                     delegate: Rectangle {
-                                        width: Math.max(9, Math.min(15, (diskGrid.width - 45) / 16))
+                                        width: Math.max(6, Math.floor((diskGrid.width - 64) / 32))
                                         height: width
                                         radius: 2
                                         color: window.diskColor(modelData.status)
-                                        border.color: modelData.status === "free" || modelData.status === "swap-free" ? line : panel
+                                        border.color: modelData.status === "free" ? line : panel
                                         ToolTip.visible: tileMouse.containsMouse
                                         ToolTip.text: qsTr("块 %1: %2 %3").arg(modelData.block).arg(modelData.status).arg(modelData.owner)
                                         MouseArea { id: tileMouse; anchors.fill: parent; hoverEnabled: true }
@@ -632,7 +673,6 @@ ApplicationWindow {
                             Label { text: qsTr("系统"); color: "#334e68"; font.pixelSize: 10 }
                             Label { text: qsTr("目录"); color: teal; font.pixelSize: 10 }
                             Label { text: qsTr("文件"); color: amber; font.pixelSize: 10 }
-                            Label { text: qsTr("交换"); color: red; font.pixelSize: 10 }
                             Label { text: qsTr("空闲"); color: muted; font.pixelSize: 10 }
                         }
                     }
@@ -675,7 +715,16 @@ ApplicationWindow {
                                     Label { text: modelData.type + modelData.number; color: teal; font.bold: true; Layout.preferredWidth: 38 }
                                     Label { text: modelData.busy ? qsTr("占用 P") + modelData.pid : qsTr("空闲"); color: modelData.busy ? red : green; Layout.preferredWidth: 70 }
                                     Label { text: modelData.busy ? modelData.remaining + qsTr(" tick") : ""; color: muted; Layout.preferredWidth: 55 }
-                                    Label { text: modelData.waiting.length > 0 ? qsTr("等待：") + modelData.waiting : ""; color: amber; elide: Text.ElideRight; Layout.fillWidth: true }
+                                    Label {
+                                        id: deviceWaitLabel
+                                        text: modelData.waiting.length ? qsTr("等待：") + modelData.waiting : ""
+                                        color: amber
+                                        elide: Text.ElideRight
+                                        Layout.fillWidth: true
+                                        ToolTip.visible: deviceWaitHover.hovered && truncated
+                                        ToolTip.text: text
+                                        HoverHandler { id: deviceWaitHover }
+                                    }
                                 }
                             }
                         }

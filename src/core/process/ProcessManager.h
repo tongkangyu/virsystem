@@ -3,36 +3,35 @@
 #include "../SystemTypes.h"
 #include "../memory/MemoryManager.h"
 
-#include <QVector>
-
+#include <QVariantMap>
 #include <deque>
-#include <vector>
 
-// PCB 生命周期和 FIFO 就绪队列的基础管理器，不负责时间片策略。
+// 固定 10 个 PCB；退出后将结果移入历史，PCB 槽立即归还空白队列。
 class ProcessManager final
 {
 public:
     ProcessManager();
-
     void reset();
     int create(const os::Program &program, MemoryManager &memory, QString &error);
     void destroy(int pid, MemoryManager &memory);
+    bool block(int pid, int tick, const QString &reason);
+    bool awake(int pid);
 
     os::ProcessControlBlock *find(int pid);
     const os::ProcessControlBlock *find(int pid) const;
     int activeCount() const;
-    int peekReady() const;
-    int swapCandidate(int excludedPid = -1) const; // 只选择驻留、就绪且未进行 I/O 的进程。
-    void markSwappedOut(int pid, int slot);
-    void markSwappedIn(int pid, int start);
-    QVector<int> tickSleepers(); // 返回本 tick 中睡眠结束并重新就绪的进程。
-
     void enqueueReady(int pid);
     int dequeueReady();
+    QStringList readyPids() const;
+    QStringList blockedPids(int time) const;
     QVariantList rows() const;
 
 private:
-    std::vector<os::ProcessControlBlock> processes;
+    std::array<os::ProcessControlBlock, os::MaxProcesses> processes;
+    std::deque<int> blankQueue;
     std::deque<int> readyQueue;
+    std::deque<int> blockedQueue;
+    // 历史不保存 PCB；仅保留演示结果（计算器仍从结果读取）。
+    QVariantList history;
     int nextPid = 1;
 };

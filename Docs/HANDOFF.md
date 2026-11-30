@@ -1,4 +1,6 @@
-# virsystem 交接记录
+# virsystem 交接记录（旧版历史）
+
+> 此文档记录旧实现，不是实验六现行规格。当前实现请看 `README.md`、`ARCHITECTURE.md` 和 `TEST_OPERATIONS.md`；已取消 Swap，采用固定 10 个 PCB 和 6 tick 时间片。
 
 更新时间：2026-08-04
 
@@ -11,12 +13,12 @@
 
 ## 2. 当前工程
 
-- 工程目录：项目根目录（本机路径不写入公开仓库）
+- 工程目录：`C:\Users\19370\Desktop\cache\virsystem`
 - 当前工程包含分层 C++ 核心、`KernelBridge`、主监控界面和四个应用窗口：文件管理器、计算器、CPU 控制台、磁盘调度实验。
 - C++ 核心目录：`src/core/storage`、`src/core/filesystem`、`src/core/memory`、`src/core/process`、`src/core/cpu`、`src/core/device`、`src/core/apps`、`src/core/disk`。
 - 运行时生成的 `disk.img` 同时保存 FAT 文件区和独立 Swap 分区；它不是源码资源。
-- 指导书副本：本地保留，不提交到公开仓库。
-- Qt Creator：21.0.0
+- 指导书副本：`Docs\《操作系统分析与设计实习》指导书（第二版）.pdf`
+- Qt Creator：20.0.1
 - Qt Kit：Desktop Qt 6.9.3 MSVC 2022 64-bit
 
 ## 3. 已冻结参数

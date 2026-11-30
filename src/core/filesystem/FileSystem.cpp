@@ -1,6 +1,7 @@
 #include "FileSystem.h"
+#include "../cpu/InstructionCodec.h"
 
-// 目录树保存在内存，所有变更通过 persistDirectory/FAT 写回共享 disk.img。
+// 目录树保存在内存，所有变更通过 persistDirectory/FAT 写回 disk.img。
 
 #include <QRegularExpression>
 
@@ -19,25 +20,62 @@ QString displayPath(QString path)
     return path;
 }
 
+std::unique_ptr<os::FileNode> cloneTree(const os::FileNode &node, os::FileNode *parent = nullptr)
+{
+    auto copy = std::make_unique<os::FileNode>();
+    copy->name = node.name;
+    copy->extension = node.extension;
+    copy->directory = node.directory;
+    copy->readOnly = node.readOnly;
+    copy->startBlock = node.startBlock;
+    copy->length = node.length;
+    copy->parent = parent;
+    for (const auto &child : node.children)
+        copy->children.push_back(cloneTree(*child, copy.get()));
+    return copy;
+}
+
 } // namespace
 
 FileSystem::FileSystem(DiskImage &diskImage)
     : disk(diskImage)
+    , root(std::make_unique<os::FileNode>())
 {
-    reset();
-}
-
-void FileSystem::reset()
-{
-    disk.format();
-    fat.format();
-    root = std::make_unique<os::FileNode>();
     root->directory = true;
     root->startBlock = os::RootBlock;
-    executableFilePaths.clear();
-    seed(); // 每次格式化后恢复用于演示调度、I/O 和文件操作的基础文件集。
     fat.writeTo(disk);
-    disk.sync();
+}
+
+bool FileSystem::reset(QString &error)
+{
+    return commitMutation(error, [&] {
+        disk.format();
+        fat.format();
+        root = std::make_unique<os::FileNode>();
+        root->directory = true;
+        root->startBlock = os::RootBlock;
+        demoPaths.clear();
+        return seed(error);
+    });
+}
+
+bool FileSystem::commitMutation(QString &error, const std::function<bool()> &apply)
+{
+    // 模拟磁盘只有 16 KiB；失败时目录、FAT 和块数据一起回退。
+    const DiskImage oldDisk = disk;
+    const FAT oldFat = fat;
+    auto oldRoot = cloneTree(*root);
+    const auto oldDemoPaths = demoPaths;
+    if (apply()) {
+        fat.writeTo(disk);
+        if (disk.sync(error))
+            return true;
+    }
+    disk = oldDisk;
+    fat = oldFat;
+    root = std::move(oldRoot);
+    demoPaths = oldDemoPaths;
+    return false;
 }
 
 QString FileSystem::normalizedPath(QString path) const
@@ -130,6 +168,8 @@ os::FileNode *FileSystem::findParent(const QString &path, QString &leaf)
 
 bool FileSystem::parseEntryName(const QString &leaf, QString &name, QString &extension) const
 {
+    if (leaf.endsWith('.') || leaf.contains(QChar(u'\0')))
+        return false;
     const int dot = leaf.lastIndexOf('.');
     if (dot <= 0) {
         name = leaf;
@@ -137,8 +177,11 @@ bool FileSystem::parseEntryName(const QString &leaf, QString &name, QString &ext
     } else {
         name = leaf.left(dot);
         extension = leaf.mid(dot + 1);
+        if (extension.toUtf8().size() > 1)
+            return false;
+        extension = extension.toLower();
     }
-    return !name.isEmpty() && name.size() <= 3 && extension.size() <= 1 && !name.contains('/');
+    return !name.isEmpty() && name.toUtf8().size() <= 3 && !name.contains('/') && !name.contains('.');
 }
 
 QVector<int> FileSystem::chain(int start) const
@@ -153,6 +196,9 @@ bool FileSystem::persistDirectory(os::FileNode *directory)
     QVector<int> blocks = chain(directory->startBlock);
     if (directory == root.get())
         blocks = {os::RootBlock};
+
+    if (directory == root.get() && required > 1)
+        return false;
 
     if (required > blocks.size()) {
         QVector<int> extra;
@@ -186,14 +232,15 @@ bool FileSystem::persistDirectory(os::FileNode *directory)
             attribute |= 1;
         entry[4] = static_cast<char>(attribute);
         entry[5] = static_cast<char>(child->startBlock);
-        const int length = child->directory ? static_cast<int>(child->children.size()) : child->length;
+        // 磁盘目录项的长度字段只表示普通/可执行文件的字节数；目录固定为 0。
+        // 子目录实际占用的块沿 FAT 链查找，条目数由目录内容决定。
+        const int length = child->directory ? 0 : child->length;
         entry[6] = static_cast<char>(length & 0xff);
         entry[7] = static_cast<char>((length >> 8) & 0xff);
         for (int i = 0; i < entry.size(); ++i)
             bytes[offset + i] = entry.at(i);
         disk.writeBlock(block, bytes);
     }
-    fat.writeTo(disk);
     return true;
 }
 
@@ -218,7 +265,7 @@ bool FileSystem::createDirectoryInternal(const QString &path, QString &error)
     QString name;
     QString extension;
     if (!parseEntryName(leaf, name, extension) || !extension.isEmpty()) {
-        error = QStringLiteral("Directory name must be 1-3 characters without an extension.");
+        error = QStringLiteral("Directory name must be 1-3 bytes without an extension.");
         return false;
     }
 
@@ -227,7 +274,6 @@ bool FileSystem::createDirectoryInternal(const QString &path, QString &error)
         error = QStringLiteral("No free disk block.");
         return false;
     }
-    const int allocatedBlock = blocks.first();
 
     auto directory = std::make_unique<os::FileNode>();
     directory->name = name;
@@ -237,13 +283,9 @@ bool FileSystem::createDirectoryInternal(const QString &path, QString &error)
     os::FileNode *created = directory.get();
     parent->children.push_back(std::move(directory));
     if (!persistDirectory(created) || !persistDirectory(parent)) {
-        parent->children.pop_back();
-        fat.freeChain(allocatedBlock);
         error = QStringLiteral("Directory table has no free space.");
         return false;
     }
-    fat.writeTo(disk);
-    disk.sync();
     return true;
 }
 
@@ -268,7 +310,7 @@ bool FileSystem::createFileInternal(const QString &path, const QByteArray &conte
     QString name;
     QString extension;
     if (!parseEntryName(leaf, name, extension)) {
-        error = QStringLiteral("File name must be 1-3 characters and extension must be at most one character.");
+        error = QStringLiteral("File name must be 1-3 bytes with an optional one-byte extension; a trailing dot is not allowed.");
         return false;
     }
 
@@ -278,7 +320,6 @@ bool FileSystem::createFileInternal(const QString &path, const QByteArray &conte
         error = QStringLiteral("Not enough free disk space.");
         return false;
     }
-    const int allocatedBlock = blocks.first();
     for (int i = 0; i < blocks.size(); ++i)
         disk.writeBlock(blocks.at(i), content.mid(i * os::BlockSize, os::BlockSize));
 
@@ -287,18 +328,12 @@ bool FileSystem::createFileInternal(const QString &path, const QByteArray &conte
     file->extension = extension;
     file->startBlock = blocks.first();
     file->length = content.size();
-    file->content = content;
     file->parent = parent;
-    os::FileNode *created = file.get();
     parent->children.push_back(std::move(file));
     if (!persistDirectory(parent)) {
-        parent->children.pop_back();
-        fat.freeChain(allocatedBlock);
         error = QStringLiteral("Directory table has no free space.");
         return false;
     }
-    fat.writeTo(disk);
-    disk.sync();
     return true;
 }
 
@@ -328,9 +363,10 @@ bool FileSystem::deleteNodeInternal(const QString &path, QString &error)
     }
     parent->children.erase(it);
     fat.freeChain(block);
-    persistDirectory(parent);
-    fat.writeTo(disk);
-    disk.sync();
+    if (!persistDirectory(parent)) {
+        error = QStringLiteral("Directory table could not be updated.");
+        return false;
+    }
     return true;
 }
 
@@ -370,7 +406,13 @@ bool FileSystem::moveNodeInternal(const QString &sourcePath, const QString &dest
         error = QStringLiteral("Destination already exists.");
         return false;
     }
-    if (newParent == root.get() && newParent->children.size() >= 8) {
+    for (auto *ancestor = newParent; ancestor; ancestor = ancestor->parent) {
+        if (ancestor == node) {
+            error = QStringLiteral("A directory cannot be moved into itself.");
+            return false;
+        }
+    }
+    if (newParent == root.get() && node->parent != newParent && newParent->children.size() >= 8) {
         error = QStringLiteral("Root directory is full.");
         return false;
     }
@@ -379,6 +421,12 @@ bool FileSystem::moveNodeInternal(const QString &sourcePath, const QString &dest
     QString extension;
     if (!parseEntryName(leaf, name, extension)) {
         error = QStringLiteral("Destination name is invalid.");
+        return false;
+    }
+
+    if ((extension == QStringLiteral("e")) != (node->extension == QStringLiteral("e"))
+        || (node->directory && !extension.isEmpty())) {
+        error = QStringLiteral("Move cannot change the entry type.");
         return false;
     }
 
@@ -395,28 +443,12 @@ bool FileSystem::moveNodeInternal(const QString &sourcePath, const QString &dest
     moved->parent = newParent;
     moved->name = name;
     moved->extension = extension;
-    os::FileNode *movedNode = moved.get();
     newParent->children.push_back(std::move(moved));
     if (!persistDirectory(oldParent) || (newParent != oldParent && !persistDirectory(newParent))) {
-        std::unique_ptr<os::FileNode> rollback = std::move(newParent->children.back());
-        newParent->children.pop_back();
-        rollback->parent = oldParent;
-        oldParent->children.push_back(std::move(rollback));
-        persistDirectory(oldParent);
-        if (newParent != oldParent)
-            persistDirectory(newParent);
         error = QStringLiteral("Destination directory has no free table space.");
         return false;
     }
 
-    const QString oldPath = source;
-    const QString newPath = nodePath(movedNode);
-    if (movedNode->extension.compare(QStringLiteral("e"), Qt::CaseInsensitive) == 0) {
-        executableFilePaths.removeAll(oldPath);
-        executableFilePaths.append(normalizedPath(newPath));
-    }
-    fat.writeTo(disk);
-    disk.sync();
     return true;
 }
 
@@ -446,31 +478,22 @@ void FileSystem::collectOwners(const os::FileNode *node, std::array<QString, os:
         collectOwners(child.get(), owners);
 }
 
-QStringList FileSystem::instructionsFor(const os::FileNode *file) const
+QByteArray FileSystem::readBytes(const os::FileNode &file) const
 {
-    const QStringList shellCommands = {QStringLiteral("dir"), QStringLiteral("type"), QStringLiteral("create"),
-                                       QStringLiteral("delete"), QStringLiteral("mkdir"), QStringLiteral("rmdir"),
-                                       QStringLiteral("copy"), QStringLiteral("move"), QStringLiteral("readonly"),
-                                       QStringLiteral("run"), QStringLiteral("kill"), QStringLiteral("help"),
-                                       QStringLiteral("format")};
-    QString content = QString::fromUtf8(file->content);
-    content.replace(';', '\n'); // Shell 输入框可用分号写入多行脚本。
-    QStringList instructions;
-    for (const QString &rawLine : content.split(QRegularExpression(QStringLiteral("[\\r\\n]+")), Qt::SkipEmptyParts)) {
-        const QString line = rawLine.trimmed();
-        if (line.isEmpty() || line.startsWith('#'))
-            continue;
-        const QString command = line.section(QRegularExpression(QStringLiteral("\\s+")), 0, 0).toLower();
-        if (shellCommands.contains(command)) {
-            instructions.append(line);
-            continue;
-        }
-        // 兼容既有的 "x=1 x++ end" 单行 CPU 指令写法。
-        instructions += line.split(QRegularExpression(QStringLiteral("\\s+")), Qt::SkipEmptyParts);
-    }
-    if (instructions.isEmpty())
-        instructions << QStringLiteral("end");
-    return instructions;
+    QByteArray bytes;
+    for (int block : chain(file.startBlock))
+        bytes.append(disk.readBlock(block));
+    return bytes.left(file.length);
+}
+
+bool FileSystem::createFromSource(const QString &path, const QByteArray &source, QString &error)
+{
+    if (!path.endsWith(QStringLiteral(".e"), Qt::CaseInsensitive))
+        return createFileInternal(path, source, error);
+    QByteArray code;
+    if (!isa::compile(QString::fromUtf8(source), code, error))
+        return false;
+    return createFileInternal(path, code, error);
 }
 
 QString FileSystem::executeCommand(const QString &line)
@@ -491,7 +514,8 @@ QString FileSystem::executeCommand(const QString &line)
             const QString name = child->name + (child->extension.isEmpty() ? QString() : QStringLiteral(".") + child->extension);
             listing << QStringLiteral("  %1  %2  start=%3")
                            .arg(name)
-                           .arg(child->directory ? QStringLiteral("DIR") : QStringLiteral("FILE"))
+                           .arg(child->directory ? QStringLiteral("DIR")
+                               : child->extension == QStringLiteral("e") ? QStringLiteral("EXE") : QStringLiteral("FILE"))
                            .arg(child->startBlock);
         }
         return listing.join('\n');
@@ -502,14 +526,14 @@ QString FileSystem::executeCommand(const QString &line)
         const os::FileNode *file = findNode(tokens.at(1));
         if (!file || file->directory)
             return QStringLiteral("File does not exist: %1").arg(tokens.at(1));
-        const QString content = QString::fromUtf8(file->content);
+        const QString content = readFile(tokens.at(1));
         return QStringLiteral("%1\n%2").arg(displayPath(normalizedPath(tokens.at(1))), content.isEmpty() ? QStringLiteral("<empty>") : content);
     }
     if (command == QStringLiteral("mkdir")) {
         if (tokens.size() < 2)
             return QStringLiteral("Usage: mkdir \\path");
         QString error;
-        if (!createDirectoryInternal(tokens.at(1), error))
+        if (!commitMutation(error, [&] { return createDirectoryInternal(tokens.at(1), error); }))
             return error;
         return QStringLiteral("Directory created: %1").arg(displayPath(normalizedPath(tokens.at(1))));
     }
@@ -517,32 +541,38 @@ QString FileSystem::executeCommand(const QString &line)
         if (tokens.size() < 2)
             return QStringLiteral("Usage: create \\path [content or instructions]");
         const QString path = normalizedPath(tokens.at(1));
-        const QString extension = path.section('.', -1).toLower();
-        QString content = tokens.mid(2).join(' ');
-        if (content.isEmpty() && extension == QStringLiteral("e"))
+        const bool executable = path.endsWith(QStringLiteral(".e"), Qt::CaseInsensitive);
+        static const QRegularExpression prefix(QStringLiteral(R"(^\s*\S+\s+\S+)"));
+        QString content = line.mid(prefix.match(line).capturedEnd());
+        if (!content.isEmpty())
+            content.remove(0, 1); // 只消费路径后的一个分隔符，保留文件正文的空格和换行。
+        if (content.trimmed().isEmpty() && executable)
             content = QStringLiteral("x=1 x++ end");
         QString error;
-        if (!createFileInternal(path, content.toUtf8(), error))
+        if (!commitMutation(error, [&] { return createFromSource(path, content.toUtf8(), error); }))
             return error;
-        if (extension == QStringLiteral("e"))
-            executableFilePaths.append(path);
         return QStringLiteral("File created: %1").arg(displayPath(path));
     }
     if (command == QStringLiteral("delete")) {
         if (tokens.size() < 2)
             return QStringLiteral("Usage: delete \\path");
         const QString path = normalizedPath(tokens.at(1));
+        const auto *node = findNode(path);
+        if (node && node->directory)
+            return QStringLiteral("Use rmdir to remove a directory.");
         QString error;
-        if (!deleteNodeInternal(path, error))
+        if (!commitMutation(error, [&] { return deleteNodeInternal(path, error); }))
             return error;
-        executableFilePaths.removeAll(path);
         return QStringLiteral("Deleted: %1").arg(displayPath(path));
     }
     if (command == QStringLiteral("rmdir")) {
         if (tokens.size() < 2)
             return QStringLiteral("Usage: rmdir \\path");
         QString error;
-        if (!deleteNodeInternal(tokens.at(1), error))
+        const auto *node = findNode(tokens.at(1));
+        if (node && !node->directory)
+            return QStringLiteral("Use delete to remove a file.");
+        if (!commitMutation(error, [&] { return deleteNodeInternal(tokens.at(1), error); }))
             return error;
         return QStringLiteral("Directory removed: %1").arg(displayPath(normalizedPath(tokens.at(1))));
     }
@@ -556,17 +586,22 @@ QString FileSystem::executeCommand(const QString &line)
         if (const os::FileNode *existing = findNode(destination); existing && existing->directory)
             destination += '/' + source->name + (source->extension.isEmpty() ? QString() : QStringLiteral(".") + source->extension);
         QString error;
-        if (!createFileInternal(destination, source->content, error))
+        const bool isExecutable = source->extension == QStringLiteral("e");
+        const bool destinationIsExecutable = destination.endsWith(QStringLiteral(".e"), Qt::CaseInsensitive);
+        const bool created = commitMutation(error, [&] {
+            return isExecutable == destinationIsExecutable
+                ? createFileInternal(destination, readBytes(*source), error)
+                : createFromSource(destination, readFile(tokens.at(1)).toUtf8(), error);
+        });
+        if (!created)
             return error;
-        if (source->extension == QStringLiteral("e"))
-            executableFilePaths.append(destination);
         return QStringLiteral("Copied to: %1").arg(displayPath(destination));
     }
     if (command == QStringLiteral("move")) {
         if (tokens.size() < 3)
             return QStringLiteral("Usage: move \\source \\destination");
         QString error;
-        if (!moveNodeInternal(tokens.at(1), tokens.at(2), error))
+        if (!commitMutation(error, [&] { return moveNodeInternal(tokens.at(1), tokens.at(2), error); }))
             return error;
         return QStringLiteral("Moved to: %1").arg(displayPath(normalizedPath(tokens.at(2))));
     }
@@ -593,7 +628,7 @@ bool FileSystem::program(const QString &path, os::Program &result, QString &erro
         return false;
     }
     result.path = displayPath(clean);
-    result.instructions = instructionsFor(file);
+    result.code = readBytes(*file);
     return true;
 }
 
@@ -625,7 +660,8 @@ QString FileSystem::readFile(const QString &path) const
     const os::FileNode *file = findNode(path);
     if (!file || file->directory)
         return {};
-    return QString::fromUtf8(file->content);
+    const QByteArray bytes = readBytes(*file);
+    return file->extension == QStringLiteral("e") ? isa::disassemble(bytes) : QString::fromUtf8(bytes);
 }
 
 bool FileSystem::setReadOnly(const QString &path, bool readOnly, QString &error)
@@ -635,14 +671,13 @@ bool FileSystem::setReadOnly(const QString &path, bool readOnly, QString &error)
         error = QStringLiteral("Entry does not exist.");
         return false;
     }
-    file->readOnly = readOnly;
-    if (!persistDirectory(file->parent)) {
+    return commitMutation(error, [&] {
+        file->readOnly = readOnly;
+        if (persistDirectory(file->parent))
+            return true;
         error = QStringLiteral("Directory table could not be updated.");
         return false;
-    }
-    fat.writeTo(disk);
-    disk.sync();
-    return true;
+    });
 }
 
 int FileSystem::diskFree() const
@@ -655,9 +690,15 @@ int FileSystem::diskUsed() const
     return os::DataEndBlock - os::DataStartBlock + 1 - diskFree();
 }
 
-QStringList FileSystem::executablePaths() const
+QStringList FileSystem::demoExecutablePaths() const
 {
-    return executableFilePaths;
+    QStringList paths;
+    for (const auto &path : demoPaths) {
+        const auto *file = findNode(path);
+        if (file && !file->directory && file->extension == QStringLiteral("e"))
+            paths << path;
+    }
+    return paths;
 }
 
 QVariantList FileSystem::directoryRows() const
@@ -678,19 +719,16 @@ QVariantList FileSystem::diskRows() const
         QVariantMap row;
         row[QStringLiteral("block")] = block;
         QString status;
-        if (block <= 3)
-            status = QStringLiteral("system");
-        else if (block == os::RootBlock)
+        if (block == os::RootBlock)
             status = QStringLiteral("root");
-        // Swap 状态由 KernelSimulator 根据 SwapManager 槽位覆盖为 swap-used。
-        else if (block >= os::SwapStartBlock && block <= os::SwapEndBlock)
-            status = QStringLiteral("swap-free");
-        else if (block >= 254)
-            status = QStringLiteral("reserved");
+        else if (fat.value(block) == os::ReservedValue)
+            status = QStringLiteral("system");
         else if (fat.value(block) == 0)
             status = QStringLiteral("free");
-        else
-            status = QStringLiteral("used");
+        else {
+            const auto *owner = findNode(owners[block]);
+            status = owner && owner->directory ? QStringLiteral("directory") : QStringLiteral("used");
+        }
         row[QStringLiteral("status")] = status;
         row[QStringLiteral("owner")] = owners[block];
         row[QStringLiteral("fat")] = fat.value(block);
@@ -704,15 +742,15 @@ QVariantList FileSystem::fatRows() const
     return fat.rows();
 }
 
-void FileSystem::seed()
+bool FileSystem::seed(QString &error)
 {
-    QString error;
     const QStringList directories = {
         QStringLiteral("/bin"), QStringLiteral("/usr"), QStringLiteral("/tmp"),
         QStringLiteral("/doc"), QStringLiteral("/sys")
     };
     for (const QString &directory : directories)
-        createDirectoryInternal(directory, error);
+        if (!createDirectoryInternal(directory, error))
+            return false;
 
     const std::vector<std::pair<QString, QByteArray>> files = {
         {QStringLiteral("/bin/ini.e"), QByteArray("x=3\nx++\n!A2\nx--\nend")},
@@ -733,13 +771,11 @@ void FileSystem::seed()
         {QStringLiteral("/doc/os.t"), QByteArray("operating system notes")},
         {QStringLiteral("/doc/fat.t"), QByteArray("FAT allocation notes")}
     };
-    for (const auto &file : files)
-        createFileInternal(file.first, file.second, error);
-
-    executableFilePaths = {
-        QStringLiteral("/bin/ini.e"), QStringLiteral("/bin/cal.e"), QStringLiteral("/bin/ioa.e"),
-        QStringLiteral("/bin/iob.e"), QStringLiteral("/bin/mix.e"), QStringLiteral("/sys/ioe.e"),
-        QStringLiteral("/sys/cpu.e"), QStringLiteral("/sys/mem.e"), QStringLiteral("/sys/rr.e"),
-        QStringLiteral("/sys/end.e")
-    };
+    for (const auto &file : files) {
+        if (!createFromSource(file.first, file.second, error))
+            return false;
+        if (file.first.endsWith(QStringLiteral(".e")))
+            demoPaths << file.first;
+    }
+    return true;
 }

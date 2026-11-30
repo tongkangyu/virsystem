@@ -3,6 +3,7 @@
 // 动态分区实现采用首次适配；释放时做相邻空闲区合并以降低外部碎片。
 
 #include <algorithm>
+#include <iterator>
 
 MemoryManager::MemoryManager()
 {
@@ -11,6 +12,7 @@ MemoryManager::MemoryManager()
 
 void MemoryManager::reset()
 {
+    bytes.fill(0);
     partitions.clear();
     partitions.push_back({0, os::UserMemorySize, -1});
 }
@@ -32,26 +34,49 @@ bool MemoryManager::allocate(int size, int pid, int &start)
             const int remaining = it->size - size;
             it->size = size;
             it->pid = pid;
-            partitions.insert(it + 1, {start + size, remaining, -1});
+            partitions.insert(std::next(it), {start + size, remaining, -1});
         }
         return true;
     }
     return false;
 }
 
+bool MemoryManager::load(const QByteArray &code, int pid, int &start)
+{
+    if (code.isEmpty() || code.size() > os::UserMemorySize || !allocate(static_cast<int>(code.size()), pid, start))
+        return false;
+    std::copy(code.cbegin(), code.cend(), bytes.begin() + start);
+    return true;
+}
+
+std::optional<quint8> MemoryManager::fetch(int pid, int start, int offset) const
+{
+    if (pid <= 0 || start < 0 || offset < 0)
+        return std::nullopt;
+    for (const auto &partition : partitions) {
+        if (partition.pid == pid && partition.start == start && offset < partition.size)
+            return bytes[start + offset];
+    }
+    return std::nullopt;
+}
+
 void MemoryManager::release(int pid)
 {
     for (auto &partition : partitions) {
-        if (partition.pid == pid)
+        if (partition.pid == pid) {
+            std::fill_n(bytes.begin() + partition.start, partition.size, 0);
             partition.pid = -1;
+        }
     }
-
-    for (std::size_t i = 0; i + 1 < partitions.size();) {
-        if (partitions[i].pid == -1 && partitions[i + 1].pid == -1) {
-            partitions[i].size += partitions[i + 1].size;
-            partitions.erase(partitions.begin() + static_cast<std::ptrdiff_t>(i + 1));
+    for (auto it = partitions.begin(); it != partitions.end();) {
+        auto next = std::next(it);
+        if (next == partitions.end())
+            break;
+        if (it->pid == -1 && next->pid == -1) {
+            it->size += next->size;
+            partitions.erase(next);
         } else {
-            ++i;
+            ++it;
         }
     }
 }

@@ -14,18 +14,23 @@ class KernelBridge final : public QObject
     Q_PROPERTY(int systemTime READ systemTime NOTIFY stateChanged)
     Q_PROPERTY(int currentProcessId READ currentProcessId NOTIFY stateChanged)
     Q_PROPERTY(int currentX READ currentX NOTIFY stateChanged)
+    Q_PROPERTY(int currentPc READ currentPc NOTIFY stateChanged)
+    Q_PROPERTY(int lastInterrupts READ lastInterrupts NOTIFY stateChanged)
+    Q_PROPERTY(QVariantMap lastExecution READ lastExecution NOTIFY stateChanged)
+    Q_PROPERTY(int activeProcessCount READ activeProcessCount NOTIFY stateChanged)
+    Q_PROPERTY(QStringList readyPids READ readyPids NOTIFY stateChanged)
+    Q_PROPERTY(QStringList blockedPids READ blockedPids NOTIFY stateChanged)
+    Q_PROPERTY(QStringList memoryWaiters READ memoryWaiters NOTIFY stateChanged)
     Q_PROPERTY(double cpuUtilization READ cpuUtilization NOTIFY stateChanged)
     Q_PROPERTY(int cpuBusyTicks READ cpuBusyTicks NOTIFY stateChanged)
     Q_PROPERTY(int quantumRemaining READ quantumRemaining NOTIFY stateChanged)
-    Q_PROPERTY(int quantum READ quantum WRITE setQuantum NOTIFY stateChanged)
+    Q_PROPERTY(int quantum READ quantum CONSTANT)
     Q_PROPERTY(QString currentInstruction READ currentInstruction NOTIFY stateChanged)
     Q_PROPERTY(QString currentProcessState READ currentProcessState NOTIFY stateChanged)
     Q_PROPERTY(int memoryUsed READ memoryUsed NOTIFY stateChanged)
     Q_PROPERTY(int diskUsed READ diskUsed NOTIFY stateChanged)
     Q_PROPERTY(int diskFree READ diskFree NOTIFY stateChanged)
     Q_PROPERTY(QVariantMap memoryStats READ memoryStats NOTIFY stateChanged)
-    Q_PROPERTY(int swapUsed READ swapUsed NOTIFY stateChanged)
-    Q_PROPERTY(int swapFree READ swapFree NOTIFY stateChanged)
     Q_PROPERTY(bool running READ running WRITE setRunning NOTIFY runningChanged)
     Q_PROPERTY(bool autoArrival READ autoArrival WRITE setAutoArrival NOTIFY stateChanged)
     Q_PROPERTY(QVariantList processRows READ processRows NOTIFY stateChanged)
@@ -33,7 +38,6 @@ class KernelBridge final : public QObject
     Q_PROPERTY(QVariantList deviceRows READ deviceRows NOTIFY stateChanged)
     Q_PROPERTY(QVariantList directoryRows READ directoryRows NOTIFY stateChanged)
     Q_PROPERTY(QVariantList diskRows READ diskRows NOTIFY stateChanged)
-    Q_PROPERTY(QVariantList swapRows READ swapRows NOTIFY stateChanged)
     Q_PROPERTY(QVariantList applicationRows READ applicationRows NOTIFY stateChanged)
     Q_PROPERTY(QVariantList cpuTraceRows READ cpuTraceRows NOTIFY stateChanged)
     Q_PROPERTY(QString calculatorStatus READ calculatorStatus NOTIFY stateChanged)
@@ -58,19 +62,23 @@ public:
     int systemTime() const;
     int currentProcessId() const;
     int currentX() const;
+    int currentPc() const;
+    int lastInterrupts() const;
+    QVariantMap lastExecution() const;
+    int activeProcessCount() const;
+    QStringList readyPids() const;
+    QStringList blockedPids() const;
+    QStringList memoryWaiters() const;
     double cpuUtilization() const;
     int cpuBusyTicks() const;
     int quantumRemaining() const;
     int quantum() const;
-    void setQuantum(int value);
     QString currentInstruction() const;
     QString currentProcessState() const;
     int memoryUsed() const;
     int diskUsed() const;
     int diskFree() const;
     QVariantMap memoryStats() const;
-    int swapUsed() const;
-    int swapFree() const;
     bool running() const;
     void setRunning(bool value);
     bool autoArrival() const;
@@ -81,7 +89,6 @@ public:
     QVariantList deviceRows() const;
     QVariantList directoryRows() const;
     QVariantList diskRows() const;
-    QVariantList swapRows() const;
     QVariantList applicationRows() const;
     QVariantList cpuTraceRows() const;
     QString calculatorStatus() const;
