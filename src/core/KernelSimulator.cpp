@@ -6,11 +6,11 @@
 #include "apps/ApplicationManager.h"
 #include "apps/CalculatorEngine.h"
 #include "cpu/CPU.h"
+#include "cpu/InstructionCodec.h"
 #include "disk/DiskScheduler.h"
 #include "device/DeviceManager.h"
 #include "filesystem/FileSystem.h"
 #include "memory/MemoryManager.h"
-#include "memory/SwapManager.h"
 #include "process/ProcessManager.h"
 #include "process/Scheduler.h"
 #include "storage/DiskImage.h"
@@ -22,11 +22,10 @@
 
 struct KernelSimulator::Impl
 {
-    // 物理磁盘必须先构造，供文件系统和交换管理器以引用方式共享。
+    // FileSystem 以引用使用物理磁盘。
     DiskImage disk;
     FileSystem fileSystem{disk};
     MemoryManager memory;
-    SwapManager swap{disk};
     ProcessManager processes;
     Scheduler scheduler;
     CPU cpu;
@@ -35,10 +34,17 @@ struct KernelSimulator::Impl
     CalculatorEngine calculator;
     QStringList logs;
     QVariantList cpuTrace;
+    QVariantMap lastExecution;
     DiskScheduleResult diskResult;
     QVariantList diskComparisons;
     int diskPlaybackStep = 0;
     int calculatorPid = -1;
+    QVariantMap calculatorCompletion;
+    struct Admission { os::Program program; int since; };
+    std::deque<Admission> pendingPrograms;
+    QVector<os::DeviceEvent> ioEvents;
+    quint8 lastInterrupts = 0;
+    static constexpr int WaitingForMemory = -2;
     std::mt19937 random{20260804u};
     int systemTime = 0;
     int cpuBusyTicks = 0;
@@ -60,65 +66,47 @@ struct KernelSimulator::Impl
         }
     }
 
-    bool swapOutOne(KernelSimulator *owner, int excludedPid = -1)
+    int admit(KernelSimulator *owner, const os::Program &program, QString &error)
     {
-        // 创建或换入失败时，尝试换出一个符合条件的就绪驻留进程。
-        const int candidatePid = processes.swapCandidate(excludedPid);
-        if (candidatePid == -1)
-            return false;
-        os::ProcessControlBlock *candidate = processes.find(candidatePid);
-        if (!candidate)
-            return false;
-        int slot = -1;
-        if (!swap.store(*candidate, slot))
-            return false;
-        memory.release(candidatePid);
-        processes.markSwappedOut(candidatePid, slot);
-        owner->appendLog(QStringLiteral("P%1 swapped out to slot %2; memory released")
-                             .arg(candidatePid)
-                             .arg(slot));
-        return true;
-    }
-
-    bool swapIn(int pid, KernelSimulator *owner)
-    {
-        os::ProcessControlBlock *process = processes.find(pid);
-        if (!process || process->resident || process->swapSlot < 0)
-            return process != nullptr;
-
-        int start = -1;
-        if (!memory.allocate(process->memorySize, pid, start)) {
-            if (!swapOutOne(owner, pid) || !memory.allocate(process->memorySize, pid, start))
-                return false;
+        const int pid = processes.create(program, memory, error);
+        if (pid >= 0) {
+            owner->appendLog(QStringLiteral("P%1 created from %2 (%3 bytes), New -> Ready")
+                                 .arg(pid).arg(program.path).arg(program.code.size()));
         }
-        if (!swap.restore(process->swapSlot, *process)) {
-            memory.release(pid);
-            return false;
-        }
-        processes.markSwappedIn(pid, start);
-        owner->appendLog(QStringLiteral("P%1 swapped in from slot; memory start=%2")
-                             .arg(pid)
-                             .arg(start));
-        return true;
-    }
-
-    int createProgram(KernelSimulator *owner, const os::Program &program, bool automatic, QString &error)
-    {
-        int pid = processes.create(program, memory, error);
-        if (pid < 0 && error == QStringLiteral("User memory cannot satisfy this process.")) {
-            if (swapOutOne(owner))
-                pid = processes.create(program, memory, error);
-        }
-        if (pid < 0)
-            return -1;
-
-        owner->appendLog(QStringLiteral("P%1 created from %2 (%3 bytes), New -> Ready")
-                             .arg(pid)
-                             .arg(program.path)
-                             .arg(processes.find(pid)->memorySize));
-        if (automatic)
-            owner->appendLog(QStringLiteral("Automatic arrival selected %1").arg(program.path));
         return pid;
+    }
+
+    int createProgram(KernelSimulator *owner, const os::Program &program, bool automatic, QString &error, bool waitForMemory = true)
+    {
+        if (program.code.isEmpty() || program.code.size() > os::UserMemorySize) {
+            error = QStringLiteral("Program must fit in 512 B of user memory.");
+            return -1;
+        }
+        int pid = -1;
+        if (pendingPrograms.empty())
+            pid = admit(owner, program, error);
+        else
+            error = QStringLiteral("User memory cannot satisfy this process.");
+        if (automatic && pid >= 0)
+            owner->appendLog(QStringLiteral("Automatic arrival selected %1").arg(program.path));
+        if (pid >= 0 || !waitForMemory || error != QStringLiteral("User memory cannot satisfy this process."))
+            return pid;
+        if (pendingPrograms.size() >= os::MaxProcesses) {
+            error = QStringLiteral("Memory wait queue is full.");
+            return -1;
+        }
+        pendingPrograms.push_back({program, systemTime});
+        return WaitingForMemory;
+    }
+
+    void admitWaiting(KernelSimulator *owner)
+    {
+        while (!pendingPrograms.empty()) {
+            QString error;
+            if (admit(owner, pendingPrograms.front().program, error) < 0)
+                break; // 保持先到先装入，不绕过队首。
+            pendingPrograms.pop_front();
+        }
     }
 
     int createProcess(KernelSimulator *owner, const QString &path, bool automatic, QString &error)
@@ -131,15 +119,13 @@ struct KernelSimulator::Impl
 
     void dispatch(KernelSimulator *owner)
     {
-        const int candidate = processes.peekReady();
-        if (candidate != -1) {
-            const os::ProcessControlBlock *process = processes.find(candidate);
-            if (process && !process->resident && !swapIn(candidate, owner))
-                return;
-        }
         const int pid = scheduler.dispatch(processes);
-        if (pid != -1)
+        if (const auto *process = processes.find(pid)) {
+            cpu.restore(process->registers);
             owner->appendLog(QStringLiteral("Scheduler dispatched P%1").arg(pid));
+        } else {
+            cpu.restore(scheduler.idleProcess().registers);
+        }
     }
 
     void recordCpuTrace(const os::ProcessControlBlock &process, const QString &event)
@@ -148,11 +134,12 @@ struct KernelSimulator::Impl
         row[QStringLiteral("time")] = systemTime;
         row[QStringLiteral("pid")] = process.pid;
         row[QStringLiteral("program")] = process.programPath;
-        row[QStringLiteral("instruction")] = process.currentInstruction;
+        row[QStringLiteral("instruction")] = process.registers.instruction;
         row[QStringLiteral("event")] = event;
-        row[QStringLiteral("pc")] = process.pc;
-        row[QStringLiteral("x")] = process.x;
+        row[QStringLiteral("pc")] = process.registers.pc;
+        row[QStringLiteral("x")] = process.registers.x;
         row[QStringLiteral("quantum")] = process.quantum;
+        lastExecution = row;
         cpuTrace.append(row);
         while (cpuTrace.size() > 160)
             cpuTrace.removeFirst();
@@ -160,86 +147,95 @@ struct KernelSimulator::Impl
 
     void handleDeviceEvents(KernelSimulator *owner, const QVector<os::DeviceEvent> &events)
     {
-        // 设备模块只报告事件，PCB 状态迁移和 PC 推进统一由内核完成。
-        for (const os::DeviceEvent &event : events) {
-            os::ProcessControlBlock *process = processes.find(event.pid);
+        for (const auto &event : events) {
+            auto *process = processes.find(event.pid);
+            if (!process)
+                continue;
             if (event.kind == os::DeviceEvent::Kind::Completed) {
-                if (process) {
-                    process->ioActive = false;
-                    process->blockedDevice = QChar();
-                    process->blockReason.clear();
-                    if (process->state == os::ProcessState::Blocked) {
-                        process->state = os::ProcessState::Ready;
-                        processes.enqueueReady(process->pid);
-                    }
+                if (processes.awake(event.pid)) {
+                    owner->appendLog(QStringLiteral("I/O interrupt: device %1 completed for P%2; process awakened")
+                                         .arg(event.type).arg(event.pid));
                 }
-                owner->appendLog(QStringLiteral("Device %1 completed for P%2; process awakened")
-                                     .arg(event.type)
-                                     .arg(event.pid));
-                continue;
+            } else {
+                process->blockReason = QStringLiteral("I/O on device %1").arg(event.type);
+                owner->appendLog(QStringLiteral("P%1 acquired %2%3 from the wait queue")
+                                     .arg(event.pid).arg(event.type).arg(event.slotNumber));
             }
-
-            if (!process || process->state == os::ProcessState::Exited)
-                continue;
-            process->ioWaiting = false;
-            process->ioActive = true;
-            ++process->pc;
-            process->blockReason = QStringLiteral("I/O on device %1").arg(event.type);
-            owner->appendLog(QStringLiteral("P%1 acquired %2%3 from the wait queue")
-                                 .arg(event.pid)
-                                 .arg(event.type)
-                                 .arg(event.slotNumber));
         }
     }
 
-    void tickDevices(KernelSimulator *owner)
+    void requestDevice(KernelSimulator *owner, int pid, QChar type, int duration)
     {
-        handleDeviceEvents(owner, devices.tick());
-    }
-
-    void tickSleepers(KernelSimulator *owner)
-    {
-        for (int pid : processes.tickSleepers())
-            owner->appendLog(QStringLiteral("P%1 sleep completed; process awakened").arg(pid));
-    }
-
-    void requestDevice(KernelSimulator *owner, os::ProcessControlBlock &process, QChar type, int duration)
-    {
-        process.blockedDevice = type;
-        process.blockReason = QStringLiteral("I/O on device %1").arg(type);
-        process.state = os::ProcessState::Blocked;
-
-        const DeviceRequestResult request = devices.request(process.pid, type, duration);
-        process.ioActive = request.granted;
-        process.ioWaiting = !request.granted;
+        const auto request = devices.request(pid, type, duration);
+        const QString reason = request.granted ? QStringLiteral("I/O on device %1").arg(type)
+                                               : QStringLiteral("Waiting for device %1").arg(type);
+        processes.block(pid, systemTime, reason);
         if (request.granted) {
-            ++process.pc;
             owner->appendLog(QStringLiteral("P%1 acquired %2%3 for %4 ticks")
-                                 .arg(process.pid)
-                                 .arg(type)
-                                 .arg(request.slotNumber)
-                                 .arg(duration));
+                                 .arg(pid).arg(type).arg(request.slotNumber).arg(duration));
         } else {
-            owner->appendLog(QStringLiteral("P%1 blocked: waiting for device %2")
-                                 .arg(process.pid)
-                                 .arg(type));
+            owner->appendLog(QStringLiteral("P%1 blocked: waiting for device %2").arg(pid).arg(type));
         }
         scheduler.clearCurrent();
     }
 
-    void destroyProcess(KernelSimulator *owner, int pid)
+    void destroyProcess(KernelSimulator *owner, int pid, bool killed = false)
     {
-        os::ProcessControlBlock *process = processes.find(pid);
+        const auto *process = processes.find(pid);
         if (!process)
             return;
-        const int value = process->x;
-        const int swapSlot = process->resident ? -1 : process->swapSlot;
+        const int value = process->registers.x;
+        if (pid == calculatorPid) {
+            calculatorCompletion = {{QStringLiteral("status"), killed ? QStringLiteral("Terminated") : QStringLiteral("Completed")},
+                                    {QStringLiteral("output"), killed ? QString() : process->applicationOutput},
+                                    {QStringLiteral("workTotal"), process->workTotal}};
+            if (!killed)
+                owner->appendLog(QStringLiteral("Calculator P%1 result: %2").arg(pid).arg(process->applicationOutput));
+        }
         processes.destroy(pid, memory);
-        if (swapSlot >= 0)
-            swap.release(swapSlot);
         if (scheduler.currentPid() == pid)
             scheduler.clearCurrent();
-        owner->appendLog(QStringLiteral("P%1 exited; memory released; x=%2").arg(pid).arg(value));
+        owner->appendLog((killed ? QStringLiteral("P%1 terminated by user; memory released; x=%2")
+                                 : QStringLiteral("P%1 exited; memory released; x=%2")).arg(pid).arg(value));
+    }
+
+    void serviceInterrupts(KernelSimulator *owner)
+    {
+        lastInterrupts |= cpu.status();
+        if (cpu.pending(CPU::ProgramEnd)) {
+            destroyProcess(owner, scheduler.currentPid());
+            cpu.acknowledge(CPU::ProgramEnd);
+        }
+        if (cpu.pending(CPU::TimeSlice)) {
+            const int pid = scheduler.currentPid();
+            if (auto *process = processes.find(pid)) {
+                process->registers = cpu.registers();
+                owner->appendLog(QStringLiteral("Time slice interrupt: P%1 preempted.").arg(pid));
+                scheduler.preempt(processes);
+            } else {
+                // 同一 tick 也可能已退出或阻塞，不能把这个进程重新入就绪队列。
+                owner->appendLog(QStringLiteral("Time slice interrupt: P%1 already blocked or exited.")
+                                     .arg(lastExecution.value(QStringLiteral("pid")).toInt()));
+            }
+            cpu.acknowledge(CPU::TimeSlice);
+        }
+        if (cpu.pending(CPU::IoComplete)) {
+            handleDeviceEvents(owner, ioEvents);
+            ioEvents.clear();
+            cpu.acknowledge(CPU::IoComplete);
+        }
+    }
+
+    void postDeviceEvents(KernelSimulator *owner, const QVector<os::DeviceEvent> &events)
+    {
+        for (const auto &event : events) {
+            if (event.kind == os::DeviceEvent::Kind::Completed) {
+                ioEvents = events; // 完成和同次设备授予一起按原顺序处理。
+                cpu.raise(CPU::IoComplete);
+                return;
+            }
+        }
+        handleDeviceEvents(owner, events);
     }
 
     void maybeAutoCreate(KernelSimulator *owner)
@@ -247,36 +243,47 @@ struct KernelSimulator::Impl
         if (!autoArrival || systemTime < nextAutoArrival)
             return;
         nextAutoArrival = systemTime + 6 + static_cast<int>(random() % 6);
-        const QStringList executables = fileSystem.executablePaths();
+        const QStringList executables = fileSystem.demoExecutablePaths();
         if (processes.activeCount() >= os::MaxProcesses || executables.isEmpty())
             return;
         const int index = static_cast<int>(random() % static_cast<unsigned int>(executables.size()));
         QString error;
-        createProcess(owner, executables.at(index), true, error);
+        const QString path = executables.at(index);
+        if (createProcess(owner, path, true, error) == WaitingForMemory)
+            owner->appendLog(QStringLiteral("Automatic arrival: %1 waiting for user memory").arg(path));
     }
 
-    void reset()
+    bool reset(QString &error)
     {
-        // 先格式化文件系统，再清空 Swap 分区，确保共享磁盘中的两个区域都回到初始状态。
-        fileSystem.reset();
+        // 镜像重建成功后再重置其他模块；写盘失败时保留当前系统。
+        if (!fileSystem.reset(error))
+            return false;
         memory.reset();
-        swap.reset();
+        cpu.reset();
+        ioEvents.clear();
+        pendingPrograms.clear();
+        lastInterrupts = 0;
         processes.reset();
         scheduler.reset();
+        cpu.restore(scheduler.idleProcess().registers);
         devices.reset();
         applications.reset();
         logs.clear();
         cpuTrace.clear();
+        lastExecution.clear();
         diskResult = {};
         diskComparisons.clear();
         diskPlaybackStep = 0;
         calculatorPid = -1;
+        calculatorCompletion.clear();
         systemTime = 0;
         cpuBusyTicks = 0;
         rollingBusyTicks = 0;
         cpuSamples.clear();
+        random.seed(20260804u);
         nextAutoArrival = 3;
         autoArrival = true;
+        return true;
     }
 };
 
@@ -284,6 +291,7 @@ KernelSimulator::KernelSimulator(QObject *parent)
     : QObject(parent)
     , d(std::make_unique<Impl>())
 {
+    d->cpu.restore(d->scheduler.idleProcess().registers);
     reset();
 }
 
@@ -310,8 +318,7 @@ int KernelSimulator::currentProcessId() const
 
 int KernelSimulator::currentX() const
 {
-    const auto *current = d->processes.find(d->scheduler.currentPid());
-    return current ? current->x : 0;
+    return d->cpu.registers().x;
 }
 
 double KernelSimulator::cpuUtilization() const
@@ -335,16 +342,48 @@ int KernelSimulator::quantum() const
     return d->scheduler.quantum();
 }
 
-void KernelSimulator::setQuantum(int value)
-{
-    d->scheduler.setQuantum(value);
-    emit stateChanged();
-}
-
 QString KernelSimulator::currentInstruction() const
 {
-    const auto *current = d->processes.find(d->scheduler.currentPid());
-    return current ? current->currentInstruction : QStringLiteral("idle");
+    return d->cpu.registers().instruction;
+}
+
+int KernelSimulator::currentPc() const
+{
+    return d->cpu.registers().pc;
+}
+
+int KernelSimulator::lastInterrupts() const
+{
+    return d->lastInterrupts;
+}
+
+QVariantMap KernelSimulator::lastExecution() const
+{
+    return d->lastExecution;
+}
+
+QStringList KernelSimulator::readyPids() const
+{
+    return d->processes.readyPids();
+}
+
+QStringList KernelSimulator::blockedPids() const
+{
+    return d->processes.blockedPids(d->systemTime);
+}
+
+QStringList KernelSimulator::memoryWaiters() const
+{
+    QStringList result;
+    for (const auto &request : d->pendingPrograms)
+        result << QStringLiteral("%1 (%2 B / %3 tick)").arg(request.program.path)
+                      .arg(request.program.code.size()).arg(d->systemTime - request.since);
+    return result;
+}
+
+int KernelSimulator::activeProcessCount() const
+{
+    return d->processes.activeCount();
 }
 
 QString KernelSimulator::currentProcessState() const
@@ -371,16 +410,6 @@ int KernelSimulator::diskFree() const
 QVariantMap KernelSimulator::memoryStats() const
 {
     return d->memory.statsMap();
-}
-
-int KernelSimulator::swapUsed() const
-{
-    return d->swap.used();
-}
-
-int KernelSimulator::swapFree() const
-{
-    return d->swap.free();
 }
 
 bool KernelSimulator::autoArrival() const
@@ -416,35 +445,12 @@ QVariantList KernelSimulator::directoryRows() const
 
 QVariantList KernelSimulator::diskRows() const
 {
-    // 文件系统提供静态分区状态，已用 Swap 槽在此覆盖为动态状态供 QML 着色。
-    QVariantList rows = d->fileSystem.diskRows();
-    for (const QVariant &value : d->swap.rows()) {
-        const QVariantMap slot = value.toMap();
-        if (!slot.value(QStringLiteral("used")).toBool())
-            continue;
-        const int startBlock = slot.value(QStringLiteral("startBlock")).toInt();
-        const int blockCount = slot.value(QStringLiteral("blocks")).toInt();
-        const QString owner = QStringLiteral("Swap slot %1: P%2")
-                                  .arg(slot.value(QStringLiteral("slot")).toInt())
-                                  .arg(slot.value(QStringLiteral("pid")).toInt());
-        for (int offset = 0; offset < blockCount; ++offset) {
-            QVariantMap row = rows.at(startBlock + offset).toMap();
-            row[QStringLiteral("status")] = QStringLiteral("swap-used");
-            row[QStringLiteral("owner")] = owner;
-            rows[startBlock + offset] = row;
-        }
-    }
-    return rows;
+    return d->fileSystem.diskRows();
 }
 
 QVariantList KernelSimulator::fatRows() const
 {
     return d->fileSystem.fatRows();
-}
-
-QVariantList KernelSimulator::swapRows() const
-{
-    return d->swap.rows();
 }
 
 QVariantList KernelSimulator::applicationRows() const
@@ -508,20 +514,19 @@ QString KernelSimulator::launchCalculator(const QString &expression)
     os::Program program;
     program.path = QStringLiteral("calculator");
     program.application = os::ApplicationKind::Calculator;
-    program.applicationId = QStringLiteral("calculator");
-    program.applicationInput = expression;
     program.applicationOutput = QString::number(calculation.value);
     program.workload = calculation.workload;
-    program.instructions = QStringList(calculation.workload, QStringLiteral("calculate"));
-    program.instructions.append(QStringLiteral("end"));
+    program.code = QByteArray(calculation.workload, static_cast<char>(isa::Calculate));
+    program.code.append(static_cast<char>(isa::End));
 
     QString error;
-    const int pid = d->createProgram(this, program, false, error);
+    const int pid = d->createProgram(this, program, false, error, false);
     if (pid < 0) {
         appendLog(QStringLiteral("Calculator could not start: %1").arg(error));
         emit stateChanged();
         return error;
     }
+    d->calculatorCompletion.clear();
     d->calculatorPid = pid;
     d->applications.open(QStringLiteral("calculator"));
     appendLog(QStringLiteral("Calculator P%1 started for %2").arg(pid).arg(expression));
@@ -532,17 +537,13 @@ QString KernelSimulator::launchCalculator(const QString &expression)
 QString KernelSimulator::calculatorStatus() const
 {
     const os::ProcessControlBlock *process = d->processes.find(d->calculatorPid);
-    if (!process)
-        return QStringLiteral("Idle");
-    if (process->state == os::ProcessState::Exited)
-        return QStringLiteral("Completed");
-    return os::processStateName(process->state);
+    return process ? os::processStateName(process->state)
+                   : d->calculatorCompletion.value(QStringLiteral("status"), QStringLiteral("Idle")).toString();
 }
 
 QString KernelSimulator::calculatorResult() const
 {
-    const os::ProcessControlBlock *process = d->processes.find(d->calculatorPid);
-    return process && process->state == os::ProcessState::Exited ? process->applicationOutput : QString();
+    return d->calculatorCompletion.value(QStringLiteral("output")).toString();
 }
 
 int KernelSimulator::calculatorProcessId() const
@@ -559,7 +560,7 @@ int KernelSimulator::calculatorWorkRemaining() const
 int KernelSimulator::calculatorWorkTotal() const
 {
     const os::ProcessControlBlock *process = d->processes.find(d->calculatorPid);
-    return process ? process->workTotal : 0;
+    return process ? process->workTotal : d->calculatorCompletion.value(QStringLiteral("workTotal")).toInt();
 }
 
 QString KernelSimulator::launchStressTest()
@@ -569,10 +570,10 @@ QString KernelSimulator::launchStressTest()
     for (int index = 0; index < 6; ++index) {
         os::Program program;
         program.path = QStringLiteral("stress-%1").arg(index + 1);
-        program.instructions = QStringList(72, QStringLiteral("x++"));
-        program.instructions.append(QStringLiteral("end"));
+        program.code = QByteArray(72, static_cast<char>(isa::Increment));
+        program.code.append(static_cast<char>(isa::End));
         QString error;
-        const int pid = d->createProgram(this, program, false, error);
+        const int pid = d->createProgram(this, program, false, error, false);
         if (pid >= 0)
             started << QStringLiteral("P%1").arg(pid);
     }
@@ -605,19 +606,12 @@ QString KernelSimulator::stopStressTest()
 
 void KernelSimulator::terminateProcess(int pid)
 {
-    os::ProcessControlBlock *process = d->processes.find(pid);
-    if (!process || process->state == os::ProcessState::Exited)
+    if (!d->processes.find(pid))
         return;
-    // 所有终止入口共用设备清理，避免 I/O 槽或等待队列残留已退出 PID。
     d->handleDeviceEvents(this, d->devices.cancelProcess(pid));
-    const int value = process->x;
-    const int swapSlot = process->resident ? -1 : process->swapSlot;
-    if (d->scheduler.currentPid() == pid)
-        d->scheduler.clearCurrent();
-    d->processes.destroy(pid, d->memory);
-    if (swapSlot >= 0)
-        d->swap.release(swapSlot);
-    appendLog(QStringLiteral("P%1 terminated by user; memory released; x=%2").arg(pid).arg(value));
+    d->destroyProcess(this, pid, true);
+    if (d->scheduler.currentPid() == Scheduler::NoPid)
+        d->dispatch(this);
     emit stateChanged();
 }
 
@@ -734,16 +728,16 @@ QString KernelSimulator::executeCommand(const QString &line)
     };
 
     if (command == QStringLiteral("help"))
-        return finish(QStringLiteral("Commands: create delete type copy move mkdir rmdir dir run kill format help"));
-    if (command == QStringLiteral("format")) {
-        reset();
-        return finish(QStringLiteral("Disk formatted and demo files restored."));
-    }
+        return finish(QStringLiteral("Commands: create delete type copy move mkdir rmdir dir readonly run kill format help"));
+    if (command == QStringLiteral("format"))
+        return reset();
     if (command == QStringLiteral("run")) {
         if (tokens.size() < 2)
             return finish(QStringLiteral("Usage: run \\path.e"));
         QString error;
         const int pid = d->createProcess(this, tokens.at(1), false, error);
+        if (pid == Impl::WaitingForMemory)
+            return finish(QStringLiteral("%1 queued: waiting for user memory.").arg(tokens.at(1)));
         if (pid < 0)
             return finish(error);
         return finish(QStringLiteral("Process P%1 entered the ready queue.").arg(pid));
@@ -771,20 +765,25 @@ QString KernelSimulator::executeCommand(const QString &line)
 
 void KernelSimulator::step()
 {
-    // 单个离散 tick 的固定顺序，保证同一输入下可复现调度与设备事件。
+    // 到期 I/O 先设置 PSW 并处理，随后才允许调度与取指。
     ++d->systemTime;
-    d->tickSleepers(this);
-    d->tickDevices(this);
+    d->lastInterrupts = 0;
+    d->postDeviceEvents(this, d->devices.tick());
+    d->serviceInterrupts(this);
+    d->admitWaiting(this);
     d->maybeAutoCreate(this);
-
-    const int currentPid = d->scheduler.currentPid();
-    const auto *currentState = d->processes.find(currentPid);
-    if (currentPid != -1 && (!currentState || currentState->state != os::ProcessState::Running))
-        d->scheduler.clearCurrent();
-    if (d->scheduler.currentPid() == -1)
+    if (d->scheduler.currentPid() <= Scheduler::IdlePid)
         d->dispatch(this);
 
-    if (d->scheduler.currentPid() == -1) {
+    const int pid = d->scheduler.currentPid();
+    if (pid == Scheduler::IdlePid) {
+        d->cpu.executeIdle();
+        d->lastExecution = {{QStringLiteral("time"), d->systemTime},
+                            {QStringLiteral("pid"), pid},
+                            {QStringLiteral("instruction"), d->cpu.registers().instruction},
+                            {QStringLiteral("x"), d->cpu.registers().x},
+                            {QStringLiteral("pc"), d->cpu.registers().pc},
+                            {QStringLiteral("quantum"), 0}};
         d->recordCpuSample(false);
         if (d->systemTime % 5 == 0)
             appendLog(QStringLiteral("CPU idle; no ready process."));
@@ -792,79 +791,46 @@ void KernelSimulator::step()
         return;
     }
 
-    const int pid = d->scheduler.currentPid();
-    os::ProcessControlBlock *process = d->processes.find(pid);
-    if (!process) {
-        d->recordCpuSample(false);
-        d->scheduler.clearCurrent();
-        emit stateChanged();
-        return;
-    }
-
+    auto *process = d->processes.find(pid);
+    Q_ASSERT(process);
     ++d->cpuBusyTicks;
     d->recordCpuSample(true);
-    const os::CpuInstructionResult result = d->cpu.executeOne(*process);
-    QString traceEvent = result.message;
-    if (result.kind == os::CpuInstructionResult::Kind::DeviceRequest)
-        traceEvent = QStringLiteral("request device %1").arg(result.device);
-    else if (result.kind == os::CpuInstructionResult::Kind::ShellCommand)
-        traceEvent = QStringLiteral("shell: %1").arg(result.shellCommand);
-    else if (result.kind == os::CpuInstructionResult::Kind::Yield)
-        traceEvent = QStringLiteral("yield");
-    else if (result.kind == os::CpuInstructionResult::Kind::Sleep)
-        traceEvent = QStringLiteral("sleep %1").arg(result.duration);
-    else if (result.kind == os::CpuInstructionResult::Kind::Exited)
-        traceEvent = QStringLiteral("exit");
-    d->recordCpuTrace(*process, traceEvent);
+    const auto opcode = d->memory.fetch(pid, process->memoryStart, d->cpu.registers().pc);
+    const auto result = d->cpu.executeOne(pid, opcode);
+    if (opcode == isa::Calculate)
+        --process->workRemaining;
+    process->registers = d->cpu.registers();
+    --process->quantum;
+    using Kind = os::CpuInstructionResult::Kind;
+    QString event = result.message;
+    if (result.kind == Kind::DeviceRequest)
+        event = QStringLiteral("request device %1").arg(result.device);
+    else if (result.kind == Kind::Exited)
+        event = QStringLiteral("exit");
+    else if (opcode == isa::Calculate)
+        event = QStringLiteral("calculate; %1 ticks remaining").arg(process->workRemaining);
+    d->recordCpuTrace(*process, event);
     if (!result.message.isEmpty())
         appendLog(result.message);
 
-    if (result.kind == os::CpuInstructionResult::Kind::DeviceRequest) {
-        d->requestDevice(this, *process, result.device, result.duration);
-    } else if (result.kind == os::CpuInstructionResult::Kind::Exited) {
-        if (process->application == os::ApplicationKind::Calculator)
-            appendLog(QStringLiteral("Calculator P%1 result: %2").arg(pid).arg(process->applicationOutput));
-        d->destroyProcess(this, pid);
-    } else if (result.kind == os::CpuInstructionResult::Kind::Yield) {
-        d->scheduler.preempt(d->processes);
-    } else if (result.kind == os::CpuInstructionResult::Kind::Sleep) {
-        process->sleepRemaining = result.duration;
-        process->state = os::ProcessState::Blocked;
-        process->blockReason = QStringLiteral("Sleeping (%1 ticks)").arg(result.duration);
-        d->scheduler.clearCurrent();
-    } else if (result.kind == os::CpuInstructionResult::Kind::ShellCommand) {
-        const QString command = result.shellCommand.section(QRegularExpression(QStringLiteral("\\s+")), 0, 0).toLower();
-        if (command == QStringLiteral("format")) {
-            appendLog(QStringLiteral("P%1 script command denied: format is not allowed.").arg(pid));
-        } else {
-            executeCommand(result.shellCommand);
-        }
-    }
-
-    // 脚本 run 可扩展 PCB 容器，kill 可终止当前进程；此处必须重新查询 PID。
-    if ((result.kind == os::CpuInstructionResult::Kind::Executed
-         || result.kind == os::CpuInstructionResult::Kind::ShellCommand)
-        && d->scheduler.currentPid() == pid) {
-        os::ProcessControlBlock *current = d->processes.find(pid);
-        if (current && current->state == os::ProcessState::Running) {
-            --current->quantum;
-            if (current->quantum <= 0) {
-                appendLog(QStringLiteral("Time slice interrupt: P%1 preempted.").arg(pid));
-                d->scheduler.preempt(d->processes);
-            }
-        }
-    }
-
-    if (d->scheduler.currentPid() == -1)
+    if (process->quantum == 0)
+        d->cpu.raise(CPU::TimeSlice);
+    if (result.kind == Kind::DeviceRequest)
+        d->requestDevice(this, pid, result.device, result.duration);
+    d->serviceInterrupts(this);
+    if (d->scheduler.currentPid() == Scheduler::NoPid)
         d->dispatch(this);
     emit stateChanged();
 }
 
-void KernelSimulator::reset()
+QString KernelSimulator::reset()
 {
-    d->reset();
-    appendLog(QStringLiteral("System reset; FAT disk and demo programs ready."));
+    QString message;
+    if (d->reset(message))
+        message = QStringLiteral("System reset; FAT disk and demo programs ready.");
+    appendLog(message);
     emit stateChanged();
+    return message;
 }
 
 void KernelSimulator::clearLogs()

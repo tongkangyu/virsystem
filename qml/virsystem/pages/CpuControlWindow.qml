@@ -121,12 +121,10 @@ ApplicationWindow {
                         RowLayout {
                             Layout.fillWidth: true
                             Label { text: qsTr("时间片"); color: cpuWindow.muted; Layout.preferredWidth: 70 }
-                            SpinBox {
-                                objectName: "quantumSpin"
-                                from: 1
-                                to: 32
-                                value: bridge ? bridge.quantum : 6
-                                onValueModified: if (bridge) bridge.quantum = value
+                            Label {
+                                text: (bridge ? bridge.quantum : 6) + qsTr(" tick（实验六固定）")
+                                color: cpuWindow.ink
+                                Layout.preferredWidth: 128
                             }
                             Label { text: qsTr("模拟时钟间隔"); color: cpuWindow.muted; Layout.preferredWidth: 105 }
                             SpinBox {
