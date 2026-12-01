@@ -4,7 +4,7 @@
 
 #include <QString>
 
-// 单一物理磁盘镜像，为 FAT 文件系统提供固定大小的块读写。
+// 单一物理磁盘镜像，FAT 文件系统和 SwapManager 通过该对象共享块读写。
 class DiskImage final
 {
 public:
@@ -14,7 +14,7 @@ public:
     QByteArray readBlock(int block) const;
     void writeBlock(int block, const QByteArray &data);
     void writeBytes(int offset, const QByteArray &data);
-    bool sync(QString &error) const;
+    void sync();
 
     QString path() const;
 

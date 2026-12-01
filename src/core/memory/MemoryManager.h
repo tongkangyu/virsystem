@@ -4,8 +4,7 @@
 
 #include <QVariantMap>
 
-#include <list>
-#include <optional>
+#include <vector>
 
 // 用于 UI 显示的动态分区统计信息。
 struct MemoryStats
@@ -23,8 +22,7 @@ public:
     MemoryManager();
 
     void reset();
-    bool load(const QByteArray &code, int pid, int &start);
-    std::optional<quint8> fetch(int pid, int start, int offset) const;
+    bool allocate(int size, int pid, int &start);
     void release(int pid); // 释放后立即合并相邻空闲分区。
     int used() const;
     MemoryStats stats() const;
@@ -32,7 +30,5 @@ public:
     QVariantList rows() const;
 
 private:
-    bool allocate(int size, int pid, int &start);
-    std::array<quint8, os::UserMemorySize> bytes{};
-    std::list<os::MemoryPartition> partitions;
+    std::vector<os::MemoryPartition> partitions;
 };

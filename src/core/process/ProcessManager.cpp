@@ -1,32 +1,8 @@
 #include "ProcessManager.h"
-#include "../cpu/InstructionCodec.h"
+
+// ProcessManager 维护 PCB 与就绪队列，具体派发和抢占由 Scheduler 完成。
 
 #include <algorithm>
-
-namespace {
-QVariantMap snapshot(const os::ProcessControlBlock &process)
-{
-    return {{QStringLiteral("pid"), process.pid},
-            {QStringLiteral("program"), process.programPath},
-            {QStringLiteral("state"), os::processStateName(process.state)},
-            {QStringLiteral("pc"), process.registers.pc},
-            {QStringLiteral("total"), process.programSize},
-            {QStringLiteral("x"), process.registers.x},
-            {QStringLiteral("quantum"), process.quantum},
-            {QStringLiteral("memory"), process.memorySize},
-            {QStringLiteral("reason"), process.blockReason},
-            {QStringLiteral("instruction"), process.registers.instruction},
-            {QStringLiteral("memoryStart"), process.memoryStart},
-            {QStringLiteral("output"), process.applicationOutput},
-            {QStringLiteral("workRemaining"), process.workRemaining},
-            {QStringLiteral("workTotal"), process.workTotal}};
-}
-
-void removePid(std::deque<int> &queue, int pid)
-{
-    queue.erase(std::remove(queue.begin(), queue.end(), pid), queue.end());
-}
-}
 
 ProcessManager::ProcessManager()
 {
@@ -35,155 +11,200 @@ ProcessManager::ProcessManager()
 
 void ProcessManager::reset()
 {
-    processes = {};
-    blankQueue.clear();
-    for (int slot = 0; slot < os::MaxProcesses; ++slot)
-        blankQueue.push_back(slot);
+    processes.clear();
     readyQueue.clear();
-    blockedQueue.clear();
-    history.clear();
     nextPid = 1;
 }
 
 int ProcessManager::create(const os::Program &program, MemoryManager &memory, QString &error)
 {
-    if (blankQueue.empty()) {
+    if (activeCount() >= os::MaxProcesses) {
         error = QStringLiteral("PCB area is full.");
         return -1;
     }
-    int start = -1;
-    if (!memory.load(program.code, nextPid, start)) {
+
+    const int pid = nextPid++;
+    const int requestedMemory = std::max(1, static_cast<int>(program.instructions.size()));
+    int memoryStart = -1;
+    if (!memory.allocate(requestedMemory, pid, memoryStart)) {
         error = QStringLiteral("User memory cannot satisfy this process.");
         return -1;
     }
 
-    auto &process = processes[blankQueue.front()];
-    blankQueue.pop_front();
-    process.pid = nextPid++;
+    os::ProcessControlBlock process;
+    process.pid = pid;
     process.programPath = program.path;
-    process.memoryStart = start;
-    process.memorySize = process.programSize = static_cast<int>(program.code.size());
+    process.instructions = program.instructions;
+    process.state = os::ProcessState::New;
+    process.memoryStart = memoryStart;
+    process.memorySize = requestedMemory;
     process.application = program.application;
+    process.applicationId = program.applicationId;
+    process.applicationInput = program.applicationInput;
     process.applicationOutput = program.applicationOutput;
-    process.workRemaining = process.workTotal = program.workload;
-    process.registers.instruction = isa::mnemonic(static_cast<quint8>(program.code.front()));
-    enqueueReady(process.pid);
-    return process.pid;
+    process.workRemaining = program.workload;
+    process.workTotal = program.workload;
+    process.currentInstruction = process.instructions.isEmpty() ? QStringLiteral("end") : process.instructions.first();
+    processes.push_back(std::move(process));
+    enqueueReady(pid);
+    find(pid)->state = os::ProcessState::Ready;
+    return pid;
 }
 
 void ProcessManager::destroy(int pid, MemoryManager &memory)
 {
-    auto *process = find(pid);
-    if (!process)
+    os::ProcessControlBlock *target = find(pid);
+    if (!target)
         return;
     memory.release(pid);
-    removePid(readyQueue, pid);
-    removePid(blockedQueue, pid);
-    process->state = os::ProcessState::Exited;
-    process->memoryStart = -1;
-    process->memorySize = 0;
-    process->blockReason.clear();
-    process->quantum = 0;
-    history.append(snapshot(*process));
-    if (history.size() > 32)
-        history.removeFirst();
-    const int slot = static_cast<int>(process - processes.data());
-    *process = {};
-    blankQueue.push_back(slot);
-}
-
-bool ProcessManager::block(int pid, int tick, const QString &reason)
-{
-    auto *process = find(pid);
-    if (!process || process->state != os::ProcessState::Running)
-        return false;
-    process->state = os::ProcessState::Blocked;
-    process->blockReason = reason;
-    process->blockedAt = tick;
-    blockedQueue.push_back(pid);
-    return true;
-}
-
-bool ProcessManager::awake(int pid)
-{
-    auto *process = find(pid);
-    if (!process || process->state != os::ProcessState::Blocked)
-        return false;
-    removePid(blockedQueue, pid);
-    process->blockReason.clear();
-    enqueueReady(pid);
-    return true;
+    target->state = os::ProcessState::Exited;
+    target->memoryStart = -1;
+    target->memorySize = 0;
+    target->blockReason.clear();
+    target->ioActive = false;
+    target->ioWaiting = false;
+    target->sleepRemaining = 0;
+    target->currentInstruction = QStringLiteral("end");
+    target->resident = true;
+    target->swapSlot = -1;
 }
 
 os::ProcessControlBlock *ProcessManager::find(int pid)
 {
-    if (pid > 0) {
-        for (auto &process : processes)
-            if (process.pid == pid)
-                return &process;
+    for (auto &process : processes) {
+        if (process.pid == pid)
+            return &process;
     }
     return nullptr;
 }
 
 const os::ProcessControlBlock *ProcessManager::find(int pid) const
 {
-    if (pid > 0) {
-        for (const auto &process : processes)
-            if (process.pid == pid)
-                return &process;
+    for (const auto &process : processes) {
+        if (process.pid == pid)
+            return &process;
     }
     return nullptr;
 }
 
 int ProcessManager::activeCount() const
 {
-    return os::MaxProcesses - static_cast<int>(blankQueue.size());
+    int count = 0;
+    for (const auto &process : processes) {
+        if (process.state != os::ProcessState::Exited)
+            ++count;
+    }
+    return count;
+}
+
+int ProcessManager::peekReady() const
+{
+    for (const int pid : readyQueue) {
+        const os::ProcessControlBlock *process = find(pid);
+        if (process && process->state == os::ProcessState::Ready)
+            return pid;
+    }
+    return -1;
+}
+
+int ProcessManager::swapCandidate(int excludedPid) const
+{
+    // 只换出可安全停止的就绪进程，避免打断正在运行或进行 I/O 的进程。
+    for (const auto &process : processes) {
+        if (process.pid == excludedPid || process.state != os::ProcessState::Ready || !process.resident)
+            continue;
+        if (!process.ioActive && !process.ioWaiting)
+            return process.pid;
+    }
+    return -1;
+}
+
+void ProcessManager::markSwappedOut(int pid, int slot)
+{
+    os::ProcessControlBlock *process = find(pid);
+    if (!process)
+        return;
+    process->resident = false;
+    process->memoryStart = -1;
+    process->swapSlot = slot;
+    process->blockReason = QStringLiteral("Swapped out");
+    ++process->swapOutCount;
+}
+
+void ProcessManager::markSwappedIn(int pid, int start)
+{
+    os::ProcessControlBlock *process = find(pid);
+    if (!process)
+        return;
+    process->resident = true;
+    process->memoryStart = start;
+    process->swapSlot = -1;
+    process->blockReason.clear();
+    ++process->swapInCount;
+}
+
+QVector<int> ProcessManager::tickSleepers()
+{
+    QVector<int> awakened;
+    for (auto &process : processes) {
+        if (process.state != os::ProcessState::Blocked || process.sleepRemaining <= 0)
+            continue;
+        --process.sleepRemaining;
+        if (process.sleepRemaining > 0)
+            continue;
+        process.blockReason.clear();
+        process.state = os::ProcessState::Ready;
+        enqueueReady(process.pid);
+        awakened.append(process.pid);
+    }
+    return awakened;
 }
 
 void ProcessManager::enqueueReady(int pid)
 {
-    if (auto *process = find(pid)) {
-        process->state = os::ProcessState::Ready;
-        if (std::find(readyQueue.begin(), readyQueue.end(), pid) == readyQueue.end())
-            readyQueue.push_back(pid);
-    }
+    if (std::find(readyQueue.cbegin(), readyQueue.cend(), pid) != readyQueue.cend())
+        return;
+    readyQueue.push_back(pid);
 }
 
 int ProcessManager::dequeueReady()
 {
-    if (readyQueue.empty())
-        return -1;
-    const int pid = readyQueue.front();
-    readyQueue.pop_front();
-    return pid;
-}
-
-QStringList ProcessManager::readyPids() const
-{
-    QStringList result;
-    for (const int pid : readyQueue)
-        result << QStringLiteral("P%1").arg(pid);
-    return result;
-}
-
-QStringList ProcessManager::blockedPids(int time) const
-{
-    QStringList result;
-    for (const int pid : blockedQueue) {
-        const auto *process = find(pid);
-        if (process)
-            result << QStringLiteral("P%1 (%2 tick)").arg(pid).arg(time - process->blockedAt);
+    while (!readyQueue.empty()) {
+        const int pid = readyQueue.front();
+        readyQueue.pop_front();
+        const os::ProcessControlBlock *process = find(pid);
+        if (process && process->state == os::ProcessState::Ready)
+            return pid;
     }
-    return result;
+    return -1;
 }
 
 QVariantList ProcessManager::rows() const
 {
     QVariantList result;
-    for (const auto &process : processes)
-        if (process.pid > 0)
-            result.append(snapshot(process));
-    for (auto it = history.crbegin(); it != history.crend(); ++it)
-        result.append(*it);
+    for (const auto &process : processes) {
+        QVariantMap row;
+        row[QStringLiteral("pid")] = process.pid;
+        row[QStringLiteral("program")] = process.programPath;
+        row[QStringLiteral("state")] = os::processStateName(process.state);
+        row[QStringLiteral("pc")] = process.pc;
+        row[QStringLiteral("total")] = process.instructions.size();
+        row[QStringLiteral("x")] = process.x;
+        row[QStringLiteral("quantum")] = process.quantum;
+        row[QStringLiteral("memory")] = process.memorySize;
+        row[QStringLiteral("reason")] = process.blockReason;
+        row[QStringLiteral("instruction")] = process.currentInstruction;
+        row[QStringLiteral("memoryStart")] = process.memoryStart;
+        row[QStringLiteral("resident")] = process.resident;
+        row[QStringLiteral("swapSlot")] = process.swapSlot;
+        row[QStringLiteral("swapInCount")] = process.swapInCount;
+        row[QStringLiteral("swapOutCount")] = process.swapOutCount;
+        row[QStringLiteral("sleepRemaining")] = process.sleepRemaining;
+        row[QStringLiteral("application")] = process.applicationId;
+        row[QStringLiteral("output")] = process.applicationOutput;
+        row[QStringLiteral("workRemaining")] = process.workRemaining;
+        row[QStringLiteral("workTotal")] = process.workTotal;
+        result.append(row);
+    }
     return result;
 }

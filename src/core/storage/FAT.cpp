@@ -1,6 +1,6 @@
 #include "FAT.h"
 
-// FAT 表项与物理块一一对应；根目录块只用于根目录。
+// FAT 的保留块规则集中在此处，避免文件系统和交换管理器重复判断分区边界。
 
 #include <QVariantMap>
 
@@ -12,9 +12,14 @@ FAT::FAT()
 void FAT::format()
 {
     entries.fill(0);
-    for (int block : os::FatBlocks)
+    for (int block = os::FatStartBlock; block <= os::FatStartBlock + 3; ++block)
         entries[block] = os::ReservedValue;
     entries[os::RootBlock] = os::EndOfChain;
+    // Swap 分区在 FAT 中永久标为保留值，普通文件分配器不会跨入该区域。
+    for (int block = os::SwapStartBlock; block <= os::SwapEndBlock; ++block)
+        entries[block] = os::ReservedValue;
+    entries[254] = os::ReservedValue;
+    entries[255] = os::ReservedValue;
 }
 
 int FAT::value(int block) const
@@ -36,7 +41,7 @@ QVector<int> FAT::chain(int start) const
     int current = start;
     for (int guard = 0; guard < os::BlockCount && current >= 0 && current < os::BlockCount; ++guard) {
         result.append(current);
-        if (entries[current] == os::EndOfChain || entries[current] == os::ReservedValue || entries[current] == 0)
+        if (entries[current] == os::EndOfChain || entries[current] == 0)
             break;
         current = entries[current];
     }
@@ -103,6 +108,5 @@ void FAT::writeTo(DiskImage &disk) const
     QByteArray bytes(os::BlockCount, '\0');
     for (int block = 0; block < os::BlockCount; ++block)
         bytes[block] = static_cast<char>(entries[block]);
-    for (int i = 0; i < static_cast<int>(os::FatBlocks.size()); ++i)
-        disk.writeBlock(os::FatBlocks[i], bytes.mid(i * os::BlockSize, os::BlockSize));
+    disk.writeBytes(0, bytes);
 }

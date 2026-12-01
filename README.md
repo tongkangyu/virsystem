@@ -463,13 +463,3 @@ cmake --build build\profile --config Debug
 仅允许个人学习、研究、教学等非商业用途；任何商业用途必须另行获得授权。
 
 Copyright (c) 2026 HongyuTung
-
-## 实验六规格补充
-
-当前模拟器采用实验六的固定规格：10 个用户 PCB、P0 闲逛进程、512 B 用户内存、固定 6 tick RR 时间片、A/B/C 三类独占设备，以及 256 个 64 B 磁盘块。`.e` 程序会先编码为 1 字节指令，再写入 FAT 链；主界面显示本步指令、PC、AX、PSW 中断、就绪/阻塞队列和待装入队列。
-
-实验六验收操作见 [Docs/TEST_OPERATIONS.md](Docs/TEST_OPERATIONS.md)，模块边界见 [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md)。CMake 会在 `BUILD_TESTING=ON` 时注册 `lab6_smoke`，可从隔离工作目录运行：
-
-```powershell
-ctest --test-dir build\lab6 -C Release --output-on-failure
-```

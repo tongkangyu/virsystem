@@ -1,30 +1,59 @@
-# 实验六 · 模块与布局
+# 模拟操作系统模块结构
+
+## 分层关系
 
 ```text
-QML <-> KernelBridge（QTimer、状态快照）
-           -> KernelSimulator（时钟、装入队列、中断处理）
-                -> FileSystem -> FAT + DiskImage
-                -> ProcessManager + Scheduler
-                -> MemoryManager -> 动态分区链表 + 512 字节用户区
-                -> CPU -> AX / PC / IR / PSW
-                -> DeviceManager -> A×2 / B×3 / C×3
+KernelSimulator
+  -> DiskImage -> FileSystem + SwapManager
+  -> ProcessManager -> MemoryManager
+  -> Scheduler -> ProcessManager
+  -> CPU -> ProcessControlBlock
+  -> DeviceManager -> ProcessControlBlock events
+  -> ApplicationManager + CalculatorEngine
+  -> DiskScheduler -> independent 1500-track model
+  -> KernelBridge -> QML
 ```
 
-## 磁盘和指令
+`KernelSimulator` 是系统时钟和事件协调层。它按每个 tick 的固定顺序推进设备、自动到达、调度和 CPU 执行，并负责生成日志和通知 QML 刷新。它不直接修改目录节点、FAT 表、内存分区、PCB 或设备槽位。
 
-`disk.img` 包含 256 个 64 B 块。根目录在第 2 块，固定 8 项；子目录在数据区，可随条目增加而加链。目录项为名称 3 B、扩展名 1 B、属性 1 B、起始块 1 B、长度 2 B。长度字段只用于记录文件字节数；目录项固定填 0，子目录块链由 FAT 给出，界面条目数由目录内容计算。每个文件至少独占一个块，长文件由 FAT 链连接。文件命令保存完整的目录树、FAT 和块数据快照后尝试修改；`QSaveFile` 原子提交镜像，失败则恢复内存快照并报告错误。
+## 模块职责
 
-指导书的两块 FAT 与 256 个单字节表项无法同时满足。因此定义 FAT 物理块列表 `[0, 1, 3, 4]`，第 `i` 项位于 `FatBlocks[i / 64]` 的 `i % 64` 字节。可分配块为 5–255；表项值 0 表示空闲、1 表示保留、2 表示链尾，避免把可分配的块号误作标记。
+- `SystemTypes.h`：保存系统常量、PCB、目录节点、内存分区、设备事件和 CPU 结果等共享数据结构。
+- `storage/DiskImage`：负责 256 个磁盘块的原始读写和 `disk.img` 同步；文件系统与交换管理器共享该对象。
+- `storage/FAT`：负责 FAT 表、链表遍历、数据块分配/回收和 FAT 快照。
+- `filesystem/FileSystem`：负责路径解析、目录树、文件内容、目录表持久化、文件命令和文件系统快照。
+- `memory/MemoryManager`：负责 512 B 动态分区、首次适配、分割、释放和相邻空闲区合并。
+- `memory/SwapManager`：负责 8 个固定交换槽和 PCB 快照；槽位映射到 `disk.img` 的独立 `126-253` 块 Swap 分区。
+- `process/ProcessManager`：负责 PCB 生命周期、PID、内存申请/释放和就绪队列的基础操作。
+- `process/Scheduler`：负责时间片轮转、派发、抢占和当前运行进程。
+- `cpu/CPU`：解释 `x=数字`、`x++`、`x--`、`!A/B/C时间` 和 `end`，返回 CPU 事件，不负责调度或日志。
+- `device/DeviceManager`：负责 A/B/C 设备槽位、等待队列、倒计时和完成/授予事件。
+- `apps/ApplicationManager`：负责应用注册、打开状态和应用区列表。
+- `apps/CalculatorEngine`：解析带括号、四则运算和取模的有符号 `qint64` 表达式，并拒绝除零和溢出。
+- `disk/DiskScheduler`：在独立的 1500 道模型上生成固定种子的 400 个请求，执行 FCFS、SSTF、SCAN 和 C-SCAN。
+- `qt/KernelBridge`：只负责把 `KernelSimulator` 状态暴露给 QML。
 
-`InstructionCodec` 负责把 `.e` 源码编译、反汇编：0 为 `end`，1/2 为加减，3–102 为 `x=0` 至 `x=99`，103–129 为 `!A1` 至 `!C9`。130 仅用于内建计算器，不是 `.e` 公开指令。文件读取和程序装入沿 FAT 链获取实际字节。
+## Tick 顺序
 
-## 进程、存储与中断
+1. 系统时钟增加 1。
+2. 设备倒计时，处理完成事件和等待队列授予事件。
+3. 根据自动到达开关创建新进程。
+4. 当前进程无效时从就绪队列派发进程；非驻留进程先从交换槽换入，必要时换出一个就绪进程。
+5. CPU 执行一条指令。
+6. 根据 CPU 结果执行设备阻塞、进程退出或时间片抢占。
+7. 没有当前进程时再次派发，并通知界面刷新。
 
-- `ProcessManager` 使用固定数组保存 10 个 PCB，并维护空白槽、FIFO 就绪和阻塞队列。`create`、`destroy`、`block`、`awake` 更新状态和对应队列。退出后历史快照与活动 PCB 分离。
-- `MemoryManager` 用 `std::list` 管理动态分区，512 B 数组存指令。装入失败的程序等待重新分配；大于 512 B 的程序直接拒绝。每次取指验证 PID、段基址和 PC 边界。
-- `Scheduler` 用固定 6 tick 时间片执行 RR。CPU 的 AX、PC、IR 存在独立寄存器组中，切换时从 PCB 恢复，执行后同步并在抢占时保存。没有就绪进程时调度常驻的系统进程 P0，不占用用户区或 10 个用户 PCB 槽。
-- `CPU` 管理 PSW。结束、时钟、I/O 事件分别置位 `1`、`2`、`4`；内核分派处理后清位。时间片归零即置位；若本步已阻塞或退出，只确认该中断，不进行重复调度。设备授予时等待进程仍阻塞，直到它自己的 I/O 完成。
+## 数据边界
 
-每个 tick：系统时间 +1 → 设备倒计时 → 处理待决 I/O 中断 → 重试待装入、模拟自动到达 → 派发进程 → 校验并取一条指令、时间片减 1 → 处理设备请求和结束/时钟中断 → 在派发前保留本步执行快照 → 必要时再派发并刷新界面。主界面分别显示刚执行的指令、结果与当前调度后的 CPU 现场。
+- 文件系统只通过 `Program` 向进程管理器提供可执行程序路径和指令列表。
+- CPU 只改变传入 PCB 的指令位置和寄存器值，并通过 `CpuInstructionResult` 请求设备或报告退出。
+- 设备管理器只产生 `DeviceEvent`，进程状态、PC 和就绪队列由协调层更新。
+- 交换管理器只保存非驻留 PCB 快照；Swap 分区不由 FAT 分配，交换槽在进程退出或换入后释放。
+- 磁盘调度实验不读取 FAT 磁盘，避免把实验轨迹和文件系统块布局混在一起。
+- QML 只读取 `QVariantList` 快照和调用 `KernelSimulator` 命令，不持有核心对象指针。
 
-Qt 的单个 GUI 定时器按固定顺序模拟并发活动，不使用实际线程竞争。磁盘调度对比使用独立逻辑模型，与 FAT 镜像无关。
+## 当前验证
+
+- Debug 构建：通过。
+- `appvirsystem.exe --smoke-test`：`SMOKE TEST PASS`。
+- `all_qmllint`：通过；QML 仍有未限定访问风格警告，但没有语法或类型错误。

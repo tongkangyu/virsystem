@@ -7,7 +7,7 @@
 
 #include <array>
 
-// FAT 只管理普通文件数据区；FAT 和根目录所在块永不参与普通分配。
+// FAT 只管理普通文件数据区；Swap 分区在 format() 时被标为保留，永不参与分配。
 class FAT final
 {
 public:
