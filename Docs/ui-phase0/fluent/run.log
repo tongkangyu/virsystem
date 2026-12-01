@@ -1,0 +1,77 @@
+qml: FLUENT_PROBE_START
+qml: FLUENT_STYLE_IMPORT QtQuick.Controls.FluentWinUI3
+qml: FLUENT_STYLE_LOADED appWindow=FluentProbe_QMLTYPE_1555(0x28428882a30) colorScheme=2 dpr=1.25
+qml: STYLE_CHECK Button __config=true background=ButtonBackground_QMLTYPE_1546(0x28428dbda00) bg_accented=true
+qml: PASS style.Button | background=ButtonBackground_QMLTYPE_1546(0x28428dbda00)
+qml: STYLE_CHECK TextField __config=true background=StyleImage_QMLTYPE_1553(0x28428dbf8a0) bg_accented=false
+qml: PASS style.TextField | background=StyleImage_QMLTYPE_1553(0x28428dbf8a0)
+qml: STYLE_CHECK Switch __config=true background=null bg_accented=false
+qml: PASS style.Switch | background=null
+qml: STYLE_CHECK ToolButton __config=true background=ButtonBackground_QMLTYPE_1546(0x28428dbfc20) bg_accented=true
+qml: PASS style.ToolButton | background=ButtonBackground_QMLTYPE_1546(0x28428dbfc20)
+qml: STYLE_CHECK DialogOkButton background=ButtonBackground_QMLTYPE_1546(0x28428dc37f0) accented=true text="确定"
+qml: PASS style.DialogOkButton | background=ButtonBackground_QMLTYPE_1546(0x28428dc37f0)
+qml: PASS style.allFluentFingerprints
+qml: PASS style.explicitImportNotBasic | import QtQuick.Controls.FluentWinUI3
+qml: PROBE_READY styleOk=true
+qml: BUTTON_CLICKED count=1
+qml: TEXTFIELD_TEXT text="FluentWinUI3 input"
+qml: SWITCH_SET checked=true
+qml: TOOLBUTTON_CLICKED
+qml: SCREENSHOT main path=C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/fluent/screenshots/grab-01-main.png ok=true
+qml: DIALOG_OPEN_ACCEPT visible=true
+qml: PASS dialog.accept.visibleBeforeClick
+qml: DIALOG_BUTTON_OK text="确定" background=ButtonBackground_QMLTYPE_1546(0x28428dc37f0) accented=true
+qml: DIALOG_ACCEPTED count=1
+qml: DIALOG_BUTTON_OK_CLICKED method=standardButton().clicked()
+qml: PASS dialog.accept.accepted | count=1
+qml: PASS dialog.accept.closed
+qml: DIALOG_OPEN_REJECT visible=true
+qml: PASS dialog.reject.visibleBeforeClick
+qml: DIALOG_BUTTON_CANCEL text="取消" background=ButtonBackground_QMLTYPE_1546(0x28428dc23d0) accented=false
+qml: DIALOG_REJECTED count=1
+qml: DIALOG_BUTTON_CANCEL_CLICKED method=standardButton().clicked()
+qml: PASS dialog.reject.rejected | count=1
+qml: PASS dialog.reject.closed
+qml: CHILD_WINDOW_OPENED visible=true x=0 y=0 w=540 h=320 dpr=1.25
+qml: CHILD_MOVED x=498 y=248 distance=556.3
+qml: CHILD_MOVED x=498 y=248 distance=556.3
+qml: CHILD_BASELINE x=498 y=248
+qml: CHILD_TITLEBAR_PRESSED startSystemMove=true
+qml: PASS child.visible
+qml: SCREENSHOT child path=C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/fluent/screenshots/grab-04-child.png ok=true
+qml: CHILD_TITLEBAR_PRESSED startSystemMove=true
+qml: CHILD_MOVED x=510 y=256 distance=14.4
+qml: CHILD_MOVED x=510 y=256 distance=14.4
+qml: CHILD_MOVED x=523 y=265 distance=30.2
+qml: CHILD_MOVED x=523 y=265 distance=30.2
+qml: CHILD_MOVED x=536 y=273 distance=45.5
+qml: CHILD_MOVED x=536 y=273 distance=45.5
+qml: CHILD_MOVED x=548 y=281 distance=59.9
+qml: CHILD_MOVED x=548 y=281 distance=59.9
+qml: CHILD_MOVED x=561 y=290 distance=75.7
+qml: CHILD_MOVED x=561 y=290 distance=75.7
+qml: CHILD_MOVED x=573 y=298 distance=90.1
+qml: CHILD_MOVED x=573 y=298 distance=90.1
+qml: CHILD_MOVED x=585 y=306 distance=104.6
+qml: CHILD_MOVED x=585 y=306 distance=104.6
+qml: CHILD_MOVED x=598 y=314 distance=119.8
+qml: CHILD_MOVED x=598 y=314 distance=119.8
+qml: CHILD_MOVED x=610 y=322 distance=134.2
+qml: CHILD_MOVED x=610 y=322 distance=134.2
+qml: CHILD_MOVED x=622 y=331 distance=149.2
+qml: CHILD_MOVED x=622 y=331 distance=149.2
+qml: CHILD_MOVED x=635 y=340 distance=165.0
+qml: CHILD_MOVED x=635 y=340 distance=165.0
+qml: CHILD_MOVED x=648 y=348 distance=180.3
+qml: CHILD_MOVED x=648 y=348 distance=180.3
+qml: CHILD_CLOSE_BUTTON_CLICKED
+qml: CHILD_WINDOW_CLOSED x=648 y=348
+qml: CHILD_ALREADY_CLOSED_BY_EXTERNAL_INPUT
+qml: PASS child.openSeen
+qml: PASS child.startSystemMove.called | result=true
+qml: PASS child.startSystemMove.result
+qml: PASS child.movedByDrag | distance=180.3
+qml: PASS child.closed
+qml: PROBE_DONE passed=19 failed=0
+=== QML_EXIT_CODE=0 ===

@@ -1,0 +1,1711 @@
+閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.60+43b635718
+
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 涓棿鐩綍鎴栬緭鍑虹洰褰曟棤娉曢┗鐣欏湪涓存椂鐩綍涓嬶紝鍥犱负杩欏彲鑳戒細瀵艰嚧澧為噺鐢熸垚鍑虹幇闂銆?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\ZERO_CHECK.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 涓棿鐩綍鎴栬緭鍑虹洰褰曟棤娉曢┗鐣欏湪涓存椂鐩綍涓嬶紝鍥犱负杩欏彲鑳戒細瀵艰嚧澧為噺鐢熸垚鍑虹幇闂銆?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+  闁倻鏁ゆ禍?.NET Framework MSBuild 閻楀牊婀?17.14.60+43b635718
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 娑擃參妫块惄顔肩秿閹存牞绶崙铏规窗瑜版洘妫ゅ▔鏇⑩敆閻ｆ瑥婀稉瀛樻閻╊喖缍嶆稉瀣剁礉閸ョ姳璐熸潻娆忓讲閼虫垝绱扮€佃壈鍤ф晶鐐哄櫤閻㈢喐鍨氶崙铏瑰箛闂傤噣顣介妴?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\ZERO_CHECK.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 娑擃參妫块惄顔肩秿閹存牞绶崙铏规窗瑜版洘妫ゅ▔鏇⑩敆閻ｆ瑥婀稉瀛樻閻╊喖缍嶆稉瀣剁礉閸ョ姳璐熸潻娆忓讲閼虫垝绱扮€佃壈鍤ф晶鐐哄櫤閻㈢喐鍨氶崙铏瑰箛闂傤噣顣介妴?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmltyperegistration.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 娑擃參妫块惄顔肩秿閹存牞绶崙铏规窗瑜版洘妫ゅ▔鏇⑩敆閻ｆ瑥婀稉瀛樻閻╊喖缍嶆稉瀣剁礉閸ョ姳璐熸潻娆忓讲閼虫垝绱扮€佃壈鍤ф晶鐐哄櫤閻㈢喐鍨氶崙铏瑰箛闂傤噣顣介妴?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmltyperegistrations.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 娑擃參妫块惄顔肩秿閹存牞绶崙铏规窗瑜版洘妫ゅ▔鏇⑩敆閻ｆ瑥婀稉瀛樻閻╊喖缍嶆稉瀣剁礉閸ョ姳璐熸潻娆忓讲閼虫垝绱扮€佃壈鍤ф晶鐐哄櫤閻㈢喐鍨氶崙铏瑰箛闂傤噣顣介妴?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:18:26: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+        property var bridge: kernel // 闁灝鍘ょ€涙劗鐛ラ崣锝呯潣閹冩倳娑撳骸鍙忕仦鈧?context property 娴溠呮晸缂佹垵鐣惧顏嗗箚閵?
+                             ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:85:9: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            kernel.executeCommand(commandInput.text)
+            ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:90:14: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            if (!kernel.openApplication(id))
+                 ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:108:37: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            for (var index = 0; index < kernel.applicationRows.length; ++index) {
+                                        ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:109:17: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                if (kernel.applicationRows[index].id === id)
+                    ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:110:24: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    return kernel.applicationRows[index].open
+                           ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:190:23: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    text: kernel.systemTime
+                          ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:203:30: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        checked: kernel.autoArrival
+                                 ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:206:32: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        onToggled: kernel.autoArrival = checked
+                                   ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:209:27: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        text: kernel.autoArrival ? qsTr("閼奉亜濮╅崚鎷屾彧閿涙艾绱?) : qsTr("閼奉亜濮╅崚鎷屾彧閿涙艾鍙?)
+                              ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:210:28: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        color: kernel.autoArrival ? Theme.success : Theme.muted
+                               ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:250:23: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    text: kernel.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?)
+                          ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:253:28: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    onClicked: kernel.running = !kernel.running
+                               ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:253:46: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    onClicked: kernel.running = !kernel.running
+                                                 ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:259:28: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    onClicked: kernel.step()
+                               ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:265:28: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    onClicked: kernel.reset()
+                               ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:312:53: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        { label: qsTr("CPU 鏉╂稓鈻?), value: kernel.currentProcessId < 0 ? "Idle" : "P" + kernel.currentProcessId },
+                                                        ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:312:98: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        { label: qsTr("CPU 鏉╂稓鈻?), value: kernel.currentProcessId < 0 ? "Idle" : "P" + kernel.currentProcessId },
+                                                                                                     ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:313:51: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        { label: qsTr("濮濓絽婀幍褑顢?), value: kernel.currentInstruction },
+                                                      ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:314:50: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        { label: qsTr("閺冨爼妫块悧?), value: kernel.quantumRemaining },
+                                                     ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:315:51: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        { label: qsTr("閸愬懎鐡ㄩ崡鐘垫暏"), value: kernel.memoryUsed + " / 512 B" },
+                                                      ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:316:51: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        { label: qsTr("绾句胶娲忕粚娲＝"), value: kernel.diskFree + " blocks" }
+                                                      ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:338:46: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                Label { text: qsTr("鎼存梻鏁?); color: ink; font.bold: true; font.pixelSize: 15; Layout.preferredWidth: 52 }
+                                                 ^^^
+    Info: ink is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                Label { text: qsTr("鎼存梻鏁?); color: window.ink; font.bold: true; font.pixelSize: 15; Layout.preferredWidth: 52 }
+                                                 ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:340:24: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    model: kernel.applicationRows
+                           ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:391:60: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: qsTr("缁崵绮洪弮銉ョ箶"); color: ink; font.bold: true; Layout.preferredHeight: 24; topPadding: 6 }
+                                                               ^^^
+    Info: ink is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: qsTr("缁崵绮洪弮銉ョ箶"); color: window.ink; font.bold: true; Layout.preferredHeight: 24; topPadding: 6 }
+                                                               ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:403:43: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        text: kernel.logRows.join("\n")
+                                              ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:414:124: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                Label { text: qsTr("create 璺?delete 璺?type 璺?copy 璺?mkdir 璺?rmdir 璺?dir 璺?run 璺?kill"); color: muted; font.pixelSize: 10; elide: Text.ElideRight; Layout.fillWidth: true }
+                                                                                                                               ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                Label { text: qsTr("create 璺?delete 璺?type 璺?copy 璺?mkdir 璺?rmdir 璺?dir 璺?run 璺?kill"); color: window.muted; font.pixelSize: 10; elide: Text.ElideRight; Layout.fillWidth: true }
+                                                                                                                               ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:415:94: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                Button { text: qsTr("濞撳懐鈹?); Layout.preferredWidth: 58; onClicked: kernel.clearLogs() }
+                                                                                                 ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:448:36: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                color: surface
+                                       ^^^^^^^
+    Info: surface is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                color: window.surface
+                                       ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:449:43: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                border.color: line
+                                              ^^^^
+    Info: line is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                border.color: window.line
+                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:456:68: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: qsTr("瑜版挸澧犳潻娑氣柤"); color: muted }
+                                                                       ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    Label { text: qsTr("瑜版挸澧犳潻娑氣柤"); color: window.muted }
+                                                                       ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:457:47: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: kernel.currentProcessId < 0 ? qsTr("闂傛煡鈧稖绻樼粙?) : "P" + kernel.currentProcessId; color: teal; font.bold: true }
+                                                  ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:457:98: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: kernel.currentProcessId < 0 ? qsTr("闂傛煡鈧稖绻樼粙?) : "P" + kernel.currentProcessId; color: teal; font.bold: true }
+                                                                                                     ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:457:130: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: kernel.currentProcessId < 0 ? qsTr("闂傛煡鈧稖绻樼粙?) : "P" + kernel.currentProcessId; color: teal; font.bold: true }
+                                                                                                                                     ^^^^
+    Info: teal is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    Label { text: kernel.currentProcessId < 0 ? qsTr("闂傛煡鈧稖绻樼粙?) : "P" + kernel.currentProcessId; color: window.teal; font.bold: true }
+                                                                                                                                     ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:458:66: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: qsTr("閻樿埖鈧?); color: muted }
+                                                                     ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    Label { text: qsTr("閻樿埖鈧?); color: window.muted }
+                                                                     ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:459:47: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: kernel.currentProcessState; color: window.stateColor(kernel.currentProcessState); font.bold: true }
+                                                  ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:459:100: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: kernel.currentProcessState; color: window.stateColor(kernel.currentProcessState); font.bold: true }
+                                                                                                       ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:460:70: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: qsTr("鐎靛嫬鐡ㄩ崳?AX"); color: muted }
+                                                                         ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    Label { text: qsTr("鐎靛嫬鐡ㄩ崳?AX"); color: window.muted }
+                                                                         ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:461:47: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: kernel.currentX; color: ink; font.bold: true }
+                                                  ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:461:71: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: kernel.currentX; color: ink; font.bold: true }
+                                                                          ^^^
+    Info: ink is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    Label { text: kernel.currentX; color: window.ink; font.bold: true }
+                                                                          ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:462:72: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: qsTr("閹稿洣鎶ょ€靛嫬鐡ㄩ崳?IR"); color: muted }
+                                                                           ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    Label { text: qsTr("閹稿洣鎶ょ€靛嫬鐡ㄩ崳?IR"); color: window.muted }
+                                                                           ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:463:47: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: kernel.currentInstruction; color: ink; font.family: "Consolas"; elide: Text.ElideRight; Layout.fillWidth: true }
+                                                  ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:463:81: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: kernel.currentInstruction; color: ink; font.family: "Consolas"; elide: Text.ElideRight; Layout.fillWidth: true }
+                                                                                    ^^^
+    Info: ink is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    Label { text: kernel.currentInstruction; color: window.ink; font.family: "Consolas"; elide: Text.ElideRight; Layout.fillWidth: true }
+                                                                                    ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:466:62: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: qsTr("PCB 閸栧搫鐓?); color: ink; font.bold: true; Layout.preferredHeight: 22 }
+                                                                 ^^^
+    Info: ink is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: qsTr("PCB 閸栧搫鐓?); color: window.ink; font.bold: true; Layout.preferredHeight: 22 }
+                                                                 ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:470:36: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                color: surfaceAlt
+                                       ^^^^^^^^^^
+    Info: surfaceAlt is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                color: window.surfaceAlt
+                                       ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:471:43: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                border.color: line
+                                              ^^^^
+    Info: line is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                border.color: window.line
+                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:477:40: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    model: kernel.processRows
+                                           ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:484:67: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        color: processRow.index % 2 ? panel : rowAlt
+                                                                      ^^^^^
+    Info: panel is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        color: processRow.index % 2 ? window.panel : rowAlt
+                                                                      ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:484:75: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        color: processRow.index % 2 ? panel : rowAlt
+                                                                              ^^^^^^
+    Info: rowAlt is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        color: processRow.index % 2 ? panel : window.rowAlt
+                                                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:490:94: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            Label { text: "P" + processRow.modelData.pid; color: ink; font.bold: true; Layout.preferredWidth: 28 }
+                                                                                                 ^^^
+    Info: ink is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                            Label { text: "P" + processRow.modelData.pid; color: window.ink; font.bold: true; Layout.preferredWidth: 28 }
+                                                                                                 ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:492:92: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            Label { text: processRow.modelData.program; color: muted; elide: Text.ElideMiddle; Layout.fillWidth: true }
+                                                                                               ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                            Label { text: processRow.modelData.program; color: window.muted; elide: Text.ElideMiddle; Layout.fillWidth: true }
+                                                                                               ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:493:130: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            Label { text: "PC " + processRow.modelData.pc + "/" + processRow.modelData.total; color: muted; Layout.preferredWidth: 66 }
+                                                                                                                                     ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                            Label { text: "PC " + processRow.modelData.pc + "/" + processRow.modelData.total; color: window.muted; Layout.preferredWidth: 66 }
+                                                                                                                                     ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:494:93: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            Label { text: "x=" + processRow.modelData.x; color: ink; Layout.preferredWidth: 34 }
+                                                                                                ^^^
+    Info: ink is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                            Label { text: "x=" + processRow.modelData.x; color: window.ink; Layout.preferredWidth: 34 }
+                                                                                                ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:519:39: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                     .arg(kernel.memoryStats["freeBytes"])
+                                          ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:520:39: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                     .arg(kernel.memoryStats["largestFree"])
+                                          ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:521:39: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                     .arg(kernel.memoryStats["externalFragmentation"])
+                                          ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:522:37: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                 color: muted
+                                        ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                 color: window.muted
+                                        ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:532:36: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                color: surface
+                                       ^^^^^^^
+    Info: surface is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                color: window.surface
+                                       ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:533:43: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                border.color: line
+                                              ^^^^
+    Info: line is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                border.color: window.line
+                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:537:44: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        model: kernel.memoryRows
+                                               ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:543:76: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            color: memoryCell.modelData.free ? freeSurface : teal
+                                                                               ^^^^^^^^^^^
+    Info: freeSurface is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                            color: memoryCell.modelData.free ? window.freeSurface : teal
+                                                                               ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:543:90: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            color: memoryCell.modelData.free ? freeSurface : teal
+                                                                                             ^^^^
+    Info: teal is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                            color: memoryCell.modelData.free ? freeSurface : window.teal
+                                                                                             ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:553:66: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                 Label { text: qsTr("閸ュ搫鐣炬禍銈嗗床濡?); color: muted; font.pixelSize: 11; Layout.preferredWidth: 72 }
+                                                                     ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                 Label { text: qsTr("閸ュ搫鐣炬禍銈嗗床濡?); color: window.muted; font.pixelSize: 11; Layout.preferredWidth: 72 }
+                                                                     ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:554:68: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                  ProgressBar { from: 0; to: 8; value: kernel.swapUsed; Layout.fillWidth: true }
+                                                                       ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:555:64: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                  Label { text: qsTr("%1 / 8").arg(kernel.swapUsed); color: kernel.swapUsed > 0 ? amber : muted; font.pixelSize: 11; Layout.preferredWidth: 48; horizontalAlignment: Text.AlignRight }
+                                                                   ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:555:89: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                  Label { text: qsTr("%1 / 8").arg(kernel.swapUsed); color: kernel.swapUsed > 0 ? amber : muted; font.pixelSize: 11; Layout.preferredWidth: 48; horizontalAlignment: Text.AlignRight }
+                                                                                            ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:555:111: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                  Label { text: qsTr("%1 / 8").arg(kernel.swapUsed); color: kernel.swapUsed > 0 ? amber : muted; font.pixelSize: 11; Layout.preferredWidth: 48; horizontalAlignment: Text.AlignRight }
+                                                                                                                  ^^^^^
+    Info: amber is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                  Label { text: qsTr("%1 / 8").arg(kernel.swapUsed); color: kernel.swapUsed > 0 ? window.amber : muted; font.pixelSize: 11; Layout.preferredWidth: 48; horizontalAlignment: Text.AlignRight }
+                                                                                                                  ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:555:119: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                  Label { text: qsTr("%1 / 8").arg(kernel.swapUsed); color: kernel.swapUsed > 0 ? amber : muted; font.pixelSize: 11; Layout.preferredWidth: 48; horizontalAlignment: Text.AlignRight }
+                                                                                                                          ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                  Label { text: qsTr("%1 / 8").arg(kernel.swapUsed); color: kernel.swapUsed > 0 ? amber : window.muted; font.pixelSize: 11; Layout.preferredWidth: 48; horizontalAlignment: Text.AlignRight }
+                                                                                                                          ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:561:36: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                model: kernel.memoryRows
+                                       ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:567:152: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: memoryRow.modelData.free ? qsTr("缁屾椽妫?) : "P" + memoryRow.modelData.pid; color: memoryRow.modelData.free ? muted : teal; font.bold: true; Layout.preferredWidth: 54 }
+                                                                                                                                                           ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    Label { text: memoryRow.modelData.free ? qsTr("缁屾椽妫?) : "P" + memoryRow.modelData.pid; color: memoryRow.modelData.free ? window.muted : teal; font.bold: true; Layout.preferredWidth: 54 }
+                                                                                                                                                           ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:567:160: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: memoryRow.modelData.free ? qsTr("缁屾椽妫?) : "P" + memoryRow.modelData.pid; color: memoryRow.modelData.free ? muted : teal; font.bold: true; Layout.preferredWidth: 54 }
+                                                                                                                                                                   ^^^^
+    Info: teal is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    Label { text: memoryRow.modelData.free ? qsTr("缁屾椽妫?) : "P" + memoryRow.modelData.pid; color: memoryRow.modelData.free ? muted : window.teal; font.bold: true; Layout.preferredWidth: 54 }
+                                                                                                                                                                   ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:568:150: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: memoryRow.modelData.start + " - " + (memoryRow.modelData.start + memoryRow.modelData.size - 1); color: ink; Layout.fillWidth: true }
+                                                                                                                                                         ^^^
+    Info: ink is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    Label { text: memoryRow.modelData.start + " - " + (memoryRow.modelData.start + memoryRow.modelData.size - 1); color: window.ink; Layout.fillWidth: true }
+                                                                                                                                                         ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:569:87: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    Label { text: memoryRow.modelData.size + " B"; color: muted; Layout.preferredWidth: 55 }
+                                                                                          ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    Label { text: memoryRow.modelData.size + " B"; color: window.muted; Layout.preferredWidth: 55 }
+                                                                                          ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:609:36: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                color: surfaceAlt
+                                       ^^^^^^^^^^
+    Info: surfaceAlt is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                color: window.surfaceAlt
+                                       ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:610:43: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                border.color: line
+                                              ^^^^
+    Info: line is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                border.color: window.line
+                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:616:40: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    model: kernel.directoryRows
+                                           ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:623:127: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        Label { text: directoryRow.modelData.kind; color: directoryRow.modelData.kind === "DIR" ? teal : (directoryRow.modelData.kind === "EXE" ? amber : muted); font.bold: true; Layout.preferredWidth: 38 }
+                                                                                                                                  ^^^^
+    Info: teal is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        Label { text: directoryRow.modelData.kind; color: directoryRow.modelData.kind === "DIR" ? window.teal : (directoryRow.modelData.kind === "EXE" ? amber : muted); font.bold: true; Layout.preferredWidth: 38 }
+                                                                                                                                  ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:623:175: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        Label { text: directoryRow.modelData.kind; color: directoryRow.modelData.kind === "DIR" ? teal : (directoryRow.modelData.kind === "EXE" ? amber : muted); font.bold: true; Layout.preferredWidth: 38 }
+                                                                                                                                                                                  ^^^^^
+    Info: amber is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        Label { text: directoryRow.modelData.kind; color: directoryRow.modelData.kind === "DIR" ? teal : (directoryRow.modelData.kind === "EXE" ? window.amber : muted); font.bold: true; Layout.preferredWidth: 38 }
+                                                                                                                                                                                  ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:623:183: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        Label { text: directoryRow.modelData.kind; color: directoryRow.modelData.kind === "DIR" ? teal : (directoryRow.modelData.kind === "EXE" ? amber : muted); font.bold: true; Layout.preferredWidth: 38 }
+                                                                                                                                                                                          ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        Label { text: directoryRow.modelData.kind; color: directoryRow.modelData.kind === "DIR" ? teal : (directoryRow.modelData.kind === "EXE" ? amber : window.muted); font.bold: true; Layout.preferredWidth: 38 }
+                                                                                                                                                                                          ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:624:87: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        Label { text: directoryRow.modelData.path; color: ink; elide: Text.ElideMiddle; Layout.fillWidth: true }
+                                                                                          ^^^
+    Info: ink is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        Label { text: directoryRow.modelData.path; color: window.ink; elide: Text.ElideMiddle; Layout.fillWidth: true }
+                                                                                          ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:625:98: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        Label { text: directoryRow.modelData.blocks + " blk"; color: muted; Layout.preferredWidth: 48 }
+                                                                                                     ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        Label { text: directoryRow.modelData.blocks + " blk"; color: window.muted; Layout.preferredWidth: 48 }
+                                                                                                     ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:648:44: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        model: kernel.diskRows
+                                               ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:656:139: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            border.color: diskCell.modelData.status === "free" || diskCell.modelData.status === "swap-free" ? line : panel
+                                                                                                                                              ^^^^
+    Info: line is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                            border.color: diskCell.modelData.status === "free" || diskCell.modelData.status === "swap-free" ? window.line : panel
+                                                                                                                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:656:146: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            border.color: diskCell.modelData.status === "free" || diskCell.modelData.status === "swap-free" ? line : panel
+                                                                                                                                                     ^^^^^
+    Info: panel is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                            border.color: diskCell.modelData.status === "free" || diskCell.modelData.status === "swap-free" ? line : window.panel
+                                                                                                                                                     ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:669:62: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                Label { text: qsTr("閻╊喖缍?); color: teal; font.pixelSize: 10 }
+                                                                 ^^^^
+    Info: teal is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                Label { text: qsTr("閻╊喖缍?); color: window.teal; font.pixelSize: 10 }
+                                                                 ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:670:62: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                Label { text: qsTr("閺傚洣娆?); color: amber; font.pixelSize: 10 }
+                                                                 ^^^^^
+    Info: amber is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                Label { text: qsTr("閺傚洣娆?); color: window.amber; font.pixelSize: 10 }
+                                                                 ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:671:62: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                Label { text: qsTr("娴溿倖宕?); color: red; font.pixelSize: 10 }
+                                                                 ^^^
+    Info: red is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                Label { text: qsTr("娴溿倖宕?); color: window.red; font.pixelSize: 10 }
+                                                                 ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:672:62: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                Label { text: qsTr("缁屾椽妫?); color: muted; font.pixelSize: 10 }
+                                                                 ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                Label { text: qsTr("缁屾椽妫?); color: window.muted; font.pixelSize: 10 }
+                                                                 ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:698:36: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                model: kernel.deviceRows
+                                       ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:705:62: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    color: deviceRow.index % 2 ? panel : rowAlt
+                                                                 ^^^^^
+    Info: panel is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    color: deviceRow.index % 2 ? window.panel : rowAlt
+                                                                 ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:705:70: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    color: deviceRow.index % 2 ? panel : rowAlt
+                                                                         ^^^^^^
+    Info: rowAlt is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                    color: deviceRow.index % 2 ? panel : window.rowAlt
+                                                                         ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:711:113: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        Label { text: deviceRow.modelData.type + deviceRow.modelData.number; color: teal; font.bold: true; Layout.preferredWidth: 38 }
+                                                                                                                    ^^^^
+    Info: teal is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        Label { text: deviceRow.modelData.type + deviceRow.modelData.number; color: window.teal; font.bold: true; Layout.preferredWidth: 38 }
+                                                                                                                    ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:712:165: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        Label { text: deviceRow.modelData.busy ? qsTr("閸楃姷鏁?P") + deviceRow.modelData.pid : qsTr("缁屾椽妫?); color: deviceRow.modelData.busy ? red : green; Layout.preferredWidth: 70 }
+                                                                                                                                                                        ^^^
+    Info: red is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        Label { text: deviceRow.modelData.busy ? qsTr("閸楃姷鏁?P") + deviceRow.modelData.pid : qsTr("缁屾椽妫?); color: deviceRow.modelData.busy ? window.red : green; Layout.preferredWidth: 70 }
+                                                                                                                                                                        ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:712:171: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        Label { text: deviceRow.modelData.busy ? qsTr("閸楃姷鏁?P") + deviceRow.modelData.pid : qsTr("缁屾椽妫?); color: deviceRow.modelData.busy ? red : green; Layout.preferredWidth: 70 }
+                                                                                                                                                                              ^^^^^
+    Info: green is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        Label { text: deviceRow.modelData.busy ? qsTr("閸楃姷鏁?P") + deviceRow.modelData.pid : qsTr("缁屾椽妫?); color: deviceRow.modelData.busy ? red : window.green; Layout.preferredWidth: 70 }
+                                                                                                                                                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:713:137: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        Label { text: deviceRow.modelData.busy ? deviceRow.modelData.remaining + qsTr(" tick") : ""; color: muted; Layout.preferredWidth: 55 }
+                                                                                                                                            ^^^^^
+    Info: muted is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        Label { text: deviceRow.modelData.busy ? deviceRow.modelData.remaining + qsTr(" tick") : ""; color: window.muted; Layout.preferredWidth: 55 }
+                                                                                                                                            ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Main.qml:714:147: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        Label { text: deviceRow.modelData.waiting.length > 0 ? qsTr("缁涘绶熼敍?) + deviceRow.modelData.waiting : ""; color: amber; elide: Text.ElideRight; Layout.fillWidth: true }
+                                                                                                                                                      ^^^^^
+    Info: amber is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                        Label { text: deviceRow.modelData.waiting.length > 0 ? qsTr("缁涘绶熼敍?) + deviceRow.modelData.waiting : ""; color: window.amber; elide: Text.ElideRight; Layout.fillWidth: true }
+                                                                                                                                                      ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:79:36: Member "listDirectory" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            rootDirs = bridge ? bridge.listDirectory("\\").filter(function(entry) {
+                                       ^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:93:20: Member "closeApplication" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                bridge.closeApplication("file-manager")
+                       ^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:98:32: Member "listDirectory" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            rows = bridge ? bridge.listDirectory(currentPath) : []
+                                   ^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:130:20: Member "executeCommand" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                bridge.executeCommand("run " + entry.path)
+                       ^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:133:38: Member "readFile" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                viewerText.text = bridge.readFile(entry.path)
+                                         ^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:143:16: Member "executeCommand" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            bridge.executeCommand((createDialog.directory ? "mkdir " : "create ") + path
+                   ^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:197:35: Member "closeApplication" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+        onClosing: if (bridge) bridge.closeApplication("file-manager")
+                                      ^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:279:52: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                topRightRadius: caption.closeAction && fileManager.visibility !== Window.Maximized ? Theme.radius : 0
+                                                       ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:475:38: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                current: fileManager.currentPath === modelData.path
+                                         ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:477:40: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                onClicked: fileManager.navigateTo(modelData.path)
+                                           ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:549:40: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    width: fileList.width
+                                           ^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:597:37: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        fileManager.selectedPath = modelData.path
+                                        ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:598:37: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        fileManager.selectedEntry = modelData
+                                        ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:600:50: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                    onDoubleClicked: fileManager.openEntry(modelData)
+                                                     ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:602:37: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        fileManager.selectedPath = modelData.path
+                                        ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:603:37: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        fileManager.selectedEntry = modelData
+                                        ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:604:37: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        entryMenu.target = modelData
+                                        ^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:605:37: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        entryMenu.popup()
+                                        ^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:554:44: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                        color: fileManager.selectedPath === fileRow.modelData.path ? Theme.selection
+                                               ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:565:68: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            visible: Theme.darkMode && fileManager.selectedPath === fileRow.modelData.path
+                                                                       ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:578:48: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            color: fileManager.selectedPath === fileRow.modelData.path ? Theme.selectionText : Theme.ink
+                                                   ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:614:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            fileManager.selectedPath = fileRow.modelData.path
+                                            ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:615:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            fileManager.selectedEntry = fileRow.modelData
+                                            ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:616:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            entryMenu.target = fileRow.modelData
+                                            ^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:617:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                            entryMenu.popup()
+                                            ^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:697:54: Member "readFile" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    viewerText.text = fileManager.bridge.readFile(entryMenu.target.path)
+                                                         ^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:705:106: Member "executeCommand" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            MenuItem { text: qsTr("閸掔娀娅?); enabled: entryMenu.target !== null; onTriggered: fileManager.bridge.executeCommand("delete " + entryMenu.target.path) }
+                                                                                                             ^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:706:138: Member "executeCommand" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            MenuItem { text: qsTr("鐠佸彞璐熼崣顏囶嚢"); enabled: entryMenu.target !== null && !entryMenu.target.readOnly; onTriggered: fileManager.bridge.executeCommand("readonly " + entryMenu.target.path + " on") }
+                                                                                                                                             ^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:707:137: Member "executeCommand" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            MenuItem { text: qsTr("閸欐牗绉烽崣顏囶嚢"); enabled: entryMenu.target !== null && entryMenu.target.readOnly; onTriggered: fileManager.bridge.executeCommand("readonly " + entryMenu.target.path + " off") }
+                                                                                                                                            ^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:935:42: Member "text" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                text: parent.text
+                                             ^^^^
+    Info: Did you mean "left"?
+                                text: parent.left
+                                             ^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:937:42: Member "font" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                font: parent.font
+                                             ^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:957:42: Member "text" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                text: parent.text
+                                             ^^^^
+    Info: Did you mean "left"?
+                                text: parent.left
+                                             ^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:959:42: Member "font" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                font: parent.font
+                                             ^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:1059:26: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    running: fileManager.visible
+                             ^^^^^^^^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:1074:21: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        saveProbe("glass-probe-blur-on.png", function() {
+                        ^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/FileManagerWindow.qml:1157:40: Member "executeCommand" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            onAccepted: fileManager.bridge.executeCommand(operation + " " + sourcePath + " " + destinationField.text)
+                                           ^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:62:20: Member "closeApplication" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                bridge.closeApplication("calculator")
+                       ^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:67:35: Member "launchCalculator" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            message = bridge ? bridge.launchCalculator(expression.text) : qsTr("濡剝瀚欓崳銊ョ毣閺堫亣绻涢幒?)
+                                      ^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:70:35: Member "closeApplication" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+        onClosing: if (bridge) bridge.closeApplication("calculator")
+                                      ^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:144:43: Member "hovered" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                color: parent.hovered ? "#c42b1c" : "transparent"
+                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:146:50: Member "visualFocus" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                border.width: parent.visualFocus ? 2 : 0
+                                                     ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:147:50: Member "hovered" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                border.color: parent.hovered ? Theme.focusRingOnDanger : Theme.focusRing
+                                                     ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:150:42: Member "text" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                text: parent.text
+                                             ^^^^
+    Info: Did you mean "left"?
+                                text: parent.left
+                                             ^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:151:43: Member "hovered" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                color: parent.hovered ? "white" : Theme.ink
+                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:152:42: Member "font" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                font: parent.font
+                                             ^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:198:27: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        text: bridge ? bridge.calculatorStatus : qsTr("閺堫亣绻涢幒?)
+                              ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        text: calculatorWindow.bridge ? bridge.calculatorStatus : qsTr("閺堫亣绻涢幒?)
+                              ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:198:36: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        text: bridge ? bridge.calculatorStatus : qsTr("閺堫亣绻涢幒?)
+                                       ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        text: bridge ? calculatorWindow.bridge.calculatorStatus : qsTr("閺堫亣绻涢幒?)
+                                       ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:199:27: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        tone: bridge && bridge.calculatorStatus === "Completed" ? "success"
+                              ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        tone: calculatorWindow.bridge && bridge.calculatorStatus === "Completed" ? "success"
+                              ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:199:37: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        tone: bridge && bridge.calculatorStatus === "Completed" ? "success"
+                                        ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        tone: bridge && calculatorWindow.bridge.calculatorStatus === "Completed" ? "success"
+                                        ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:200:29: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                              : bridge && bridge.calculatorStatus === "Idle" ? "neutral" : "info"
+                                ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                              : calculatorWindow.bridge && bridge.calculatorStatus === "Idle" ? "neutral" : "info"
+                                ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:200:39: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                              : bridge && bridge.calculatorStatus === "Idle" ? "neutral" : "info"
+                                          ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                              : bridge && calculatorWindow.bridge.calculatorStatus === "Idle" ? "neutral" : "info"
+                                          ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:211:30: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        visible: bridge && bridge.calculatorStatus !== "Idle" && bridge.calculatorStatus !== "Completed"
+                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        visible: calculatorWindow.bridge && bridge.calculatorStatus !== "Idle" && bridge.calculatorStatus !== "Completed"
+                                 ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:211:40: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        visible: bridge && bridge.calculatorStatus !== "Idle" && bridge.calculatorStatus !== "Completed"
+                                           ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        visible: bridge && calculatorWindow.bridge.calculatorStatus !== "Idle" && bridge.calculatorStatus !== "Completed"
+                                           ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:211:78: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        visible: bridge && bridge.calculatorStatus !== "Idle" && bridge.calculatorStatus !== "Completed"
+                                                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        visible: bridge && bridge.calculatorStatus !== "Idle" && calculatorWindow.bridge.calculatorStatus !== "Completed"
+                                                                                 ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:213:37: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        to: Math.max(1, bridge ? bridge.calculatorWorkTotal : 0)
+                                        ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        to: Math.max(1, calculatorWindow.bridge ? bridge.calculatorWorkTotal : 0)
+                                        ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:213:46: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        to: Math.max(1, bridge ? bridge.calculatorWorkTotal : 0)
+                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        to: Math.max(1, bridge ? calculatorWindow.bridge.calculatorWorkTotal : 0)
+                                                 ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:214:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        value: Math.max(0, (bridge ? bridge.calculatorWorkTotal : 0) - (bridge ? bridge.calculatorWorkRemaining : 0))
+                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        value: Math.max(0, (calculatorWindow.bridge ? bridge.calculatorWorkTotal : 0) - (bridge ? bridge.calculatorWorkRemaining : 0))
+                                            ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:214:50: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        value: Math.max(0, (bridge ? bridge.calculatorWorkTotal : 0) - (bridge ? bridge.calculatorWorkRemaining : 0))
+                                                     ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        value: Math.max(0, (bridge ? calculatorWindow.bridge.calculatorWorkTotal : 0) - (bridge ? bridge.calculatorWorkRemaining : 0))
+                                                     ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:214:85: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        value: Math.max(0, (bridge ? bridge.calculatorWorkTotal : 0) - (bridge ? bridge.calculatorWorkRemaining : 0))
+                                                                                        ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        value: Math.max(0, (bridge ? bridge.calculatorWorkTotal : 0) - (calculatorWindow.bridge ? bridge.calculatorWorkRemaining : 0))
+                                                                                        ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:214:94: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        value: Math.max(0, (bridge ? bridge.calculatorWorkTotal : 0) - (bridge ? bridge.calculatorWorkRemaining : 0))
+                                                                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        value: Math.max(0, (bridge ? bridge.calculatorWorkTotal : 0) - (bridge ? calculatorWindow.bridge.calculatorWorkRemaining : 0))
+                                                                                                 ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:216:31: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    Label { text: bridge && bridge.calculatorProcessId >= 0 ? qsTr("濡剝瀚欐潻娑氣柤 P%1").arg(bridge.calculatorProcessId) : qsTr("鐏忔碍婀崚娑樼紦濡剝瀚欐潻娑氣柤"); color: calculatorWindow.muted }
+                                  ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                    Label { text: calculatorWindow.bridge && bridge.calculatorProcessId >= 0 ? qsTr("濡剝瀚欐潻娑氣柤 P%1").arg(bridge.calculatorProcessId) : qsTr("鐏忔碍婀崚娑樼紦濡剝瀚欐潻娑氣柤"); color: calculatorWindow.muted }
+                                  ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:216:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    Label { text: bridge && bridge.calculatorProcessId >= 0 ? qsTr("濡剝瀚欐潻娑氣柤 P%1").arg(bridge.calculatorProcessId) : qsTr("鐏忔碍婀崚娑樼紦濡剝瀚欐潻娑氣柤"); color: calculatorWindow.muted }
+                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                    Label { text: bridge && calculatorWindow.bridge.calculatorProcessId >= 0 ? qsTr("濡剝瀚欐潻娑氣柤 P%1").arg(bridge.calculatorProcessId) : qsTr("鐏忔碍婀崚娑樼紦濡剝瀚欐潻娑氣柤"); color: calculatorWindow.muted }
+                                            ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:216:96: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    Label { text: bridge && bridge.calculatorProcessId >= 0 ? qsTr("濡剝瀚欐潻娑氣柤 P%1").arg(bridge.calculatorProcessId) : qsTr("鐏忔碍婀崚娑樼紦濡剝瀚欐潻娑氣柤"); color: calculatorWindow.muted }
+                                                                                                   ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                    Label { text: bridge && bridge.calculatorProcessId >= 0 ? qsTr("濡剝瀚欐潻娑氣柤 P%1").arg(calculatorWindow.bridge.calculatorProcessId) : qsTr("鐏忔碍婀崚娑樼紦濡剝瀚欐潻娑氣柤"); color: calculatorWindow.muted }
+                                                                                                   ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:219:36: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                       ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: calculatorWindow.bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                       ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:219:46: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: bridge && calculatorWindow.bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                 ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:219:103: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                                                                          ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (calculatorWindow.bridge) bridge.running = !bridge.running }
+                                                                                                          ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:219:111: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                                                                                  ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) calculatorWindow.bridge.running = !bridge.running }
+                                                                                                                  ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:219:129: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                                                                                                    ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !calculatorWindow.bridge.running }
+                                                                                                                                    ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:220:63: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: qsTr("閸楁洘顒?); onClicked: if (bridge) bridge.step() }
+                                                                  ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: qsTr("閸楁洘顒?); onClicked: if (calculatorWindow.bridge) bridge.step() }
+                                                                  ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:220:71: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: qsTr("閸楁洘顒?); onClicked: if (bridge) bridge.step() }
+                                                                          ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: qsTr("閸楁洘顒?); onClicked: if (bridge) calculatorWindow.bridge.step() }
+                                                                          ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:230:31: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            text: bridge && bridge.calculatorResult.length > 0 ? bridge.calculatorResult
+                                  ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            text: calculatorWindow.bridge && bridge.calculatorResult.length > 0 ? bridge.calculatorResult
+                                  ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:230:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            text: bridge && bridge.calculatorResult.length > 0 ? bridge.calculatorResult
+                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            text: bridge && calculatorWindow.bridge.calculatorResult.length > 0 ? bridge.calculatorResult
+                                            ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:230:78: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            text: bridge && bridge.calculatorResult.length > 0 ? bridge.calculatorResult
+                                                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            text: bridge && bridge.calculatorResult.length > 0 ? calculatorWindow.bridge.calculatorResult
+                                                                                 ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:231:34: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                  : (bridge && bridge.calculatorStatus === "Completed" ? qsTr("閺冪姷绮ㄩ弸?) : qsTr("缂佹挻鐏夌亸鍡楁躬鏉╂稓鈻肩€瑰本鍨氶崥搴㈡▔缁€?))
+                                     ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                  : (calculatorWindow.bridge && bridge.calculatorStatus === "Completed" ? qsTr("閺冪姷绮ㄩ弸?) : qsTr("缂佹挻鐏夌亸鍡楁躬鏉╂稓鈻肩€瑰本鍨氶崥搴㈡▔缁€?))
+                                     ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CalculatorWindow.qml:231:44: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                  : (bridge && bridge.calculatorStatus === "Completed" ? qsTr("閺冪姷绮ㄩ弸?) : qsTr("缂佹挻鐏夌亸鍡楁躬鏉╂稓鈻肩€瑰本鍨氶崥搴㈡▔缁€?))
+                                               ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                  : (bridge && calculatorWindow.bridge.calculatorStatus === "Completed" ? qsTr("閺冪姷绮ㄩ弸?) : qsTr("缂佹挻鐏夌亸鍡楁躬鏉╂稓鈻肩€瑰本鍨氶崥搴㈡▔缁€?))
+                                               ^^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:62:20: Member "closeApplication" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                bridge.closeApplication("cpu-control")
+                       ^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:66:35: Member "closeApplication" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+        onClosing: if (bridge) bridge.closeApplication("cpu-control")
+                                      ^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:140:43: Member "hovered" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                color: parent.hovered ? "#c42b1c" : "transparent"
+                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:142:50: Member "visualFocus" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                border.width: parent.visualFocus ? 2 : 0
+                                                     ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:143:50: Member "hovered" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                border.color: parent.hovered ? Theme.focusRingOnDanger : Theme.focusRing
+                                                     ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:146:42: Member "text" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                text: parent.text
+                                             ^^^^
+    Info: Did you mean "left"?
+                                text: parent.left
+                                             ^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:147:43: Member "hovered" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                color: parent.hovered ? "white" : Theme.ink
+                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:148:42: Member "font" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                font: parent.font
+                                             ^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:176:32: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            value: bridge ? bridge.quantum : 6
+                                   ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            value: cpuWindow.bridge ? bridge.quantum : 6
+                                   ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:176:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            value: bridge ? bridge.quantum : 6
+                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            value: bridge ? cpuWindow.bridge.quantum : 6
+                                            ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:177:46: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            onValueModified: if (bridge) bridge.quantum = value
+                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            onValueModified: if (cpuWindow.bridge) bridge.quantum = value
+                                                 ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:177:54: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            onValueModified: if (bridge) bridge.quantum = value
+                                                         ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            onValueModified: if (bridge) cpuWindow.bridge.quantum = value
+                                                         ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:185:32: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            value: bridge ? bridge.simulationIntervalMs : 420
+                                   ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            value: cpuWindow.bridge ? bridge.simulationIntervalMs : 420
+                                   ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:185:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            value: bridge ? bridge.simulationIntervalMs : 420
+                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            value: bridge ? cpuWindow.bridge.simulationIntervalMs : 420
+                                            ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:186:46: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            onValueModified: if (bridge) bridge.simulationIntervalMs = value
+                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            onValueModified: if (cpuWindow.bridge) bridge.simulationIntervalMs = value
+                                                 ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:186:54: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            onValueModified: if (bridge) bridge.simulationIntervalMs = value
+                                                         ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            onValueModified: if (bridge) cpuWindow.bridge.simulationIntervalMs = value
+                                                         ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:192:35: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: bridge && bridge.autoArrival ? qsTr("閼奉亜濮╂潻娑氣柤閸掓媽鎻敍姘磻") : qsTr("閼奉亜濮╂潻娑氣柤閸掓媽鎻敍姘彠"); color: cpuWindow.muted; Layout.fillWidth: true }
+                                      ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: cpuWindow.bridge && bridge.autoArrival ? qsTr("閼奉亜濮╂潻娑氣柤閸掓媽鎻敍姘磻") : qsTr("閼奉亜濮╂潻娑氣柤閸掓媽鎻敍姘彠"); color: cpuWindow.muted; Layout.fillWidth: true }
+                                      ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:192:45: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: bridge && bridge.autoArrival ? qsTr("閼奉亜濮╂潻娑氣柤閸掓媽鎻敍姘磻") : qsTr("閼奉亜濮╂潻娑氣柤閸掓媽鎻敍姘彠"); color: cpuWindow.muted; Layout.fillWidth: true }
+                                                ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: bridge && cpuWindow.bridge.autoArrival ? qsTr("閼奉亜濮╂潻娑氣柤閸掓媽鎻敍姘磻") : qsTr("閼奉亜濮╂潻娑氣柤閸掓媽鎻敍姘彠"); color: cpuWindow.muted; Layout.fillWidth: true }
+                                                ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:194:34: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            checked: bridge ? bridge.autoArrival : false
+                                     ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            checked: cpuWindow.bridge ? bridge.autoArrival : false
+                                     ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:194:43: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            checked: bridge ? bridge.autoArrival : false
+                                              ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            checked: bridge ? cpuWindow.bridge.autoArrival : false
+                                              ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:195:40: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            onToggled: if (bridge) bridge.autoArrival = checked
+                                           ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            onToggled: if (cpuWindow.bridge) bridge.autoArrival = checked
+                                           ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:195:48: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            onToggled: if (bridge) bridge.autoArrival = checked
+                                                   ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            onToggled: if (bridge) cpuWindow.bridge.autoArrival = checked
+                                                   ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:205:46: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: Number(bridge ? bridge.cpuUtilization : 0).toFixed(1) + "%"; color: Theme.info; font.bold: true; font.pixelSize: 22; Layout.preferredWidth: 88 }
+                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: Number(cpuWindow.bridge ? bridge.cpuUtilization : 0).toFixed(1) + "%"; color: Theme.info; font.bold: true; font.pixelSize: 22; Layout.preferredWidth: 88 }
+                                                 ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:205:55: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: Number(bridge ? bridge.cpuUtilization : 0).toFixed(1) + "%"; color: Theme.info; font.bold: true; font.pixelSize: 22; Layout.preferredWidth: 88 }
+                                                          ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: Number(bridge ? cpuWindow.bridge.cpuUtilization : 0).toFixed(1) + "%"; color: Theme.info; font.bold: true; font.pixelSize: 22; Layout.preferredWidth: 88 }
+                                                          ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:206:64: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            ProgressBar { from: 0; to: 100; value: bridge ? bridge.cpuUtilization : 0; Layout.fillWidth: true }
+                                                                   ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            ProgressBar { from: 0; to: 100; value: cpuWindow.bridge ? bridge.cpuUtilization : 0; Layout.fillWidth: true }
+                                                                   ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:206:73: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            ProgressBar { from: 0; to: 100; value: bridge ? bridge.cpuUtilization : 0; Layout.fillWidth: true }
+                                                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            ProgressBar { from: 0; to: 100; value: bridge ? cpuWindow.bridge.cpuUtilization : 0; Layout.fillWidth: true }
+                                                                            ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:207:67: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: qsTr("韫囨瑧顣?%1 / %2 tick").arg(bridge ? bridge.cpuBusyTicks : 0).arg(bridge ? bridge.systemTime : 0); color: cpuWindow.muted; Layout.preferredWidth: 120; horizontalAlignment: Text.AlignRight; font.family: Theme.fontFamily; font.pixelSize: Theme.fontCaption }
+                                                                      ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: qsTr("韫囨瑧顣?%1 / %2 tick").arg(cpuWindow.bridge ? bridge.cpuBusyTicks : 0).arg(bridge ? bridge.systemTime : 0); color: cpuWindow.muted; Layout.preferredWidth: 120; horizontalAlignment: Text.AlignRight; font.family: Theme.fontFamily; font.pixelSize: Theme.fontCaption }
+                                                                      ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:207:76: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: qsTr("韫囨瑧顣?%1 / %2 tick").arg(bridge ? bridge.cpuBusyTicks : 0).arg(bridge ? bridge.systemTime : 0); color: cpuWindow.muted; Layout.preferredWidth: 120; horizontalAlignment: Text.AlignRight; font.family: Theme.fontFamily; font.pixelSize: Theme.fontCaption }
+                                                                               ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: qsTr("韫囨瑧顣?%1 / %2 tick").arg(bridge ? cpuWindow.bridge.cpuBusyTicks : 0).arg(bridge ? bridge.systemTime : 0); color: cpuWindow.muted; Layout.preferredWidth: 120; horizontalAlignment: Text.AlignRight; font.family: Theme.fontFamily; font.pixelSize: Theme.fontCaption }
+                                                                               ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:207:105: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: qsTr("韫囨瑧顣?%1 / %2 tick").arg(bridge ? bridge.cpuBusyTicks : 0).arg(bridge ? bridge.systemTime : 0); color: cpuWindow.muted; Layout.preferredWidth: 120; horizontalAlignment: Text.AlignRight; font.family: Theme.fontFamily; font.pixelSize: Theme.fontCaption }
+                                                                                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: qsTr("韫囨瑧顣?%1 / %2 tick").arg(bridge ? bridge.cpuBusyTicks : 0).arg(cpuWindow.bridge ? bridge.systemTime : 0); color: cpuWindow.muted; Layout.preferredWidth: 120; horizontalAlignment: Text.AlignRight; font.family: Theme.fontFamily; font.pixelSize: Theme.fontCaption }
+                                                                                                            ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:207:114: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: qsTr("韫囨瑧顣?%1 / %2 tick").arg(bridge ? bridge.cpuBusyTicks : 0).arg(bridge ? bridge.systemTime : 0); color: cpuWindow.muted; Layout.preferredWidth: 120; horizontalAlignment: Text.AlignRight; font.family: Theme.fontFamily; font.pixelSize: Theme.fontCaption }
+                                                                                                                     ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: qsTr("韫囨瑧顣?%1 / %2 tick").arg(bridge ? bridge.cpuBusyTicks : 0).arg(bridge ? cpuWindow.bridge.systemTime : 0); color: cpuWindow.muted; Layout.preferredWidth: 120; horizontalAlignment: Text.AlignRight; font.family: Theme.fontFamily; font.pixelSize: Theme.fontCaption }
+                                                                                                                     ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:212:62: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { objectName: "startPause"; text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { objectName: "startPause"; text: cpuWindow.bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                                 ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:212:72: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { objectName: "startPause"; text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                                           ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { objectName: "startPause"; text: bridge && cpuWindow.bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                                           ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:212:129: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { objectName: "startPause"; text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                                                                                                    ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { objectName: "startPause"; text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (cpuWindow.bridge) bridge.running = !bridge.running }
+                                                                                                                                    ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:212:137: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { objectName: "startPause"; text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                                                                                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { objectName: "startPause"; text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) cpuWindow.bridge.running = !bridge.running }
+                                                                                                                                            ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:212:155: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { objectName: "startPause"; text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !bridge.running }
+                                                                                                                                                              ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { objectName: "startPause"; text: bridge && bridge.running ? qsTr("閺嗗倸浠?) : qsTr("閸氼垰濮?); onClicked: if (bridge) bridge.running = !cpuWindow.bridge.running }
+                                                                                                                                                              ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:213:89: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { objectName: "stepButton"; text: qsTr("閸楁洘顒?); onClicked: if (bridge) bridge.step() }
+                                                                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { objectName: "stepButton"; text: qsTr("閸楁洘顒?); onClicked: if (cpuWindow.bridge) bridge.step() }
+                                                                                            ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:213:97: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { objectName: "stepButton"; text: qsTr("閸楁洘顒?); onClicked: if (bridge) bridge.step() }
+                                                                                                    ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { objectName: "stepButton"; text: qsTr("閸楁洘顒?); onClicked: if (bridge) cpuWindow.bridge.step() }
+                                                                                                    ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:214:69: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: qsTr("CPU 閸樺濮忓ù瀣槸"); onClicked: if (bridge) cpuWindow.stressStatus = bridge.launchStressTest() }
+                                                                        ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: qsTr("CPU 閸樺濮忓ù瀣槸"); onClicked: if (cpuWindow.bridge) cpuWindow.stressStatus = bridge.launchStressTest() }
+                                                                        ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:214:102: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: qsTr("CPU 閸樺濮忓ù瀣槸"); onClicked: if (bridge) cpuWindow.stressStatus = bridge.launchStressTest() }
+                                                                                                         ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: qsTr("CPU 閸樺濮忓ù瀣槸"); onClicked: if (bridge) cpuWindow.stressStatus = cpuWindow.bridge.launchStressTest() }
+                                                                                                         ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:215:67: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: qsTr("閸嬫粍顒涢崢瀣濞村鐦?); onClicked: if (bridge) cpuWindow.stressStatus = bridge.stopStressTest() }
+                                                                      ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: qsTr("閸嬫粍顒涢崢瀣濞村鐦?); onClicked: if (cpuWindow.bridge) cpuWindow.stressStatus = bridge.stopStressTest() }
+                                                                      ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:215:100: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: qsTr("閸嬫粍顒涢崢瀣濞村鐦?); onClicked: if (bridge) cpuWindow.stressStatus = bridge.stopStressTest() }
+                                                                                                       ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: qsTr("閸嬫粍顒涢崢瀣濞村鐦?); onClicked: if (bridge) cpuWindow.stressStatus = cpuWindow.bridge.stopStressTest() }
+                                                                                                       ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:216:63: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: qsTr("闁插秶鐤?); onClicked: if (bridge) bridge.reset() }
+                                                                  ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: qsTr("闁插秶鐤?); onClicked: if (cpuWindow.bridge) bridge.reset() }
+                                                                  ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:216:71: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { text: qsTr("闁插秶鐤?); onClicked: if (bridge) bridge.reset() }
+                                                                          ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { text: qsTr("闁插秶鐤?); onClicked: if (bridge) cpuWindow.bridge.reset() }
+                                                                          ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:220:31: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            text: bridge ? qsTr("瑜版挸澧?P%1 / %2").arg(bridge.currentProcessId).arg(bridge.currentProcessState) : qsTr("閺堫亣绻涢幒?)
+                                  ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            text: cpuWindow.bridge ? qsTr("瑜版挸澧?P%1 / %2").arg(bridge.currentProcessId).arg(bridge.currentProcessState) : qsTr("閺堫亣绻涢幒?)
+                                  ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:220:64: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            text: bridge ? qsTr("瑜版挸澧?P%1 / %2").arg(bridge.currentProcessId).arg(bridge.currentProcessState) : qsTr("閺堫亣绻涢幒?)
+                                                                   ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            text: bridge ? qsTr("瑜版挸澧?P%1 / %2").arg(cpuWindow.bridge.currentProcessId).arg(bridge.currentProcessState) : qsTr("閺堫亣绻涢幒?)
+                                                                   ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:220:93: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            text: bridge ? qsTr("瑜版挸澧?P%1 / %2").arg(bridge.currentProcessId).arg(bridge.currentProcessState) : qsTr("閺堫亣绻涢幒?)
+                                                                                                ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            text: bridge ? qsTr("瑜版挸澧?P%1 / %2").arg(bridge.currentProcessId).arg(cpuWindow.bridge.currentProcessState) : qsTr("閺堫亣绻涢幒?)
+                                                                                                ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:221:31: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            tone: bridge && bridge.currentProcessId >= 0 ? "info" : "neutral"
+                                  ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            tone: cpuWindow.bridge && bridge.currentProcessId >= 0 ? "info" : "neutral"
+                                  ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:221:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            tone: bridge && bridge.currentProcessId >= 0 ? "info" : "neutral"
+                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            tone: bridge && cpuWindow.bridge.currentProcessId >= 0 ? "info" : "neutral"
+                                            ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:239:32: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            model: bridge ? bridge.cpuTraceRows : []
+                                   ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            model: cpuWindow.bridge ? bridge.cpuTraceRows : []
+                                   ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/CpuControlWindow.qml:239:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            model: bridge ? bridge.cpuTraceRows : []
+                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            model: bridge ? cpuWindow.bridge.cpuTraceRows : []
+                                            ^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:56:30: Member "diskScheduleRows" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+            if (bridge && bridge.diskScheduleRows.length === 0) {
+                                 ^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:57:20: Member "runDiskSchedule" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                bridge.runDiskSchedule("FCFS")
+                       ^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:68:20: Member "closeApplication" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                bridge.closeApplication("disk-scheduler")
+                       ^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:72:35: Member "closeApplication" not found on type "QObject" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+        onClosing: if (bridge) bridge.closeApplication("disk-scheduler")
+                                      ^^^^^^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:147:43: Member "hovered" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                color: parent.hovered ? "#c42b1c" : "transparent"
+                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:149:50: Member "visualFocus" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                border.width: parent.visualFocus ? 2 : 0
+                                                     ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:150:50: Member "hovered" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                border.color: parent.hovered ? Theme.focusRingOnDanger : Theme.focusRing
+                                                     ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:153:42: Member "text" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                text: parent.text
+                                             ^^^^
+    Info: Did you mean "left"?
+                                text: parent.left
+                                             ^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:154:43: Member "hovered" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                color: parent.hovered ? "white" : Theme.ink
+                                              ^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:155:42: Member "font" not found on type "QQuickItem" [missing-property] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                font: parent.font
+                                             ^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:183:40: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            onClicked: if (bridge) {
+                                           ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            onClicked: if (diskWindow.bridge) {
+                                           ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:184:44: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                var selected = bridge.runDiskSchedule(algorithm.currentText)
+                                               ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                var selected = diskWindow.bridge.runDiskSchedule(algorithm.currentText)
+                                               ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:188:89: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { objectName: "diskStep"; text: qsTr("閹绢厽鏂佹稉鈧?); onClicked: if (bridge) bridge.diskScheduleStep() }
+                                                                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { objectName: "diskStep"; text: qsTr("閹绢厽鏂佹稉鈧?); onClicked: if (diskWindow.bridge) bridge.diskScheduleStep() }
+                                                                                            ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:188:97: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Button { objectName: "diskStep"; text: qsTr("閹绢厽鏂佹稉鈧?); onClicked: if (bridge) bridge.diskScheduleStep() }
+                                                                                                    ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Button { objectName: "diskStep"; text: qsTr("閹绢厽鏂佹稉鈧?); onClicked: if (bridge) diskWindow.bridge.diskScheduleStep() }
+                                                                                                    ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:189:54: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: qsTr("瀹稿弶鎸遍弨?%1").arg(bridge ? bridge.diskScheduleStepIndex : 0); color: Theme.info; Layout.fillWidth: true; horizontalAlignment: Text.AlignRight }
+                                                         ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: qsTr("瀹稿弶鎸遍弨?%1").arg(diskWindow.bridge ? bridge.diskScheduleStepIndex : 0); color: Theme.info; Layout.fillWidth: true; horizontalAlignment: Text.AlignRight }
+                                                         ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:189:63: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: qsTr("瀹稿弶鎸遍弨?%1").arg(bridge ? bridge.diskScheduleStepIndex : 0); color: Theme.info; Layout.fillWidth: true; horizontalAlignment: Text.AlignRight }
+                                                                  ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: qsTr("瀹稿弶鎸遍弨?%1").arg(bridge ? diskWindow.bridge.diskScheduleStepIndex : 0); color: Theme.info; Layout.fillWidth: true; horizontalAlignment: Text.AlignRight }
+                                                                  ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:194:53: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: qsTr("瑜版挸澧犻敍?1").arg(bridge ? bridge.diskAlgorithm : "-"); color: diskWindow.ink; font.bold: true }
+                                                        ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: qsTr("瑜版挸澧犻敍?1").arg(diskWindow.bridge ? bridge.diskAlgorithm : "-"); color: diskWindow.ink; font.bold: true }
+                                                        ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:194:62: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: qsTr("瑜版挸澧犻敍?1").arg(bridge ? bridge.diskAlgorithm : "-"); color: diskWindow.ink; font.bold: true }
+                                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: qsTr("瑜版挸澧犻敍?1").arg(bridge ? diskWindow.bridge.diskAlgorithm : "-"); color: diskWindow.ink; font.bold: true }
+                                                                 ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:195:54: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: qsTr("閹崵些閸?%1").arg(bridge ? bridge.diskTotalMovement : 0); color: Theme.warning }
+                                                         ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: qsTr("閹崵些閸?%1").arg(diskWindow.bridge ? bridge.diskTotalMovement : 0); color: Theme.warning }
+                                                         ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:195:63: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: qsTr("閹崵些閸?%1").arg(bridge ? bridge.diskTotalMovement : 0); color: Theme.warning }
+                                                                  ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: qsTr("閹崵些閸?%1").arg(bridge ? diskWindow.bridge.diskTotalMovement : 0); color: Theme.warning }
+                                                                  ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:196:62: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: qsTr("楠炲啿娼庣粔璇插З %1").arg(Number(bridge ? bridge.diskAverageMovement : 0).toFixed(2)); color: diskWindow.muted }
+                                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: qsTr("楠炲啿娼庣粔璇插З %1").arg(Number(diskWindow.bridge ? bridge.diskAverageMovement : 0).toFixed(2)); color: diskWindow.muted }
+                                                                 ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:196:71: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: qsTr("楠炲啿娼庣粔璇插З %1").arg(Number(bridge ? bridge.diskAverageMovement : 0).toFixed(2)); color: diskWindow.muted }
+                                                                          ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: qsTr("楠炲啿娼庣粔璇插З %1").arg(Number(bridge ? diskWindow.bridge.diskAverageMovement : 0).toFixed(2)); color: diskWindow.muted }
+                                                                          ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:197:62: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: qsTr("楠炲啿娼庣粵澶婄窡 %1").arg(Number(bridge ? bridge.diskAverageWait : 0).toFixed(2)); color: diskWindow.muted }
+                                                                 ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: qsTr("楠炲啿娼庣粵澶婄窡 %1").arg(Number(diskWindow.bridge ? bridge.diskAverageWait : 0).toFixed(2)); color: diskWindow.muted }
+                                                                 ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:197:71: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                        Label { text: qsTr("楠炲啿娼庣粵澶婄窡 %1").arg(Number(bridge ? bridge.diskAverageWait : 0).toFixed(2)); color: diskWindow.muted }
+                                                                          ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                        Label { text: qsTr("楠炲啿娼庣粵澶婄窡 %1").arg(Number(bridge ? diskWindow.bridge.diskAverageWait : 0).toFixed(2)); color: diskWindow.muted }
+                                                                          ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:224:36: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                model: bridge ? bridge.diskComparisonRows : []
+                                       ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                model: diskWindow.bridge ? bridge.diskComparisonRows : []
+                                       ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:224:45: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                                model: bridge ? bridge.diskComparisonRows : []
+                                                ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                                model: bridge ? diskWindow.bridge.diskComparisonRows : []
+                                                ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:245:76: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Button { text: qsTr("閸愭瑥鍙?4 KiB 閺傚洣娆?); onClicked: if (bridge) diskWindow.fileTestStatus = bridge.writeLargeDiskTestFile() }
+                                                                               ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Button { text: qsTr("閸愭瑥鍙?4 KiB 閺傚洣娆?); onClicked: if (diskWindow.bridge) diskWindow.fileTestStatus = bridge.writeLargeDiskTestFile() }
+                                                                               ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:245:112: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Button { text: qsTr("閸愭瑥鍙?4 KiB 閺傚洣娆?); onClicked: if (bridge) diskWindow.fileTestStatus = bridge.writeLargeDiskTestFile() }
+                                                                                                                   ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Button { text: qsTr("閸愭瑥鍙?4 KiB 閺傚洣娆?); onClicked: if (bridge) diskWindow.fileTestStatus = diskWindow.bridge.writeLargeDiskTestFile() }
+                                                                                                                   ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:246:71: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Button { text: qsTr("閸掔娀娅庡ù瀣槸閺傚洣娆?); onClicked: if (bridge) diskWindow.fileTestStatus = bridge.deleteLargeDiskTestFile() }
+                                                                          ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Button { text: qsTr("閸掔娀娅庡ù瀣槸閺傚洣娆?); onClicked: if (diskWindow.bridge) diskWindow.fileTestStatus = bridge.deleteLargeDiskTestFile() }
+                                                                          ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:246:107: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Button { text: qsTr("閸掔娀娅庡ù瀣槸閺傚洣娆?); onClicked: if (bridge) diskWindow.fileTestStatus = bridge.deleteLargeDiskTestFile() }
+                                                                                                              ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Button { text: qsTr("閸掔娀娅庡ù瀣槸閺傚洣娆?); onClicked: if (bridge) diskWindow.fileTestStatus = diskWindow.bridge.deleteLargeDiskTestFile() }
+                                                                                                              ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:247:72: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: qsTr("瀹歌尙鏁?%1 / 缁屾椽妫?%2 blocks").arg(bridge ? bridge.diskUsed : 0).arg(bridge ? bridge.diskFree : 0); color: Theme.warning }
+                                                                           ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: qsTr("瀹歌尙鏁?%1 / 缁屾椽妫?%2 blocks").arg(diskWindow.bridge ? bridge.diskUsed : 0).arg(bridge ? bridge.diskFree : 0); color: Theme.warning }
+                                                                           ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:247:81: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: qsTr("瀹歌尙鏁?%1 / 缁屾椽妫?%2 blocks").arg(bridge ? bridge.diskUsed : 0).arg(bridge ? bridge.diskFree : 0); color: Theme.warning }
+                                                                                    ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: qsTr("瀹歌尙鏁?%1 / 缁屾椽妫?%2 blocks").arg(bridge ? diskWindow.bridge.diskUsed : 0).arg(bridge ? bridge.diskFree : 0); color: Theme.warning }
+                                                                                    ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:247:106: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: qsTr("瀹歌尙鏁?%1 / 缁屾椽妫?%2 blocks").arg(bridge ? bridge.diskUsed : 0).arg(bridge ? bridge.diskFree : 0); color: Theme.warning }
+                                                                                                             ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: qsTr("瀹歌尙鏁?%1 / 缁屾椽妫?%2 blocks").arg(bridge ? bridge.diskUsed : 0).arg(diskWindow.bridge ? bridge.diskFree : 0); color: Theme.warning }
+                                                                                                             ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:247:115: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            Label { text: qsTr("瀹歌尙鏁?%1 / 缁屾椽妫?%2 blocks").arg(bridge ? bridge.diskUsed : 0).arg(bridge ? bridge.diskFree : 0); color: Theme.warning }
+                                                                                                                      ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            Label { text: qsTr("瀹歌尙鏁?%1 / 缁屾椽妫?%2 blocks").arg(bridge ? bridge.diskUsed : 0).arg(bridge ? diskWindow.bridge.diskFree : 0); color: Theme.warning }
+                                                                                                                      ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:266:32: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            model: bridge ? bridge.diskTrajectoryRows : []
+                                   ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            model: diskWindow.bridge ? bridge.diskTrajectoryRows : []
+                                   ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:266:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            model: bridge ? bridge.diskTrajectoryRows : []
+                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            model: bridge ? diskWindow.bridge.diskTrajectoryRows : []
+                                            ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:292:32: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            model: bridge ? bridge.diskScheduleRows : []
+                                   ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            model: diskWindow.bridge ? bridge.diskScheduleRows : []
+                                   ^^^^^^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/DiskSchedulerWindow.qml:292:41: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                            model: bridge ? bridge.diskScheduleRows : []
+                                            ^^^^^^
+    Info: bridge is a member of a parent element.
+          You can qualify the access with its id to avoid this warning.
+    
+                            model: bridge ? diskWindow.bridge.diskScheduleRows : []
+                                            ^^^^^^^^^^^
+    Info: C:/Users/19370/Desktop/cache/virsystem/AppCard.qml:3:1: Unused import [unused-imports]
+    import QtQuick.Controls.FluentWinUI3
+    ^^^^^^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/StatusBadge.qml:36:20: Detected width on an item that is managed by a layout. This is undefined behavior; use implicitWidth or Layout.preferredWidth instead. [Quick.layout-positioning] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                width: 6
+                       ^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/StatusBadge.qml:37:21: Detected height on an item that is managed by a layout. This is undefined behavior; use implictHeight or Layout.preferredHeight instead. [Quick.layout-positioning] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                height: 6
+                        ^
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:115:25: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    target: root
+                            ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:125:21: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    x: -root.sourceOffsetX
+                        ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:126:21: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    y: -root.sourceOffsetY
+                        ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:127:24: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    width: root.blurSourceRect.width
+                           ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:128:25: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    height: root.blurSourceRect.height
+                            ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:129:29: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    sourceItem: root.sourceItem
+                                ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:130:29: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    sourceRect: root.blurSourceRect
+                                ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:131:23: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    live: root.live
+                          ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:138:21: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    x: -root.sourceOffsetX
+                        ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:139:21: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    y: -root.sourceOffsetY
+                        ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:140:24: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    width: root.blurSourceRect.width
+                           ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:141:25: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    height: root.blurSourceRect.height
+                            ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick
+CUSTOMBUILD : warning : C:/Users/19370/Desktop/cache/virsystem/Phase0GlassSurface.qml:144:26: Unqualified access [unqualified] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmllint.vcxproj] [C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\all_qmllint.vcxproj]
+                    blurMax: root.blurMax
+                             ^^^^
+    Info: Set "pragma ComponentBehavior: Bound" in order to use IDs from outer components in nested components.
+    pragma ComponentBehavior: Bound
+    import QtQuick

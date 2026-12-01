@@ -1,0 +1,14 @@
+﻿windows=1
+window=3148978 name=Phase0 FileManager Dialog Probe
+edits=2 buttons=2
+clickedEdit=748,346
+okButtonName=确定
+okButton=invoked
+exit=0
+--- qml stderr ---
+qml: FM_DIALOG_GRAB ok=true
+qml: FM_DIALOG_NAME_FOCUS=true
+qml: FM_DIALOG_TEXT=a'b'c
+qml: FM_DIALOG_NAME_FOCUS=false
+qml: FM_DIALOG_ACCEPTED
+

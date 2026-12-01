@@ -1,0 +1,118 @@
+qml: APP_THEME_DARK=false colorScheme=1
+qml: FM_VISIBLE=true titleGlass=false loaded=false
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=16 source=QRectF(0, 0, 1104, 110)
+qml: WINDOW_GLASS calculator active=true loaded=true reason= refresh=17
+qml: WINDOW_GLASS cpu active=true loaded=true reason= refresh=16
+qml: WINDOW_GLASS disk active=true loaded=true reason= refresh=16
+qml: FM_THEME_DARK=true
+qml: APP_THEME_DARK=true colorScheme=2
+qml: FM_THEME_DARK=false
+qml: APP_THEME_DARK=false colorScheme=1
+qml: FM_DIALOG_OPENED directory=false focus=false reduceMotion=false session=1
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=1
+qml: FM_NAME_FOCUS=true
+qml: FM_NAME_FOCUS=true serial=1
+qml: FM_DIALOG_HIDING session=1 close=1
+qml: FM_DIALOG_CLOSED session=1 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=1
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=false session=2
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=2
+qml: FM_NAME_FOCUS=true serial=2 existing=true
+qml: FM_CREATE directory=false path=\usr\n1.t
+qml: FM_DIALOG_HIDING session=2 close=2
+qml: FM_DIALOG_CLOSED session=2 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=2
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=false session=3
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=3
+qml: FM_NAME_FOCUS=true serial=3 existing=true
+qml: FM_DIALOG_HIDING session=3 close=3
+qml: FM_DIALOG_CLOSED session=3 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=3
+qml: APP_HEADER_GLASS active=true loaded=true reason=
+qml: FM_GLASS=false
+qml: WINDOW_GLASS disk active=false loaded=false reason=disabled refresh=18
+qml: WINDOW_GLASS cpu active=false loaded=false reason=disabled refresh=18
+qml: WINDOW_GLASS calculator active=false loaded=false reason=disabled refresh=19
+qml: FM_TITLE_GLASS active=false loaded=false reason=disabled refresh=20 source=QRectF(0, 0, 1104, 110)
+qml: APP_HEADER_GLASS active=false loaded=false reason=disabled
+qml: FM_GLASS=true
+qml: WINDOW_GLASS disk active=true loaded=true reason= refresh=18
+qml: WINDOW_GLASS cpu active=true loaded=true reason= refresh=18
+qml: WINDOW_GLASS calculator active=true loaded=true reason= refresh=19
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=20 source=QRectF(0, 0, 1104, 110)
+qml: APP_HEADER_GLASS active=true loaded=true reason=
+qml: FM_GLASS=false
+qml: WINDOW_GLASS disk active=false loaded=false reason=disabled refresh=18
+qml: WINDOW_GLASS cpu active=false loaded=false reason=disabled refresh=18
+qml: WINDOW_GLASS calculator active=false loaded=false reason=disabled refresh=19
+qml: FM_TITLE_GLASS active=false loaded=false reason=disabled refresh=20 source=QRectF(0, 0, 1104, 110)
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=false session=4
+qml: FM_NAME_FOCUS=true serial=4 existing=true
+qml: FM_DIALOG_HIDING session=4 close=4
+qml: FM_DIALOG_CLOSED session=4 active=false loaded=false
+qml: APP_HEADER_GLASS active=false loaded=false reason=disabled
+qml: FM_GLASS=true
+qml: WINDOW_GLASS disk active=true loaded=true reason= refresh=18
+qml: WINDOW_GLASS cpu active=true loaded=true reason= refresh=18
+qml: WINDOW_GLASS calculator active=true loaded=true reason= refresh=19
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=20 source=QRectF(0, 0, 1104, 110)
+qml: FM_REDUCE_MOTION=true
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=true session=5
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=5
+qml: FM_NAME_FOCUS=true serial=5 existing=true
+qml: FM_CREATE directory=false path=\usr\r1.t
+qml: FM_DIALOG_HIDING session=5 close=5
+qml: FM_DIALOG_CLOSED session=5 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=5
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=true session=6
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=6
+qml: FM_NAME_FOCUS=true serial=6 existing=true
+qml: FM_DIALOG_HIDING session=6 close=6
+qml: FM_DIALOG_CLOSED session=6 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=6
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=true session=7
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=7
+qml: FM_NAME_FOCUS=true serial=7 existing=true
+qml: FM_DIALOG_HIDING session=7 close=7
+qml: FM_DIALOG_CLOSED session=7 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=7
+qml: FM_REDUCE_MOTION=false
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=true focus=true reduceMotion=false session=8
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=8
+qml: FM_NAME_FOCUS=true serial=8 existing=true
+qml: FM_CREATE directory=true path=\usr\d1
+qml: FM_DIALOG_HIDING session=8 close=8
+qml: FM_DIALOG_CLOSED session=8 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=8
+qml: FM_THEME_DARK=true
+qml: APP_THEME_DARK=true colorScheme=2
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=false session=9
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=9
+qml: FM_NAME_FOCUS=true serial=9 existing=true
+qml: FM_DIALOG_HIDING session=9 close=9
+qml: FM_DIALOG_CLOSED session=9 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=9
+qml: FM_THEME_DARK=false
+qml: APP_THEME_DARK=false colorScheme=1
+qml: FM_VISIBLE=false titleGlass=true loaded=true
+qml: FM_TITLE_GLASS active=false loaded=false reason=disabled refresh=24 source=QRectF(0, 0, 1104, 110)
+qml: FM_VISIBLE=true titleGlass=false loaded=false
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=26 source=QRectF(0, 0, 1104, 110)
+qml: FM_VISIBLE=false titleGlass=true loaded=true
+qml: FM_TITLE_GLASS active=false loaded=false reason=disabled refresh=26 source=QRectF(0, 0, 1104, 110)
+qml: FM_VISIBLE=true titleGlass=false loaded=false
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=28 source=QRectF(0, 0, 1104, 110)
+qml: WINDOW_GLASS calculator active=false loaded=false reason=disabled refresh=23
+qml: WINDOW_GLASS calculator active=true loaded=true reason= refresh=25
+qml: WINDOW_GLASS cpu active=false loaded=false reason=disabled refresh=20
+qml: WINDOW_GLASS cpu active=true loaded=true reason= refresh=22
+qml: WINDOW_GLASS disk active=false loaded=false reason=disabled refresh=20
+qml: WINDOW_GLASS disk active=true loaded=true reason= refresh=22

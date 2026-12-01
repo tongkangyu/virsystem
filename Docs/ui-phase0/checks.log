@@ -1,0 +1,7 @@
+buildExit=0
+lintExit=0
+smokeExit=0
+buildLog=Docs/ui-phase0/build.log
+qmllintLog=Docs/ui-phase0/qmllint.log
+isolationLog=Docs/ui-phase0/isolation/isolation.log
+date=2026-11-30T12:40:32.5097018+08:00

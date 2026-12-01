@@ -1,0 +1,22 @@
+閫傜敤浜?.NET Framework MSBuild 鐗堟湰 17.14.60+43b635718
+
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 涓棿鐩綍鎴栬緭鍑虹洰褰曟棤娉曢┗鐣欏湪涓存椂鐩綍涓嬶紝鍥犱负杩欏彲鑳戒細瀵艰嚧澧為噺鐢熸垚鍑虹幇闂銆?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\ZERO_CHECK.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 涓棿鐩綍鎴栬緭鍑虹洰褰曟棤娉曢┗鐣欏湪涓存椂鐩綍涓嬶紝鍥犱负杩欏彲鑳戒細瀵艰嚧澧為噺鐢熸垚鍑虹幇闂銆?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_copy_qml.vcxproj]
+  Copying appvirsystem qml sources into build dir
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 涓棿鐩綍鎴栬緭鍑虹洰褰曟棤娉曢┗鐣欏湪涓存椂鐩綍涓嬶紝鍥犱负杩欏彲鑳戒細瀵艰嚧澧為噺鐢熸垚鍑虹幇闂銆?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_copy_res.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 涓棿鐩綍鎴栬緭鍑虹洰褰曟棤娉曢┗鐣欏湪涓存椂鐩綍涓嬶紝鍥犱负杩欏彲鑳戒細瀵艰嚧澧為噺鐢熸垚鍑虹幇闂銆?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_generate_qmlls_ini_file.vcxproj]
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 涓棿鐩綍鎴栬緭鍑虹洰褰曟棤娉曢┗鐣欏湪涓存椂鐩綍涓嬶紝鍥犱负杩欏彲鑳戒細瀵艰嚧澧為噺鐢熸垚鍑虹幇闂銆?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_qmlimportscan.vcxproj]
+  Running qmlimportscanner for appvirsystem
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 涓棿鐩綍鎴栬緭鍑虹洰褰曟棤娉曢┗鐣欏湪涓存椂鐩綍涓嬶紝鍥犱负杩欏彲鑳戒細瀵艰嚧澧為噺鐢熸垚鍑虹幇闂銆?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_autogen.vcxproj]
+  1>Automatic MOC and UIC for target appvirsystem
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 涓棿鐩綍鎴栬緭鍑虹洰褰曟棤娉曢┗鐣欏湪涓存椂鐩綍涓嬶紝鍥犱负杩欏彲鑳戒細瀵艰嚧澧為噺鐢熸垚鍑虹幇闂銆?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem_automoc_json_extraction.vcxproj]
+  Running AUTOMOC file extraction for target appvirsystem
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 涓棿鐩綍鎴栬緭鍑虹洰褰曟棤娉曢┗鐣欏湪涓存椂鐩綍涓嬶紝鍥犱负杩欏彲鑳戒細瀵艰嚧澧為噺鐢熸垚鍑虹幇闂銆?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\appvirsystem.vcxproj]
+  Running moc --collect-json for target appvirsystem
+  Generating .rcc/qmlcache/appvirsystem_FileManagerWindow_qml.cpp, .rcc/qmlcache/appvirsystem_FileManagerWindow_qml.cpp.aotstats
+  Running rcc for resource appvirsystem_raw_qml_0
+  qrc_appvirsystem_raw_qml_0.cpp
+  appvirsystem_FileManagerWindow_qml.cpp
+  姝ｅ湪鐢熸垚浠ｇ爜...
+  appvirsystem.vcxproj -> C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\Debug\appvirsystem.exe
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(548,5): warning MSB8029: 涓棿鐩綍鎴栬緭鍑虹洰褰曟棤娉曢┗鐣欏湪涓存椂鐩綍涓嬶紝鍥犱负杩欏彲鑳戒細瀵艰嚧澧為噺鐢熸垚鍑虹幇闂銆?[C:\Users\19370\AppData\Local\Temp\opencode\virsystem-phase1-build\ALL_BUILD.vcxproj]

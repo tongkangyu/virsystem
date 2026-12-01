@@ -1,0 +1,3 @@
+﻿header-glass.png size=1200x70 edgeSamples=2536 minAlpha=255 maxAlpha=255 nonOpaqueEdge=0
+child-glass.png size=575x325 edgeSamples=1796 minAlpha=255 maxAlpha=255 nonOpaqueEdge=0
+header-fallback.png size=1200x70 edgeSamples=2536 minAlpha=235 maxAlpha=235 nonOpaqueEdge=2536

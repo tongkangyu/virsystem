@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>virsystem 阶段 1 设计系统截图</title>
+<style>
+  body { margin: 1rem auto; padding: 0 1rem; max-width: 96rem; background: #f3f3f3; color: #1b1b1b; font: 1rem system-ui, sans-serif; }
+  h1 { font-size: 1.35rem; }
+  h2 { margin-top: 2rem; font-size: 1.05rem; }
+  section { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); gap: 1rem; align-items: start; }
+  figure { margin: 0; }
+  img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px #d8d8d8; }
+  figcaption { padding: .5rem 0 1rem; color: #444; }
+  code { font-family: Consolas, monospace; }
+</style>
+<h1>virsystem 阶段 1 · 设计系统截图</h1>
+<p>同日、同机、125% 缩放下由正式应用 <code>appvirsystem.exe</code> 运行截图。完整断言和构建记录见 <code>README.md</code>、<code>run.log</code>、<code>contrast.log</code>。</p>
+
+<h2>五窗口 · 浅色</h2>
+<section>
+  <figure><a href="01-main-light.png"><img src="01-main-light.png" alt="浅色主界面"></a><figcaption>主界面 · 浅色</figcaption></figure>
+  <figure><a href="02-file-manager-light.png"><img src="02-file-manager-light.png" alt="浅色文件管理器"></a><figcaption>文件管理器 · 浅色</figcaption></figure>
+  <figure><a href="03-calculator-light.png"><img src="03-calculator-light.png" alt="浅色计算器"></a><figcaption>计算器 · 浅色</figcaption></figure>
+  <figure><a href="04-cpu-light.png"><img src="04-cpu-light.png" alt="浅色 CPU 控制台"></a><figcaption>CPU 控制台 · 浅色</figcaption></figure>
+  <figure><a href="05-disk-light.png"><img src="05-disk-light.png" alt="浅色磁盘调度"></a><figcaption>磁盘调度 · 浅色</figcaption></figure>
+</section>
+
+<h2>五窗口 · 深色炭黑</h2>
+<section>
+  <figure><a href="06-main-dark.png"><img src="06-main-dark.png" alt="深色主界面"></a><figcaption>主界面 · 深色</figcaption></figure>
+  <figure><a href="07-file-manager-dark.png"><img src="07-file-manager-dark.png" alt="深色文件管理器"></a><figcaption>文件管理器 · 深色</figcaption></figure>
+  <figure><a href="08-calculator-dark.png"><img src="08-calculator-dark.png" alt="深色计算器"></a><figcaption>计算器 · 深色</figcaption></figure>
+  <figure><a href="09-cpu-dark.png"><img src="09-cpu-dark.png" alt="深色 CPU 控制台"></a><figcaption>CPU 控制台 · 深色</figcaption></figure>
+  <figure><a href="10-disk-dark.png"><img src="10-disk-dark.png" alt="深色磁盘调度"></a><figcaption>磁盘调度 · 深色</figcaption></figure>
+</section>
+
+<h2>文件管理器浅色四态</h2>
+<section>
+  <figure><a href="sample-file-manager-glass.png"><img src="sample-file-manager-glass.png" alt="文件管理器玻璃开"></a><figcaption>文件管理器 · 玻璃开</figcaption></figure>
+  <figure><a href="sample-file-manager-solid.png"><img src="sample-file-manager-solid.png" alt="文件管理器玻璃关"></a><figcaption>文件管理器 · 玻璃关</figcaption></figure>
+  <figure><a href="sample-dialog-glass.png"><img src="sample-dialog-glass.png" alt="新建文件弹窗玻璃开"></a><figcaption>新建文件 · 玻璃开</figcaption></figure>
+  <figure><a href="sample-dialog-solid.png"><img src="sample-dialog-solid.png" alt="新建文件弹窗玻璃关"></a><figcaption>新建文件 · 玻璃关</figcaption></figure>
+</section>
+
+<h2>状态与交互证据</h2>
+<section>
+  <figure><a href="11-main-glass-off.png"><img src="11-main-glass-off.png" alt="主顶部栏玻璃关闭"></a><figcaption>主顶部栏 · 纯色回退</figcaption></figure>
+  <figure><a href="12-appearance-menu.png"><img src="12-appearance-menu.png" alt="外观菜单"></a><figcaption>外观菜单 · 玻璃/减少动效</figcaption></figure>
+  <figure><a href="13-create-dialog-reduce-motion.png"><img src="13-create-dialog-reduce-motion.png" alt="减少动效弹窗"></a><figcaption>减少动效 · 新建文件</figcaption></figure>
+  <figure><a href="14-create-dialog-dark.png"><img src="14-create-dialog-dark.png" alt="深色新建文件弹窗"></a><figcaption>新建文件 · 深色</figcaption></figure>
+  <figure><a href="15-window-reopened.png"><img src="15-window-reopened.png" alt="文件管理器关闭后重开"></a><figcaption>文件管理器 · 关闭后重开</figcaption></figure>
+</section>
+
+<h2>玻璃探针与 alpha 证据</h2>
+<section>
+  <figure><a href="glass-probe-blur-on.png"><img src="glass-probe-blur-on.png" alt="探针模糊开"></a><figcaption>探针 · 模糊开（色界过渡）</figcaption></figure>
+  <figure><a href="glass-probe-blur-off.png"><img src="glass-probe-blur-off.png" alt="探针模糊关"></a><figcaption>探针 · 模糊关（色界锐利）</figcaption></figure>
+  <figure><a href="glass-probe-refresh-after.png"><img src="glass-probe-refresh-after.png" alt="探针刷新后"></a><figcaption>探针 · 背板改色后刷新</figcaption></figure>
+  <figure><a href="edge-dialog-glass.png"><img src="edge-dialog-glass.png" alt="弹窗玻璃 alpha"></a><figcaption>弹窗玻璃 · 圆角 alpha</figcaption></figure>
+  <figure><a href="edge-file-surface.png"><img src="edge-file-surface.png" alt="文件区 alpha"></a><figcaption>文件区 · 圆角 alpha</figcaption></figure>
+  <figure><a href="edge-file-manager-titlebar.png"><img src="edge-file-manager-titlebar.png" alt="文件管理器标题栏 alpha"></a><figcaption>文件管理器标题栏 · 玻璃 alpha</figcaption></figure>
+</section>
+</html>

@@ -1,0 +1,12 @@
+module virsystem
+typeinfo appvirsystem.qmltypes
+Main 254.0 Main.qml
+FileManagerWindow 254.0 FileManagerWindow.qml
+CalculatorWindow 254.0 CalculatorWindow.qml
+CpuControlWindow 254.0 CpuControlWindow.qml
+DiskSchedulerWindow 254.0 DiskSchedulerWindow.qml
+singleton Theme 254.0 Theme.qml
+Phase0Backdrop 254.0 Phase0Backdrop.qml
+Phase0GlassSurface 254.0 Phase0GlassSurface.qml
+depends QtQuick
+

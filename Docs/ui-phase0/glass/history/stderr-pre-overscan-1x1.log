@@ -1,0 +1,23 @@
+qml: GLASS_PROBE_LOADED
+qml: HEADER_RECT=QRectF(0, 0, 960, 88)
+qml: CHILD_RECT=QRectF(0, 0, 1, 1)
+qml: HEADER_REFRESH_COUNT=8
+qml: CHILD_OPENED
+qml: CHILD_ACTIVE=true
+qml: CHILD_RECT_AFTER_SHOW=QRectF(0, 0, 460, 80)
+qml: CHILD_REFRESH_COUNT=6
+qml: GRAB C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/glass/child-glass.png ok=true
+qml: GRAB C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/glass/header-glass.png ok=true
+qml: CHILD_REACTIVATE
+qml: GRAB C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/glass/dialog-glass.png ok=true
+qml: DIALOG_ACCEPT_PATH
+qml: DIALOG_ACCEPTED
+qml: DIALOG_REJECT_PATH
+qml: DIALOG_REJECTED
+qml: GLASS_DISABLED
+qml: GLASS_OFF_EFFECT_ACTIVE=false
+qml: GRAB C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/glass/header-fallback.png ok=true
+qml: GLASS_ENABLED
+qml: GLASS_ON_EFFECT_ACTIVE=true
+qml: GRAB C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/glass/header-glass-2.png ok=true
+qml: CHILD_CLOSED

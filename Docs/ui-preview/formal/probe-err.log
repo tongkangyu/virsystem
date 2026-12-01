@@ -1,0 +1,39 @@
+qml: APP_THEME_DARK=false colorScheme=1
+qml: GLASS_PROBE_READY
+qml: CAPTURE_SAVED edge-main-header.png
+qml: FM_VISIBLE=true titleGlass=false loaded=false
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=16 source=QRectF(0, 0, 1104, 110)
+qml: GLASS_PROBE_NONE active=false sourceW=0 targetW=100
+qml: GLASS_PROBE_EDGE active=false sourceW=0 targetW=100
+qml: GLASS_PROBE_PARTIAL active=true targetX=250 targetW=100 sourceX=238 sourceW=62 sourceOffsetX=12 drawX=-12
+qml: CAPTURE_SAVED edge-file-surface.png
+qml: CAPTURE_SAVED edge-file-manager-titlebar.png
+qml: GLASS_PROBE_SAVED glass-probe-blur-on.png
+qml: GLASS_PROBE_SAVED glass-probe-blur-off.png
+qml: GLASS_PROBE_SAVED glass-probe-refresh-after.png
+qml: WINDOW_GLASS calculator active=true loaded=true reason= refresh=17
+qml: CAPTURE_SAVED edge-calculator.png
+qml: WINDOW_GLASS cpu active=true loaded=true reason= refresh=16
+qml: CAPTURE_SAVED edge-cpu.png
+qml: WINDOW_GLASS disk active=true loaded=true reason= refresh=16
+qml: CAPTURE_SAVED edge-disk.png
+qml: FM_DIALOG_OPENED directory=false focus=false reduceMotion=false session=1
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=1
+qml: FM_NAME_FOCUS=true
+qml: FM_NAME_FOCUS=true serial=1
+qml: FM_MOTION_SAMPLES mode=normal count=83 min=0.9619 max=1.0012 last=1.0000 first=1,0.9619,0.9619,0.9651,0.9651,0.969,0.969,0.9732
+qml: CAPTURE_SAVED edge-dialog-glass.png
+qml: FM_DIALOG_HIDING session=1 close=1
+qml: FM_DIALOG_CLOSED session=1 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=1
+qml: FM_REDUCE_MOTION=true
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=true session=2
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=2
+qml: FM_NAME_FOCUS=true serial=2 existing=true
+qml: FM_MOTION_SAMPLES mode=reduce count=87 min=1.0000 max=1.0000 last=1.0000 first=1,1,1,1,1,1,1,1
+qml: CAPTURE_SAVED edge-dialog-glass.png
+qml: FM_DIALOG_HIDING session=2 close=2
+qml: FM_DIALOG_CLOSED session=2 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=2
+qml: FM_REDUCE_MOTION=false

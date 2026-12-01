@@ -1,0 +1,4 @@
+﻿refresh-before.png vs refresh-after-theme.png changedPixels=70000 total=70000
+refresh-after-theme.png vs refresh-after-height.png changedPixels=52572 total=70000
+refresh-after-height.png vs refresh-after-width.png sizeChanged=1000x70 -> 1125x70
+refresh-dialog.png vs refresh-dialog-reopen.png changedPixels=53940 total=53940

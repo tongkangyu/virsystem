@@ -1,0 +1,37 @@
+﻿[11:23:25.327] QML=C:\Users\19370\Desktop\cache\virsystem\Docs\ui-phase0\fluent\FluentProbe.qml
+[11:23:25.343] QtBin=C:\Qt\6.9.3\msvc2022_64\bin
+[11:23:25.428] started cmd pid=8376
+[11:23:26.561] main hwnd=8785608 pid=31972 rect=1068x847 @ 426,72
+[11:23:26.789] marker seen: PROBE_READY
+[11:23:28.450] CAPTURE 01-main.png rect=1068x847 @ 426,72 bytes=49729
+[11:23:30.620] marker seen: DIALOG_OPEN_ACCEPT
+[11:23:31.124] CAPTURE 02-dialog-accept.png rect=1068x847 @ 426,72 bytes=71867
+[11:23:33.457] marker seen: DIALOG_ACCEPTED
+[11:23:33.460] DIALOG_ACCEPTED observed in run.log
+[11:23:34.963] marker seen: DIALOG_OPEN_REJECT
+[11:23:35.465] CAPTURE 03-dialog-reject.png rect=1068x847 @ 426,72 bytes=71990
+[11:23:38.013] marker seen: DIALOG_REJECTED
+[11:23:38.016] DIALOG_REJECTED observed in run.log
+[11:23:39.495] marker seen: CHILD_WINDOW_OPENED
+[11:23:39.500] CHILD_INFO hwnd=4852772 pid=31972 title=Fluent Probe Child (Frameless) rect=675x400 @ 623,310
+[11:23:39.504] SCREEN_METRICS vx=0 vy=0 vw=3840 vh=1080
+[11:23:40.150] CAPTURE 04-child-window.png rect=675x400 @ 623,310 bytes=27124
+[11:23:40.154] CHILD_RECT_BEFORE=623,310,1298,710
+[11:23:40.569] CHILD_ACTIVATE ok=False foreground=hwnd=67852 pid=24664 title=操作系统实验 · OpenCode rect=1938x1038 @ -9,-9 cursor=1446,459
+[11:23:42.032] AFTER_ACTIVATE_CLICK foreground=hwnd=4852772 pid=31972 title=Fluent Probe Child (Frameless) rect=675x400 @ 623,310 cursor=960,334
+[11:23:42.041] DRAG_ATTEMPT n=0 method=SetCursor from=1062,335 to=1250,460 scale=1.25 hit=at=1062,335 hit=hwnd=4852772 pid=31972 title=Fluent Probe Child (Frameless) rect=675x400 @ 623,310
+[11:23:44.146] DRAG_ATTEMPT_RESULT n=0 method=SetCursor rect=623,310,1298,710 delta=0,0
+[11:23:44.153] DRAG_ATTEMPT n=1 method=SendInput from=1062,335 to=1250,460 scale=1.25 hit=at=1062,335 hit=hwnd=4852772 pid=31972 title=Fluent Probe Child (Frameless) rect=675x400 @ 623,310
+[11:23:46.244] DRAG_ATTEMPT_RESULT n=1 method=SendInput rect=810,435,1485,835 delta=187,125
+[11:23:46.247] DRAG_RESULT PASS method=SendInput delta=187,125
+[11:23:46.267] CAPTURE 05-child-after-drag.png rect=675x400 @ 810,435 bytes=27203
+[11:23:46.790] CHILD_CLOSE_HIT at=1447,460 hit=hwnd=4852772 pid=31972 title=Fluent Probe Child (Frameless) rect=675x400 @ 810,435
+[11:23:46.794] CHILD_CLOSE_CLICK at=1447,460 logicalOffset=30x20 scale=1.25 foreground=hwnd=4852772 pid=31972 title=Fluent Probe Child (Frameless) rect=675x400 @ 810,435
+[11:23:48.253] CHILD_CLOSE_CLICK_RESULT PASS window no longer visible
+[11:23:48.259] marker seen: CHILD_WINDOW_CLOSED
+[11:23:51.836] marker seen: PROBE_DONE
+[11:23:51.838] PROBE_DONE observed in run.log
+[11:23:51.960] QML_EXIT_CODE=0
+[11:23:52.126] screenshots=7 files=01-main.png,02-dialog-accept.png,03-dialog-reject.png,04-child-window.png,05-child-after-drag.png,grab-01-main.png,grab-04-child.png
+[11:23:52.133] PROBE_CHECK_SUMMARY pass=19 fail=0
+[11:23:52.136] DRIVER_DONE

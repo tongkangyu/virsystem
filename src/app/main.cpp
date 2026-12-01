@@ -3,9 +3,9 @@
 #include <QQmlApplicationEngine>
 #include <QTextStream>
 
-#include "src/core/apps/CalculatorEngine.h"
-#include "src/core/disk/DiskScheduler.h"
-#include "src/qt/KernelBridge.h"
+#include "core/apps/CalculatorEngine.h"
+#include "core/disk/DiskScheduler.h"
+#include "qt/KernelBridge.h"
 
 // --smoke-test 在无人工界面的情况下验证关键教学场景和边界条件。
 

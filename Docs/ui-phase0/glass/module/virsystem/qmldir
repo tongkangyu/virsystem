@@ -1,0 +1,4 @@
+module virsystem
+singleton Theme 1.0 Theme.qml
+Phase0Backdrop 1.0 Phase0Backdrop.qml
+Phase0GlassSurface 1.0 Phase0GlassSurface.qml

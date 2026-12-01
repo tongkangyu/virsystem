@@ -1,0 +1,44 @@
+﻿windows-at-1.2s=2
+win 57411702 title='Phase0 Child' rect=575x325@673,348
+win 6491834 title='Phase0 Glass Probe' rect=1218x822@351,85
+drag-before=575x325@673,348
+drag-after=575x325@743,388
+close-button=closed-window
+windows-at-2.4s=1
+win2 6491834 title='Phase0 Glass Probe' rect=1218x822@351,85
+dialog-not-found; captured main overlay at 1218x822@351,85
+exit=0
+--- qml stderr ---
+qml: GLASS_PROBE_LOADED
+qml: HEADER_RECT=QRectF(0, 0, 960, 88)
+qml: HEADER_TARGET=QRectF(0, 0, 960, 56)
+qml: HEADER_OFFSET=0,0
+qml: HEADER_VALID=true
+qml: CHILD_RECT=QRectF(0, 0, 0, 0)
+qml: HEADER_REFRESH_COUNT=9
+qml: CHILD_OPENED
+qml: CHILD_ACTIVE=true
+qml: CHILD_RECT_AFTER_SHOW=QRectF(0, 0, 460, 80)
+qml: CHILD_TARGET=QRectF(0, 0, 460, 48)
+qml: CHILD_OFFSET=0,0
+qml: CHILD_VALID=true
+qml: CHILD_REFRESH_COUNT=7
+qml: GRAB C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/glass/child-glass.png ok=true
+qml: GRAB C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/glass/header-glass.png ok=true
+qml: CHILD_TITLE_HOVER
+qml: CHILD_DRAG_PRESSED x=372 y=24
+qml: CHILD_REACTIVATE
+qml: CHILD_CLOSED
+qml: GRAB C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/glass/dialog-glass.png ok=true
+qml: DIALOG_ACCEPT_PATH
+qml: DIALOG_ACCEPTED
+qml: DIALOG_REJECT_PATH
+qml: DIALOG_REJECTED
+qml: GLASS_DISABLED
+qml: GLASS_OFF_EFFECT_ACTIVE=false
+qml: GRAB C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/glass/header-fallback.png ok=true
+qml: GLASS_ENABLED
+qml: GLASS_ON_EFFECT_ACTIVE=true
+qml: GRAB C:/Users/19370/Desktop/cache/virsystem/Docs/ui-phase0/glass/header-glass-2.png ok=true
+qml: CHILD_CLOSED
+

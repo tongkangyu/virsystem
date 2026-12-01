@@ -406,13 +406,12 @@ CPU 利用率显示为最近 24 个系统 tick 内，CPU 实际执行指令的 t
 
 ```text
 .
-├─ Main.qml                    # 主监控界面
-├─ FileManagerWindow.qml       # 文件管理器
-├─ CalculatorWindow.qml        # 计算器
-├─ CpuControlWindow.qml        # CPU 控制台
-├─ DiskSchedulerWindow.qml     # 磁盘调度实验
-├─ main.cpp                    # 程序入口和 --smoke-test
+├─ qml/virsystem/
+│  ├─ pages/                   # 主界面与四个独立应用窗口
+│  ├─ components/              # Theme 和共享 UI 组件
+│  └─ legacy/                  # 阶段 0 QML 原型组件
 ├─ src/
+│  ├─ app/                     # 程序入口和 --smoke-test
 │  ├─ core/
 │  │  ├─ apps/                 # 应用管理和计算器解析器
 │  │  ├─ cpu/                  # 指令解释器
@@ -426,6 +425,7 @@ CPU 利用率显示为最近 24 个系统 tick 内，CPU 实际执行指令的 t
 └─ Docs/
    ├─ ARCHITECTURE.md          # 模块边界和 Tick 时序
    ├─ HANDOFF.md               # 项目交接记录
+   ├─ UI_REDESIGN_BACKLOG.md   # UI 改造计划与验收状态
    └─ TEST_OPERATIONS.md       # 手动测试操作集
 ```
 
@@ -444,6 +444,15 @@ QML 静态检查可通过 CMake 目标运行：
 ```powershell
 cmake --build build\debug --target all_qmllint
 ```
+
+要连接 Qt QML Profiler，可使用独立构建目录并显式启用调试服务；默认构建不启用：
+
+```powershell
+cmake -S . -B build\profile -DVIRSYSTEM_ENABLE_QML_DEBUG=ON
+cmake --build build\profile --config Debug
+```
+
+在隔离运行目录启动应用并传入 `-qmljsdebugger=port:3768`，再用 Qt 的 `qmlprofiler` 连接该端口。
 
 更完整的人工演示步骤见 [Docs/TEST_OPERATIONS.md](Docs/TEST_OPERATIONS.md)，模块边界与时钟顺序见 [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md)。
 

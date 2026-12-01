@@ -1,0 +1,245 @@
+﻿workDirParent=C:\Users\19370\AppData\Local\Temp
+ownedRunRoot=C:\Users\19370\AppData\Local\Temp\virsystem-phase1-0cbe5a822fb84648957bb7e4f32d8e65
+dpi=120 scale=1.25
+capture=01-main-light.png size=1493x897
+capture=02-file-manager-light.png size=1300x875
+capture=03-calculator-light.png size=575x488
+capture=04-cpu-light.png size=900x775
+capture=05-disk-light.png size=1025x850
+capture=06-main-dark.png size=1493x897
+capture=07-file-manager-dark.png size=1300x875
+capture=08-calculator-dark.png size=575x488
+capture=09-cpu-dark.png size=900x775
+capture=10-disk-dark.png size=1025x850
+capture=sample-file-manager-glass.png size=1300x875
+capture=sample-dialog-glass.png size=1300x875
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboard.normal.type=n1.t
+keyboard.normal.enterCreated=true
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboard.normal.escapeClosed=true
+keyboard.normal.escapeNoCreate=true
+capture=sample-file-manager-solid.png size=1300x875
+capture=11-main-glass-off.png size=1493x897
+capture=sample-dialog-solid.png size=1300x875
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+capture=12-appearance-menu.png size=1300x875
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboard.reduceMotion.type=r1.t
+keyboard.reduceMotion.enterCreated=true
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboard.reduceMotion.escapeClosed=true
+keyboard.reduceMotion.escapeNoCreate=true
+capture=13-create-dialog-reduce-motion.png size=1300x875
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+keyboard.directory.type=d1
+keyboard.directory.enterCreated=true
+regression.calculatorResult=4
+regression.cpuClock=18->25
+regression.diskStatus=已完成：同一批 400 请求，当前展示 FCFS 轨迹
+capture=14-create-dialog-dark.png size=1300x875
+keyboardTarget=8916668 foreground=8916668 root=8916668 fgPid=38876
+clickClose=8916668
+capture=15-window-reopened.png size=1300x875
+drag=8916668 from=2230,73 to=2262,97
+clickClose=8916668
+dragCloseReopen=file-manager
+drag=13963100 from=2593,266 to=2625,290
+clickClose=13963100
+dragCloseReopen=calculator
+drag=8720350 from=2430,123 to=2462,147
+clickClose=8720350
+dragCloseReopen=cpu-control
+drag=6688376 from=2368,85 to=2400,109
+clickClose=6688376
+dragCloseReopen=disk-scheduler
+projectDiskBefore=431BDD583453F993004E1F3A4BC1762B691E2F66E1F94F57D6562038DCAA3DDA
+projectDiskAfterNormal=431BDD583453F993004E1F3A4BC1762B691E2F66E1F94F57D6562038DCAA3DDA
+normalProcessCleaned=True
+normalDirRemoved=True
+probeImage=edge-main-header.png size=1475x73
+probeImage=edge-file-manager-titlebar.png size=1300x58
+probeImage=edge-file-surface.png size=1020x685
+probeImage=edge-dialog-glass.png size=570x548
+probeImage=edge-calculator.png size=575x488
+probeImage=edge-cpu.png size=900x775
+probeImage=edge-disk.png size=1025x850
+probe.assertions=true
+motion.normal min=0.9619 max=1.0012 last=1.0000
+motion.reduce min=1.0000 max=1.0000 last=1.0000
+alpha.edges=true
+alpha.corners=true
+projectDiskAfterProbe=431BDD583453F993004E1F3A4BC1762B691E2F66E1F94F57D6562038DCAA3DDA
+probeProcessCleaned=True
+probeDirRemoved=True
+runRootRemoved=True
+projectDiskUnchanged=True
+normalLogBytes=6862
+probeLogBytes=2180
+processCleaned=True
+probeProcessCleaned=True
+qml: APP_THEME_DARK=false colorScheme=1
+qml: FM_VISIBLE=true titleGlass=false loaded=false
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=16 source=QRectF(0, 0, 1104, 110)
+qml: WINDOW_GLASS calculator active=true loaded=true reason= refresh=17
+qml: WINDOW_GLASS cpu active=true loaded=true reason= refresh=16
+qml: WINDOW_GLASS disk active=true loaded=true reason= refresh=16
+qml: FM_THEME_DARK=true
+qml: APP_THEME_DARK=true colorScheme=2
+qml: FM_THEME_DARK=false
+qml: APP_THEME_DARK=false colorScheme=1
+qml: FM_DIALOG_OPENED directory=false focus=false reduceMotion=false session=1
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=1
+qml: FM_NAME_FOCUS=true
+qml: FM_NAME_FOCUS=true serial=1
+qml: FM_DIALOG_HIDING session=1 close=1
+qml: FM_DIALOG_CLOSED session=1 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=1
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=false session=2
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=2
+qml: FM_NAME_FOCUS=true serial=2 existing=true
+qml: FM_CREATE directory=false path=\usr\n1.t
+qml: FM_DIALOG_HIDING session=2 close=2
+qml: FM_DIALOG_CLOSED session=2 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=2
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=false session=3
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=3
+qml: FM_NAME_FOCUS=true serial=3 existing=true
+qml: FM_DIALOG_HIDING session=3 close=3
+qml: FM_DIALOG_CLOSED session=3 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=3
+qml: APP_HEADER_GLASS active=true loaded=true reason=
+qml: FM_GLASS=false
+qml: WINDOW_GLASS disk active=false loaded=false reason=disabled refresh=18
+qml: WINDOW_GLASS cpu active=false loaded=false reason=disabled refresh=18
+qml: WINDOW_GLASS calculator active=false loaded=false reason=disabled refresh=19
+qml: FM_TITLE_GLASS active=false loaded=false reason=disabled refresh=20 source=QRectF(0, 0, 1104, 110)
+qml: APP_HEADER_GLASS active=false loaded=false reason=disabled
+qml: FM_GLASS=true
+qml: WINDOW_GLASS disk active=true loaded=true reason= refresh=18
+qml: WINDOW_GLASS cpu active=true loaded=true reason= refresh=18
+qml: WINDOW_GLASS calculator active=true loaded=true reason= refresh=19
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=20 source=QRectF(0, 0, 1104, 110)
+qml: APP_HEADER_GLASS active=true loaded=true reason=
+qml: FM_GLASS=false
+qml: WINDOW_GLASS disk active=false loaded=false reason=disabled refresh=18
+qml: WINDOW_GLASS cpu active=false loaded=false reason=disabled refresh=18
+qml: WINDOW_GLASS calculator active=false loaded=false reason=disabled refresh=19
+qml: FM_TITLE_GLASS active=false loaded=false reason=disabled refresh=20 source=QRectF(0, 0, 1104, 110)
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=false session=4
+qml: FM_NAME_FOCUS=true serial=4 existing=true
+qml: FM_DIALOG_HIDING session=4 close=4
+qml: FM_DIALOG_CLOSED session=4 active=false loaded=false
+qml: APP_HEADER_GLASS active=false loaded=false reason=disabled
+qml: FM_GLASS=true
+qml: WINDOW_GLASS disk active=true loaded=true reason= refresh=18
+qml: WINDOW_GLASS cpu active=true loaded=true reason= refresh=18
+qml: WINDOW_GLASS calculator active=true loaded=true reason= refresh=19
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=20 source=QRectF(0, 0, 1104, 110)
+qml: FM_REDUCE_MOTION=true
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=true session=5
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=5
+qml: FM_NAME_FOCUS=true serial=5 existing=true
+qml: FM_CREATE directory=false path=\usr\r1.t
+qml: FM_DIALOG_HIDING session=5 close=5
+qml: FM_DIALOG_CLOSED session=5 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=5
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=true session=6
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=6
+qml: FM_NAME_FOCUS=true serial=6 existing=true
+qml: FM_DIALOG_HIDING session=6 close=6
+qml: FM_DIALOG_CLOSED session=6 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=6
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=true session=7
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=7
+qml: FM_NAME_FOCUS=true serial=7 existing=true
+qml: FM_DIALOG_HIDING session=7 close=7
+qml: FM_DIALOG_CLOSED session=7 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=7
+qml: FM_REDUCE_MOTION=false
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=true focus=true reduceMotion=false session=8
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=8
+qml: FM_NAME_FOCUS=true serial=8 existing=true
+qml: FM_CREATE directory=true path=\usr\d1
+qml: FM_DIALOG_HIDING session=8 close=8
+qml: FM_DIALOG_CLOSED session=8 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=8
+qml: FM_THEME_DARK=true
+qml: APP_THEME_DARK=true colorScheme=2
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=false session=9
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=9
+qml: FM_NAME_FOCUS=true serial=9 existing=true
+qml: FM_DIALOG_HIDING session=9 close=9
+qml: FM_DIALOG_CLOSED session=9 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=9
+qml: FM_THEME_DARK=false
+qml: APP_THEME_DARK=false colorScheme=1
+qml: FM_VISIBLE=false titleGlass=true loaded=true
+qml: FM_TITLE_GLASS active=false loaded=false reason=disabled refresh=24 source=QRectF(0, 0, 1104, 110)
+qml: FM_VISIBLE=true titleGlass=false loaded=false
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=26 source=QRectF(0, 0, 1104, 110)
+qml: FM_VISIBLE=false titleGlass=true loaded=true
+qml: FM_TITLE_GLASS active=false loaded=false reason=disabled refresh=26 source=QRectF(0, 0, 1104, 110)
+qml: FM_VISIBLE=true titleGlass=false loaded=false
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=28 source=QRectF(0, 0, 1104, 110)
+qml: WINDOW_GLASS calculator active=false loaded=false reason=disabled refresh=23
+qml: WINDOW_GLASS calculator active=true loaded=true reason= refresh=25
+qml: WINDOW_GLASS cpu active=false loaded=false reason=disabled refresh=20
+qml: WINDOW_GLASS cpu active=true loaded=true reason= refresh=22
+qml: WINDOW_GLASS disk active=false loaded=false reason=disabled refresh=20
+qml: WINDOW_GLASS disk active=true loaded=true reason= refresh=22
+qml: APP_THEME_DARK=false colorScheme=1
+qml: GLASS_PROBE_READY
+qml: CAPTURE_SAVED edge-main-header.png
+qml: FM_VISIBLE=true titleGlass=false loaded=false
+qml: FM_TITLE_GLASS active=true loaded=true reason= refresh=16 source=QRectF(0, 0, 1104, 110)
+qml: GLASS_PROBE_NONE active=false sourceW=0 targetW=100
+qml: GLASS_PROBE_EDGE active=false sourceW=0 targetW=100
+qml: GLASS_PROBE_PARTIAL active=true targetX=250 targetW=100 sourceX=238 sourceW=62 sourceOffsetX=12 drawX=-12
+qml: CAPTURE_SAVED edge-file-surface.png
+qml: CAPTURE_SAVED edge-file-manager-titlebar.png
+qml: GLASS_PROBE_SAVED glass-probe-blur-on.png
+qml: GLASS_PROBE_SAVED glass-probe-blur-off.png
+qml: GLASS_PROBE_SAVED glass-probe-refresh-after.png
+qml: WINDOW_GLASS calculator active=true loaded=true reason= refresh=17
+qml: CAPTURE_SAVED edge-calculator.png
+qml: WINDOW_GLASS cpu active=true loaded=true reason= refresh=16
+qml: CAPTURE_SAVED edge-cpu.png
+qml: WINDOW_GLASS disk active=true loaded=true reason= refresh=16
+qml: CAPTURE_SAVED edge-disk.png
+qml: FM_DIALOG_OPENED directory=false focus=false reduceMotion=false session=1
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=1
+qml: FM_NAME_FOCUS=true
+qml: FM_NAME_FOCUS=true serial=1
+qml: FM_MOTION_SAMPLES mode=normal count=83 min=0.9619 max=1.0012 last=1.0000 first=1,0.9619,0.9619,0.9651,0.9651,0.969,0.969,0.9732
+qml: CAPTURE_SAVED edge-dialog-glass.png
+qml: FM_DIALOG_HIDING session=1 close=1
+qml: FM_DIALOG_CLOSED session=1 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=1
+qml: FM_REDUCE_MOTION=true
+qml: FM_NAME_FOCUS=true
+qml: FM_DIALOG_OPENED directory=false focus=true reduceMotion=true session=2
+qml: FM_DIALOG_GLASS active=true loaded=true reason= session=2
+qml: FM_NAME_FOCUS=true serial=2 existing=true
+qml: FM_MOTION_SAMPLES mode=reduce count=87 min=1.0000 max=1.0000 last=1.0000 first=1,1,1,1,1,1,1,1
+qml: CAPTURE_SAVED edge-dialog-glass.png
+qml: FM_DIALOG_HIDING session=2 close=2
+qml: FM_DIALOG_CLOSED session=2 active=false loaded=false
+qml: FM_DIALOG_GLASS active=false loaded=false reason=disabled session=2
+qml: FM_REDUCE_MOTION=false
+exitCode=0

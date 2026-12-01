@@ -3,6 +3,8 @@ cmake_minimum_required(VERSION 3.16)
 
 project(virsystem VERSION 0.1 LANGUAGES CXX)
 
+option(VIRSYSTEM_ENABLE_QML_DEBUG "Enable Qt QML debugging and profiling support" OFF)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(QT_QML_GENERATE_QMLLS_INI ON)
@@ -17,7 +19,7 @@ if (EXISTS "${CMAKE_CURRENT_LIST_DIR}/importedcontent/CMakeLists.txt")
 endif()
 
 qt_add_executable(appvirsystem
-    main.cpp
+    src/app/main.cpp
     src/core/KernelSimulator.cpp
     src/core/KernelSimulator.h
     src/core/SystemTypes.h
@@ -49,14 +51,49 @@ qt_add_executable(appvirsystem
     src/qt/KernelBridge.h
 )
 
+set_source_files_properties(qml/virsystem/components/Theme.qml PROPERTIES
+    QT_QML_SINGLETON_TYPE TRUE
+    QT_RESOURCE_ALIAS Theme.qml
+)
+set_source_files_properties(qml/virsystem/pages/Main.qml PROPERTIES QT_RESOURCE_ALIAS Main.qml)
+set_source_files_properties(qml/virsystem/pages/FileManagerWindow.qml PROPERTIES QT_RESOURCE_ALIAS FileManagerWindow.qml)
+set_source_files_properties(qml/virsystem/pages/CalculatorWindow.qml PROPERTIES QT_RESOURCE_ALIAS CalculatorWindow.qml)
+set_source_files_properties(qml/virsystem/pages/CpuControlWindow.qml PROPERTIES QT_RESOURCE_ALIAS CpuControlWindow.qml)
+set_source_files_properties(qml/virsystem/pages/DiskSchedulerWindow.qml PROPERTIES QT_RESOURCE_ALIAS DiskSchedulerWindow.qml)
+set_source_files_properties(qml/virsystem/components/AppCard.qml PROPERTIES QT_RESOURCE_ALIAS AppCard.qml)
+set_source_files_properties(qml/virsystem/components/SectionHeader.qml PROPERTIES QT_RESOURCE_ALIAS SectionHeader.qml)
+set_source_files_properties(qml/virsystem/components/StatTile.qml PROPERTIES QT_RESOURCE_ALIAS StatTile.qml)
+set_source_files_properties(qml/virsystem/components/StatusBadge.qml PROPERTIES QT_RESOURCE_ALIAS StatusBadge.qml)
+set_source_files_properties(qml/virsystem/components/ToolbarButton.qml PROPERTIES QT_RESOURCE_ALIAS ToolbarButton.qml)
+set_source_files_properties(qml/virsystem/components/WindowFrame.qml PROPERTIES QT_RESOURCE_ALIAS WindowFrame.qml)
+set_source_files_properties(qml/virsystem/components/AppTitleBar.qml PROPERTIES QT_RESOURCE_ALIAS AppTitleBar.qml)
+set_source_files_properties(qml/virsystem/components/CaptureProbe.qml PROPERTIES QT_RESOURCE_ALIAS CaptureProbe.qml)
+set_source_files_properties(qml/virsystem/legacy/Phase0Backdrop.qml PROPERTIES QT_RESOURCE_ALIAS Phase0Backdrop.qml)
+set_source_files_properties(qml/virsystem/legacy/Phase0GlassSurface.qml PROPERTIES QT_RESOURCE_ALIAS Phase0GlassSurface.qml)
+set_source_files_properties(qml/virsystem/components/WindowBackdrop.qml PROPERTIES QT_RESOURCE_ALIAS WindowBackdrop.qml)
+set_source_files_properties(qml/virsystem/components/GlassSurface.qml PROPERTIES QT_RESOURCE_ALIAS GlassSurface.qml)
+
 qt_add_qml_module(appvirsystem
     URI virsystem
     QML_FILES
-        Main.qml
-        FileManagerWindow.qml
-        CalculatorWindow.qml
-        CpuControlWindow.qml
-        DiskSchedulerWindow.qml
+        qml/virsystem/pages/Main.qml
+        qml/virsystem/pages/FileManagerWindow.qml
+        qml/virsystem/pages/CalculatorWindow.qml
+        qml/virsystem/pages/CpuControlWindow.qml
+        qml/virsystem/pages/DiskSchedulerWindow.qml
+        qml/virsystem/components/Theme.qml
+        qml/virsystem/components/AppCard.qml
+        qml/virsystem/components/SectionHeader.qml
+        qml/virsystem/components/StatTile.qml
+        qml/virsystem/components/StatusBadge.qml
+        qml/virsystem/components/ToolbarButton.qml
+        qml/virsystem/components/WindowFrame.qml
+        qml/virsystem/components/AppTitleBar.qml
+        qml/virsystem/components/CaptureProbe.qml
+        qml/virsystem/legacy/Phase0Backdrop.qml
+        qml/virsystem/legacy/Phase0GlassSurface.qml
+        qml/virsystem/components/WindowBackdrop.qml
+        qml/virsystem/components/GlassSurface.qml
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -77,6 +114,10 @@ target_link_libraries(appvirsystem
 target_include_directories(appvirsystem PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/src
 )
+
+if (VIRSYSTEM_ENABLE_QML_DEBUG)
+    target_compile_definitions(appvirsystem PRIVATE QT_QML_DEBUG)
+endif()
 
 install(TARGETS appvirsystem
     BUNDLE DESTINATION .
