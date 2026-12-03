@@ -123,10 +123,11 @@ ApplicationWindow {
                             Label { text: qsTr("时间片"); color: cpuWindow.muted; Layout.preferredWidth: 70 }
                             SpinBox {
                                 objectName: "quantumSpin"
+                                Accessible.name: qsTr("RR 时间片")
                                 from: 1
                                 to: 32
-                                value: bridge ? bridge.quantum : 6
-                                onValueModified: if (bridge) bridge.quantum = value
+                                value: cpuWindow.bridge ? cpuWindow.bridge.quantum : 6
+                                onValueModified: if (cpuWindow.bridge) cpuWindow.bridge.quantum = value
                             }
                             Label { text: qsTr("模拟时钟间隔"); color: cpuWindow.muted; Layout.preferredWidth: 105 }
                             SpinBox {
@@ -164,7 +165,7 @@ ApplicationWindow {
                     StatusBadge {
                         objectName: "cpuCurrent"
                         text: bridge ? qsTr("当前 P%1 / %2").arg(bridge.currentProcessId).arg(bridge.currentProcessState) : qsTr("未连接")
-                        tone: bridge && bridge.currentProcessId >= 0 ? "info" : "neutral"
+                        tone: bridge && bridge.currentProcessId > 0 ? "info" : "neutral"
                     }
                 }
                 Label { text: cpuWindow.stressStatus; color: cpuWindow.muted; elide: Text.ElideRight; Layout.fillWidth: true }

@@ -28,6 +28,41 @@ int KernelBridge::currentX() const
     return simulator.currentX();
 }
 
+int KernelBridge::currentPc() const
+{
+    return simulator.currentPc();
+}
+
+int KernelBridge::lastInterrupts() const
+{
+    return simulator.lastInterrupts();
+}
+
+QVariantMap KernelBridge::lastExecution() const
+{
+    return simulator.lastExecution();
+}
+
+int KernelBridge::activeProcessCount() const
+{
+    return simulator.activeProcessCount();
+}
+
+QStringList KernelBridge::readyPids() const
+{
+    return simulator.readyPids();
+}
+
+QStringList KernelBridge::blockedPids() const
+{
+    return simulator.blockedPids();
+}
+
+QStringList KernelBridge::memoryWaiters() const
+{
+    return simulator.memoryWaiters();
+}
+
 double KernelBridge::cpuUtilization() const
 {
     return simulator.cpuUtilization();
@@ -83,16 +118,6 @@ QVariantMap KernelBridge::memoryStats() const
     return simulator.memoryStats();
 }
 
-int KernelBridge::swapUsed() const
-{
-    return simulator.swapUsed();
-}
-
-int KernelBridge::swapFree() const
-{
-    return simulator.swapFree();
-}
-
 bool KernelBridge::running() const
 {
     return timer.isActive();
@@ -142,11 +167,6 @@ QVariantList KernelBridge::directoryRows() const
 QVariantList KernelBridge::diskRows() const
 {
     return simulator.diskRows();
-}
-
-QVariantList KernelBridge::swapRows() const
-{
-    return simulator.swapRows();
 }
 
 QVariantList KernelBridge::applicationRows() const

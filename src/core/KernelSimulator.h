@@ -19,6 +19,13 @@ public:
     int systemTime() const;
     int currentProcessId() const;
     int currentX() const;
+    int currentPc() const;
+    int lastInterrupts() const;
+    QVariantMap lastExecution() const;
+    int activeProcessCount() const;
+    QStringList readyPids() const;
+    QStringList blockedPids() const;
+    QStringList memoryWaiters() const;
     double cpuUtilization() const; // 最近 24 个 tick 的单核忙碌比例。
     int cpuBusyTicks() const;
     int quantumRemaining() const;
@@ -30,8 +37,6 @@ public:
     int diskUsed() const;
     int diskFree() const;
     QVariantMap memoryStats() const;
-    int swapUsed() const;
-    int swapFree() const;
     bool autoArrival() const;
     void setAutoArrival(bool enabled);
 
@@ -41,7 +46,6 @@ public:
     QVariantList directoryRows() const;
     QVariantList diskRows() const;
     QVariantList fatRows() const;
-    QVariantList swapRows() const;
     QVariantList applicationRows() const;
     QVariantList cpuTraceRows() const;
     QVariantList listDirectory(const QString &path) const;
@@ -75,7 +79,7 @@ public:
 
     QString executeCommand(const QString &line); // Shell 命令入口，内核命令与文件命令在此分流。
     void step();
-    void reset();
+    QString reset();
     void clearLogs();
 
 signals:

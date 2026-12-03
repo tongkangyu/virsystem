@@ -88,10 +88,8 @@ ApplicationWindow {
 
     function diskColor(status) {
         if (status === "system") return "#334e68"
-        if (status === "root") return teal
+        if (status === "root" || status === "directory") return teal
         if (status === "used") return amber
-        if (status === "swap-used") return "#c94c4c"
-        if (status === "swap-free") return Theme.darkMode ? "#4b3a43" : "#ead8df"
         if (status === "reserved") return "#9aa5ad"
         return freeSurface
     }
@@ -343,9 +341,9 @@ ApplicationWindow {
 
             Repeater {
                 model: [
-                    { label: qsTr("CPU 进程"), value: kernel.currentProcessId < 0 ? "Idle" : "P" + kernel.currentProcessId },
-                    { label: qsTr("正在执行"), value: kernel.currentInstruction },
-                    { label: qsTr("时间片"), value: kernel.quantumRemaining },
+                    { label: qsTr("当前调度"), value: kernel.currentProcessId === 0 ? qsTr("P0 闲逛") : "P" + kernel.currentProcessId },
+                    { label: qsTr("本步执行"), value: kernel.lastExecution.pid === undefined ? "-" : "P" + kernel.lastExecution.pid + " · " + kernel.lastExecution.instruction },
+                    { label: qsTr("当前时间片"), value: kernel.quantumRemaining },
                     { label: qsTr("内存占用"), value: kernel.memoryUsed + " / 512 B" },
                     { label: qsTr("磁盘空闲"), value: kernel.diskFree + " blocks" }
                 ]
@@ -548,9 +546,9 @@ ApplicationWindow {
                         }
                         Rectangle {
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 112
-                            Layout.minimumHeight: 112
-                            Layout.maximumHeight: 112
+                            Layout.preferredHeight: 146
+                            Layout.minimumHeight: 146
+                            Layout.maximumHeight: 146
                             color: surface
                             border.color: line
                             radius: 4
@@ -559,17 +557,39 @@ ApplicationWindow {
                                 anchors.margins: 10
                                 columns: 2
                                 rowSpacing: 5
-                                Label { text: qsTr("当前进程"); color: muted }
-                                Label { text: kernel.currentProcessId < 0 ? qsTr("闲逛进程") : "P" + kernel.currentProcessId; color: teal; font.bold: true }
-                                Label { text: qsTr("状态"); color: muted }
-                                Label { text: kernel.currentProcessState; color: window.stateColor(kernel.currentProcessState); font.bold: true }
+                                Label { text: qsTr("当前调度进程"); color: muted }
+                                Label { text: kernel.currentProcessId === 0 ? qsTr("P0 闲逛进程") : "P" + kernel.currentProcessId; color: teal; font.bold: true }
+                                Label { text: qsTr("程序计数器 PC"); color: muted }
+                                Label { text: kernel.currentPc; color: ink; font.bold: true }
                                 Label { text: qsTr("寄存器 AX"); color: muted }
                                 Label { text: kernel.currentX; color: ink; font.bold: true }
                                 Label { text: qsTr("指令寄存器 IR"); color: muted }
                                 Label { text: kernel.currentInstruction; color: ink; font.family: "Consolas"; elide: Text.ElideRight; Layout.fillWidth: true }
+                                Label { text: qsTr("本步结果"); color: muted }
+                                Label {
+                                    text: kernel.lastExecution.pid > 0 ? "P" + kernel.lastExecution.pid + " · x=" + kernel.lastExecution.x : "-"
+                                    color: ink
+                                }
+                                Label { text: qsTr("本步 PSW 中断"); color: muted }
+                                Label {
+                                    text: [kernel.lastInterrupts & 1 ? qsTr("结束") : "",
+                                           kernel.lastInterrupts & 2 ? qsTr("时钟") : "",
+                                           kernel.lastInterrupts & 4 ? qsTr("I/O") : ""].filter(Boolean).join(" · ") || "-"
+                                    color: kernel.lastInterrupts ? amber : muted
+                                }
                             }
                         }
-                        Label { text: qsTr("PCB 区域"); color: ink; font.bold: true; Layout.preferredHeight: 22 }
+                        GridLayout {
+                            Layout.fillWidth: true
+                            columns: 2
+                            columnSpacing: 8
+                            rowSpacing: 3
+                            Label { text: qsTr("就绪队列"); color: muted; font.pixelSize: 12 }
+                            Label { Layout.fillWidth: true; color: teal; font.pixelSize: 12; elide: Text.ElideRight; text: kernel.readyPids.length ? kernel.readyPids.join(" · ") : qsTr("空") }
+                            Label { text: qsTr("阻塞队列"); color: muted; font.pixelSize: 12 }
+                            Label { Layout.fillWidth: true; color: amber; font.pixelSize: 12; elide: Text.ElideRight; text: kernel.blockedPids.length ? kernel.blockedPids.join(" · ") : qsTr("空") }
+                        }
+                        Label { text: qsTr("PCB %1 / 10").arg(kernel.activeProcessCount); color: ink; font.bold: true; Layout.preferredHeight: 22 }
                         Rectangle {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
@@ -658,9 +678,8 @@ ApplicationWindow {
                          RowLayout {
                              Layout.fillWidth: true
                              Layout.preferredHeight: 24
-                             Label { text: qsTr("固定交换槽"); color: muted; font.pixelSize: 11; Layout.preferredWidth: 72 }
-                              ProgressBar { from: 0; to: 8; value: kernel.swapUsed; Layout.fillWidth: true }
-                              Label { text: qsTr("%1 / 8").arg(kernel.swapUsed); color: kernel.swapUsed > 0 ? amber : muted; font.pixelSize: 11; Layout.preferredWidth: 48; horizontalAlignment: Text.AlignRight }
+                             Label { text: qsTr("待装入"); color: muted; font.pixelSize: 11; Layout.preferredWidth: 54 }
+                             Label { Layout.fillWidth: true; color: kernel.memoryWaiters.length ? amber : muted; font.pixelSize: 11; elide: Text.ElideRight; text: kernel.memoryWaiters.length ? kernel.memoryWaiters.join(" · ") : qsTr("空") }
                          }
                          ListView {
                             Layout.fillWidth: true
@@ -772,7 +791,7 @@ ApplicationWindow {
                                         height: width
                                         radius: 2
                                         color: window.diskColor(diskCell.modelData.status)
-                                        border.color: diskCell.modelData.status === "free" || diskCell.modelData.status === "swap-free" ? line : panel
+                                        border.color: diskCell.modelData.status === "free" ? line : panel
                                         ToolTip.visible: tileMouse.containsMouse
                                         ToolTip.text: qsTr("块 %1: %2 %3").arg(diskCell.modelData.block).arg(diskCell.modelData.status).arg(diskCell.modelData.owner)
                                         MouseArea { id: tileMouse; anchors.fill: parent; hoverEnabled: true }
@@ -787,7 +806,6 @@ ApplicationWindow {
                             Label { text: qsTr("系统"); color: "#334e68"; font.pixelSize: 10 }
                             Label { text: qsTr("目录"); color: teal; font.pixelSize: 10 }
                             Label { text: qsTr("文件"); color: amber; font.pixelSize: 10 }
-                            Label { text: qsTr("交换"); color: red; font.pixelSize: 10 }
                             Label { text: qsTr("空闲"); color: muted; font.pixelSize: 10 }
                         }
                     }

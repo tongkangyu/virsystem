@@ -7,25 +7,32 @@
 #include <QVariantList>
 #include <QtGlobal>
 
+#include <array>
 #include <memory>
 #include <vector>
 
 namespace os {
 
-// 物理磁盘布局：FAT 文件区与 Swap 分区共用 disk.img，但分配边界严格隔离。
+// 指导书要求根目录在块 2；256 字节 FAT 实际需要四块，故在块 3、4 存续表。
 constexpr int BlockCount = 256;
 constexpr int BlockSize = 64;
-constexpr int FatStartBlock = 0;
-constexpr int RootBlock = 4;
+constexpr std::array<int, 4> FatBlocks{0, 1, 3, 4};
+constexpr int RootBlock = 2;
 constexpr int DataStartBlock = 5;
-constexpr int DataEndBlock = 125;
-constexpr int SwapStartBlock = 126;
-constexpr int SwapEndBlock = 253;
-constexpr int ReservedValue = 254;
-constexpr int EndOfChain = 255;
+constexpr int DataEndBlock = BlockCount - 1;
+// 保留标记和链尾标记使用不可分配的块号，254/255 仍可作为正常块号。
+constexpr int ReservedValue = 1;
+constexpr int EndOfChain = 2;
 constexpr int UserMemorySize = 512;
-constexpr int MaxProcesses = 16;
+constexpr int MaxProcesses = 10;
 constexpr int DefaultQuantum = 6;
+
+struct CpuRegisters
+{
+    int pc = 0;
+    int x = 0;
+    QString instruction;
+};
 
 enum class ApplicationKind {
     Generic,
@@ -61,10 +68,8 @@ inline QString processStateName(ProcessState state)
 struct Program
 {
     QString path;
-    QStringList instructions;
+    QByteArray code;
     ApplicationKind application = ApplicationKind::Generic;
-    QString applicationId;
-    QString applicationInput;
     QString applicationOutput;
     int workload = 0;
 };
@@ -78,7 +83,6 @@ struct FileNode
     bool readOnly = false;
     int startBlock = -1;
     int length = 0;
-    QByteArray content;
     FileNode *parent = nullptr;
     std::vector<std::unique_ptr<FileNode>> children;
 };
@@ -91,34 +95,23 @@ struct MemoryPartition
     int pid = -1;
 };
 
-// PCB 保存调度、CPU、I/O 与交换恢复所需的全部进程状态。
+// 系统区 PCB 只保存进程数据与现场，指令字节由用户区内存持有。
 struct ProcessControlBlock
 {
     int pid = -1;
     QString programPath;
-    QStringList instructions;
-    int pc = 0;
-    int x = 0;
+    CpuRegisters registers;
     int quantum = 0;
     ProcessState state = ProcessState::New;
     int memoryStart = -1;
     int memorySize = 0;
-    QString currentInstruction;
+    int programSize = 0;
     QString blockReason;
-    QChar blockedDevice;
-    bool ioActive = false;
-    bool ioWaiting = false;
-    int sleepRemaining = 0;
+    int blockedAt = 0;
     ApplicationKind application = ApplicationKind::Generic;
-    QString applicationId;
-    QString applicationInput;
     QString applicationOutput;
     int workRemaining = 0;
     int workTotal = 0;
-    bool resident = true;
-    int swapSlot = -1;
-    int swapInCount = 0;
-    int swapOutCount = 0;
 };
 
 struct DeviceSlot
@@ -155,9 +148,6 @@ struct CpuInstructionResult
     enum class Kind {
         Executed,
         DeviceRequest,
-        ShellCommand,
-        Yield,
-        Sleep,
         Exited
     };
 
@@ -165,7 +155,6 @@ struct CpuInstructionResult
     QString message;
     QChar device;
     int duration = 0;
-    QString shellCommand;
 };
 
 } // namespace os

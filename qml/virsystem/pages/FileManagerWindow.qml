@@ -16,6 +16,8 @@ ApplicationWindow {
     property var selectedEntry: null
     property string searchText: ""
     property int dialogOpenSerial: 0
+    property string statusMessage: ""
+    property bool statusError: false
     readonly property bool glassProbeMode: Qt.application.arguments.indexOf("--glass-probe") >= 0
     readonly property bool motionProbeMode: Qt.application.arguments.indexOf("--motion-probe") >= 0
     readonly property string captureDir: {
@@ -97,6 +99,15 @@ ApplicationWindow {
         visible = false
     }
 
+    function reportResult(result, succeeded) {
+        var success = result.indexOf("Deleted:") === 0
+            || result.indexOf("Directory removed:") === 0
+            || result.indexOf("Readonly attribute updated:") === 0
+        statusMessage = result
+        statusError = !(succeeded === undefined ? success : succeeded)
+        statusTimer.restart()
+    }
+
     function refresh() {
         rows = bridge ? bridge.listDirectory(currentPath) : []
         if (currentPath === "\\")
@@ -132,9 +143,7 @@ ApplicationWindow {
         } else if (entry.kind === "EXE") {
             bridge.executeCommand("run " + entry.path)
         } else {
-            viewerPath.text = entry.path
-            viewerText.text = bridge.readFile(entry.path)
-            viewer.open()
+            viewer.openFor(entry)
         }
     }
 
@@ -199,6 +208,12 @@ ApplicationWindow {
 
     onClosing: if (bridge) bridge.closeApplication("file-manager")
 
+    Timer {
+        id: statusTimer
+        interval: 6000
+        onTriggered: fileManager.statusMessage = ""
+    }
+
     Connections {
         target: fileManager.bridge
         function onStateChanged() {
@@ -235,6 +250,8 @@ ApplicationWindow {
                 createDialog.opacity = 1
                 operationDialog.scale = 1
                 operationDialog.opacity = 1
+                deleteDialog.scale = 1
+                deleteDialog.opacity = 1
                 viewer.scale = 1
                 viewer.opacity = 1
                 propertyDialog.scale = 1
@@ -529,7 +546,7 @@ ApplicationWindow {
 
                             MouseArea {
                                 anchors.fill: parent
-                                z: 0
+                                z: -1 // 只接空白处右键；行内的右键由 delegate 处理。
                                 acceptedButtons: Qt.RightButton
                                 onClicked: blankMenu.popup()
                             }
@@ -590,24 +607,14 @@ ApplicationWindow {
                                     fileManager.selectedEntry = modelData
                                 }
                                 onDoubleClicked: fileManager.openEntry(modelData)
-                                onPressAndHold: {
-                                    fileManager.selectedPath = modelData.path
-                                    fileManager.selectedEntry = modelData
-                                    entryMenu.target = modelData
-                                    entryMenu.popup()
-                                }
+                                 onPressAndHold: entryMenu.openFor(modelData)
                                 Accessible.name: modelData.name
 
                                 MouseArea {
                                     anchors.fill: parent
                                     z: 2
                                     acceptedButtons: Qt.RightButton
-                                    onClicked: {
-                                        fileManager.selectedPath = fileRow.modelData.path
-                                        fileManager.selectedEntry = fileRow.modelData
-                                        entryMenu.target = fileRow.modelData
-                                        entryMenu.popup()
-                                    }
+                                     onClicked: entryMenu.openFor(fileRow.modelData)
                                 }
                             }
                         }
@@ -626,6 +633,15 @@ ApplicationWindow {
                                 Layout.leftMargin: 18
                             }
                             Item { Layout.fillWidth: true }
+                            Label {
+                                text: fileManager.statusMessage
+                                visible: text.length > 0
+                                color: fileManager.statusError ? Theme.danger : Theme.success
+                                font.pixelSize: 11
+                                elide: Text.ElideMiddle
+                                horizontalAlignment: Text.AlignRight
+                                Layout.maximumWidth: 420
+                            }
                             Label { text: fileManager.searchText.length ? qsTr("已筛选") : ""; color: Theme.secondary; font.pixelSize: 11 }
                         }
                     }
@@ -689,23 +705,89 @@ ApplicationWindow {
     Menu {
         id: entryMenu
         property var target: null
+        readonly property int copyIndex: 4 // 插在分隔线与「移动」之间。
+        property MenuItem copyItem: MenuItem {
+            text: qsTr("复制")
+            onTriggered: operationDialog.openFor("copy", entryMenu.target.path)
+        }
+        function openFor(entry) {
+            fileManager.selectedPath = entry.path
+            fileManager.selectedEntry = entry
+            target = entry
+            // Fluent 的菜单列表会为隐藏项保留一整行。
+            const containsCopy = itemAt(copyIndex) === copyItem
+            if (entry.directory && containsCopy)
+                takeItem(copyIndex)
+            else if (!entry.directory && !containsCopy)
+                insertItem(copyIndex, copyItem)
+            popup()
+        }
         MenuItem { text: qsTr("打开 / 运行"); onTriggered: fileManager.openEntry(entryMenu.target) }
         MenuItem {
             text: qsTr("查看内容")
-            enabled: entryMenu.target && !entryMenu.target.directory
-            onTriggered: {
-                viewerPath.text = entryMenu.target.path
-                viewerText.text = fileManager.bridge.readFile(entryMenu.target.path)
-                viewer.open()
-            }
+            enabled: entryMenu.target !== null
+            onTriggered: viewer.openFor(entryMenu.target)
         }
         MenuItem { text: qsTr("属性"); enabled: entryMenu.target !== null; onTriggered: propertyDialog.openFor(entryMenu.target) }
         MenuSeparator { }
-        MenuItem { text: qsTr("复制"); enabled: entryMenu.target !== null; onTriggered: operationDialog.openFor("copy", entryMenu.target.path) }
         MenuItem { text: qsTr("移动"); enabled: entryMenu.target !== null; onTriggered: operationDialog.openFor("move", entryMenu.target.path) }
-        MenuItem { text: qsTr("删除"); enabled: entryMenu.target !== null; onTriggered: fileManager.bridge.executeCommand("delete " + entryMenu.target.path) }
-        MenuItem { text: qsTr("设为只读"); enabled: entryMenu.target !== null && !entryMenu.target.readOnly; onTriggered: fileManager.bridge.executeCommand("readonly " + entryMenu.target.path + " on") }
-        MenuItem { text: qsTr("取消只读"); enabled: entryMenu.target !== null && entryMenu.target.readOnly; onTriggered: fileManager.bridge.executeCommand("readonly " + entryMenu.target.path + " off") }
+        MenuItem {
+            text: qsTr("删除")
+            enabled: entryMenu.target !== null
+            onTriggered: {
+                deleteDialog.target = entryMenu.target
+                deleteDialog.open()
+            }
+        }
+        MenuItem {
+            text: qsTr("设为只读")
+            enabled: entryMenu.target !== null && !entryMenu.target.readOnly
+            onTriggered: fileManager.reportResult(fileManager.bridge.executeCommand("readonly " + entryMenu.target.path + " on"))
+        }
+        MenuItem {
+            text: qsTr("取消只读")
+            enabled: entryMenu.target !== null && entryMenu.target.readOnly
+            onTriggered: fileManager.reportResult(fileManager.bridge.executeCommand("readonly " + entryMenu.target.path + " off"))
+        }
+    }
+
+    Dialog {
+        id: deleteDialog
+        objectName: "deleteDialog"
+        property var target: null
+        width: 380
+        x: Math.max(12, Math.round((fileManager.width - width) / 2))
+        y: Math.max(64, Math.round((fileManager.height - height) / 2))
+        title: qsTr("删除")
+        modal: true
+        standardButtons: Dialog.Ok | Dialog.Cancel
+        enter: PanelEnter {}
+        exit: PanelExit {}
+        contentItem: ColumnLayout {
+            spacing: 8
+            Label {
+                text: deleteDialog.target ? qsTr("确定删除“%1”吗？").arg(deleteDialog.target.name) : ""
+                color: Theme.ink
+                font.bold: true
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
+            }
+            Label {
+                text: deleteDialog.target && deleteDialog.target.kind === "DIR"
+                      ? qsTr("目录必须为空才能删除。")
+                      : qsTr("删除后无法恢复。")
+                color: Theme.muted
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
+            }
+        }
+        onAccepted: {
+            if (!deleteDialog.target || !fileManager.bridge)
+                return
+            fileManager.reportResult(fileManager.bridge.executeCommand(
+                (deleteDialog.target.kind === "DIR" ? "rmdir " : "delete ")
+                + deleteDialog.target.path))
+        }
     }
 
     Popup {
@@ -885,7 +967,8 @@ ApplicationWindow {
                             id: contentField
                             objectName: "contentInput"
                             color: Theme.ink
-                            placeholderText: qsTr("输入文件内容")
+                            placeholderText: nameField.text.toLowerCase().endsWith(".e")
+                                             ? "x=3; x++; !A2; end" : qsTr("输入文件内容")
                             placeholderTextColor: Theme.muted
                             wrapMode: TextEdit.Wrap
                             verticalAlignment: TextEdit.AlignTop
@@ -1138,27 +1221,78 @@ ApplicationWindow {
         objectName: "operationDialog"
         property string operation: "copy"
         property string sourcePath: ""
-        width: 360
-        height: 170
+        property string errorMessage: ""
+        width: 440
         x: Math.max(12, Math.round((fileManager.width - width) / 2))
         y: Math.max(64, Math.round((fileManager.height - height) / 2))
         function openFor(action, source) {
             operation = action
             sourcePath = source
+            errorMessage = ""
             destinationField.text = fileManager.currentPath
             open()
         }
+        function submit() {
+            const destination = destinationField.text.trim()
+            if (!fileManager.bridge || destination.length === 0)
+                return
+            if (/\s/.test(destination)) {
+                errorMessage = qsTr("目标路径不能包含空格。")
+                return
+            }
+            const result = fileManager.bridge.executeCommand(operation + " " + sourcePath + " " + destination)
+            const successPrefix = operation === "copy" ? "Copied to:" : "Moved to:"
+            if (!result.startsWith(successPrefix)) {
+                errorMessage = result
+                destinationField.forceActiveFocus()
+                return
+            }
+            fileManager.reportResult(result, true)
+            close()
+        }
         title: operation === "copy" ? qsTr("复制到") : qsTr("移动到")
         modal: true
-        standardButtons: Dialog.Ok | Dialog.Cancel
+        focus: true
+        closePolicy: Popup.CloseOnEscape
         enter: PanelEnter {}
         exit: PanelExit {}
-        contentItem: ColumnLayout {
-            Label { text: operationDialog.sourcePath; color: Theme.muted; elide: Text.ElideMiddle; Layout.fillWidth: true }
-            TextField { id: destinationField; Layout.fillWidth: true; placeholderText: qsTr("目标目录或目标路径") }
+        footer: DialogButtonBox {
+            Button {
+                text: qsTr("确定")
+                DialogButtonBox.buttonRole: DialogButtonBox.ActionRole
+                highlighted: true
+                enabled: destinationField.text.trim().length > 0
+                onClicked: operationDialog.submit()
+            }
+            Button {
+                text: qsTr("取消")
+                DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
+            }
         }
-        onAccepted: fileManager.bridge.executeCommand(operation + " " + sourcePath + " " + destinationField.text)
+        contentItem: ColumnLayout {
+            spacing: 8
+            Label { text: operationDialog.sourcePath; color: Theme.muted; wrapMode: Text.Wrap; Layout.fillWidth: true }
+            TextField {
+                id: destinationField
+                objectName: "destinationInput"
+                Layout.fillWidth: true
+                selectByMouse: true
+                placeholderText: qsTr("目标目录或目标路径")
+                Accessible.name: placeholderText
+                onTextEdited: operationDialog.errorMessage = ""
+                onAccepted: operationDialog.submit()
+            }
+            Label {
+                text: operationDialog.errorMessage
+                visible: text.length > 0
+                color: Theme.danger
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
+            }
+        }
         onOpened: {
+            destinationField.forceActiveFocus()
+            destinationField.selectAll()
             console.log("FM_PANEL_OPEN operation reduceMotion=" + Theme.reduceMotion)
             if (fileManager.motionProbeMode)
                 fileManager.startMotionProbe(operationDialog, "operation")
@@ -1170,18 +1304,51 @@ ApplicationWindow {
         id: viewer
         objectName: "viewerDialog"
         property string path: ""
+        property string content: ""
         width: 480
-        height: 330
+        height: 380
         x: Math.max(12, Math.round((fileManager.width - width) / 2))
         y: Math.max(64, Math.round((fileManager.height - height) / 2))
-        title: viewerPath.text
+        function openFor(entry) {
+            if (!entry || !fileManager.bridge)
+                return
+            path = entry.path
+            if (entry.directory) {
+                const children = fileManager.bridge.listDirectory(path)
+                content = children.length ? children.map(function(child) {
+                    return child.name + (child.directory ? "/" : "")
+                }).join("\n") : qsTr("此目录为空。")
+            } else {
+                const text = fileManager.bridge.readFile(path)
+                content = text.length > 0 ? text : qsTr("此文件为空。")
+            }
+            contentScroll.contentItem.contentY = 0
+            open()
+        }
+        title: qsTr("查看内容")
         modal: true
         standardButtons: Dialog.Close
         enter: PanelEnter {}
         exit: PanelExit {}
         contentItem: ColumnLayout {
-            Label { id: viewerPath; text: ""; color: Theme.muted; elide: Text.ElideMiddle; Layout.fillWidth: true }
-            TextArea { id: viewerText; objectName: "viewerText"; readOnly: true; wrapMode: TextArea.Wrap; Layout.fillWidth: true; Layout.fillHeight: true }
+            spacing: 8
+            Label { text: viewer.path; color: Theme.muted; elide: Text.ElideMiddle; Layout.fillWidth: true }
+            ScrollView {
+                id: contentScroll
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                contentWidth: availableWidth
+                ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+                TextArea {
+                    objectName: "viewerText"
+                    text: viewer.content
+                    textFormat: TextEdit.PlainText
+                    readOnly: true
+                    selectByMouse: true
+                    wrapMode: TextEdit.Wrap
+                }
+            }
         }
         onOpened: {
             console.log("FM_PANEL_OPEN viewer reduceMotion=" + Theme.reduceMotion)
@@ -1196,7 +1363,6 @@ ApplicationWindow {
         objectName: "propertyDialog"
         property var entry: null
         width: 380
-        height: 220
         x: Math.max(12, Math.round((fileManager.width - width) / 2))
         y: Math.max(64, Math.round((fileManager.height - height) / 2))
         function openFor(value) {
@@ -1211,9 +1377,20 @@ ApplicationWindow {
         contentItem: ColumnLayout {
             spacing: 7
             Label { text: propertyDialog.entry ? qsTr("名称：%1").arg(propertyDialog.entry.name) : ""; color: Theme.ink; font.bold: true }
-            Label { text: propertyDialog.entry ? qsTr("路径：%1").arg(propertyDialog.entry.path) : ""; color: Theme.muted; elide: Text.ElideMiddle; Layout.fillWidth: true }
+            Label { text: propertyDialog.entry ? qsTr("路径：%1").arg(propertyDialog.entry.path) : ""; color: Theme.muted; wrapMode: Text.Wrap; Layout.fillWidth: true }
             Label { text: propertyDialog.entry ? qsTr("类型：%1").arg(propertyDialog.entry.kind) : ""; color: Theme.muted }
-            Label { text: propertyDialog.entry ? qsTr("大小：%1 B · 数据块：%2 · 起始块：%3").arg(propertyDialog.entry.size).arg(propertyDialog.entry.blocks).arg(propertyDialog.entry.start) : ""; color: Theme.muted; wrapMode: Text.Wrap; Layout.fillWidth: true }
+            Label {
+                text: !propertyDialog.entry ? "" : propertyDialog.entry.directory
+                      ? qsTr("子项：%1 个").arg(propertyDialog.entry.size)
+                      : qsTr("大小：%1 B").arg(propertyDialog.entry.size)
+                color: Theme.muted
+            }
+            Label {
+                text: propertyDialog.entry ? qsTr("数据块：%1 · 起始块：%2").arg(propertyDialog.entry.blocks).arg(propertyDialog.entry.start) : ""
+                color: Theme.muted
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
+            }
             Label { text: propertyDialog.entry ? qsTr("属性：%1").arg(propertyDialog.entry.readOnly ? qsTr("只读") : qsTr("读写")) : ""; color: propertyDialog.entry && propertyDialog.entry.readOnly ? Theme.danger : Theme.success; font.bold: true }
         }
         onOpened: {

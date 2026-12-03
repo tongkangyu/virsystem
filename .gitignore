@@ -84,6 +84,8 @@ disk.img
 /build*/
 /.qtcreator/
 /.vs/
+/.opencode/
+/.vscode/
 /out/
 /dist/
 CMakePresets.json
@@ -91,4 +93,5 @@ CMakeUserPresets.json
 
 # 课程材料和过期本地日志
 /Docs/*.pdf
+/Docs/实验六项目报告.md
 /Docs/error.md
