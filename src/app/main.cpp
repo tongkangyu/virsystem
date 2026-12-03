@@ -154,9 +154,9 @@ int main(int argc, char *argv[])
                 count += row.toMap().value(QStringLiteral("kind")).toString() == kind;
             return count;
         };
-        check(countKind(QStringLiteral("DIR")) == 7 && countKind(QStringLiteral("EXE")) == 13
+        check(countKind(QStringLiteral("DIR")) == 7 && countKind(QStringLiteral("EXE")) == 14
                   && countKind(QStringLiteral("FILE")) == 8,
-              QStringLiteral("six subdirectories and twenty-one seeded files"));
+              QStringLiteral("six subdirectories and twenty-two seeded files"));
         check(lab.readFile(QStringLiteral("\\usr\\lab\\ax.e")) == QStringLiteral("x=3\nx++\nx--\nend")
                   && lab.readFile(QStringLiteral("\\usr\\lab\\io.e")) == QStringLiteral("!A3\nx++\nend")
                   && lab.readFile(QStringLiteral("\\usr\\lab\\rr.e")) == QStringLiteral("x=1\nx++\nx++\nx++\nx++\nx++\nx++\nend")

@@ -773,6 +773,7 @@ bool FileSystem::seed(QString &error)
         {QStringLiteral("/usr/lab/ax.e"), QByteArray("x=3\nx++\nx--\nend")},
         {QStringLiteral("/usr/lab/io.e"), QByteArray("!A3\nx++\nend")},
         {QStringLiteral("/usr/lab/rr.e"), QByteArray("x=1\nx++\nx++\nx++\nx++\nx++\nx++\nend")},
+        {QStringLiteral("/usr/lab/lng.e"), QByteArray("x++\n").repeated(os::UserMemorySize - 1) + "end"},
         {QStringLiteral("/usr/lab/how.t"), QStringLiteral(
             "实验六单步演示\n"
             "每组先点重置，关闭自动到达。命令输在主界面的用户命令接口，"
@@ -791,7 +792,14 @@ bool FileSystem::seed(QString &error)
             "PSW 出现时钟中断，P1 回到就绪队列，当前调度切换为 P2。\n\n"
             "4. 文件只读保护\n"
             "在 tmp 新建临时文件，右键设为只读，再尝试删除。"
-            "看到拒绝提示后，取消只读并再次删除，确认成功。\n").toUtf8()}
+            "看到拒绝提示后，取消只读并再次删除，确认成功。\n\n"
+            "5. 装满内存，再看待装入\n"
+            "run \\usr\\lab\\lng.e\n"
+            "重置后关闭自动到达，保持暂停。把上面的命令执行两次，中间不用单步。"
+            "第一份程序有 512 条指令，每条占 1 B，正好把内存用满。"
+            "第二份没地方放，会出现在「待装入」里。\n"
+            "输入 kill P1，再点一次单步。第一份让出内存，第二份装入，"
+            "「待装入」清空，内存重新显示 512 / 512 B。\n").toUtf8()}
     };
     for (const auto &file : files) {
         if (!createFromSource(file.first, file.second, error))
