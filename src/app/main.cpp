@@ -457,6 +457,23 @@ int main(int argc, char *argv[])
         check(smallSchedule.totalMovement == 20, QStringLiteral("disk movement fixture"));
         check(smallSchedule.averageWait == 15.0, QStringLiteral("disk average wait"));
 
+        const QVector<DiskRequest> scanRequests = {{0, 115}, {1, 120}, {2, 80}};
+        const DiskScheduleResult scanSchedule = DiskScheduler::run(DiskAlgorithm::SCAN, scanRequests, 100, true);
+        const DiskScheduleResult cscanSchedule = DiskScheduler::run(DiskAlgorithm::CSCAN, scanRequests, 100, true);
+        check(scanSchedule.trajectory == QVector<int>({100, 115, 120, 1499, 80})
+                  && scanSchedule.totalMovement == 2818 && scanSchedule.wraps == 0,
+              QStringLiteral("SCAN inserts the turn after the first group"));
+        check(cscanSchedule.trajectory == QVector<int>({100, 115, 120, 1499, 0, 80})
+                  && cscanSchedule.totalMovement == 2978 && cscanSchedule.wraps == 1,
+              QStringLiteral("C-SCAN inserts the wrap after the first group"));
+        const QVector<DiskRequest> emptyRequests;
+        const DiskScheduleResult emptyScan = DiskScheduler::run(DiskAlgorithm::SCAN, emptyRequests, 100, true);
+        const DiskScheduleResult emptyCscan = DiskScheduler::run(DiskAlgorithm::CSCAN, emptyRequests, 100, true);
+        check(emptyScan.trajectory == QVector<int>({100}) && emptyScan.totalMovement == 0
+                  && emptyScan.wraps == 0 && emptyCscan.trajectory == QVector<int>({100})
+                  && emptyCscan.totalMovement == 0 && emptyCscan.wraps == 0,
+              QStringLiteral("empty disk requests keep only the initial head"));
+
         check(simulator.runDiskSchedule(QStringLiteral("FCFS")) == QStringLiteral("FCFS"),
               QStringLiteral("FCFS disk schedule"));
         check(simulator.diskComparisonRows().size() == 4,
